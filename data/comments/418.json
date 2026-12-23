@@ -1,0 +1,88 @@
+{
+  "post_id": 418,
+  "count": 8,
+  "comments": [
+    {
+      "id": 1257,
+      "parent_id": 0,
+      "author": "Kris Titeca",
+      "author_url": "",
+      "date": "2016-05-09T23:43:15-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, thanks for your article here but I got a little confused while reading it because we inventory HP BIOS settings for years now but we always used HP wmi provider (CMI). Reading your article you suggest that you don&#8217;t need to install any software to read out the wmi information. I found this a bit strange, I can imagine that information can be made available if the BIOS meets some criteria but how can they make wmi methods available to change BIOS settings. I don&#8217;t see this possible without a provider. Or am I missing something here? Maybe this only works when the BIOS is in UEFI mode? Thanks in advance, Kris</p>",
+      "replies": [
+        {
+          "id": 1273,
+          "parent_id": 1257,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-05-21T21:17:33-07:00",
+          "type": "comment",
+          "content": "<p>Hi Kris, this is available (at least) on newer HP models (within the last 4 years). I am not sure exactly how they do it, but the namespace, classes and properties are available under newer Windows operating systems (including WinPE). It is possible that they have a provider in the out of the box Microsoft drivers or the firmware is able to load it. I have noticed that it does take a few seconds to be available after booting up. You should be able to using something like wbemtest and connect to the root\\HP\\InstrumentedBIOS namespace. Enumerate the classes (recursive) and select HPBIOS_BIOSEnumeration. From there you should see all of the Instances in that classes and this will contain all of the BIOS settings. The system that I do most of my HP testing on is an EliteBook Folio 9470m, which I think is about 3 or so years old. If you see otherwise on newer models, let me know.<br>\nThanks,<br>\nMike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4322,
+      "parent_id": 0,
+      "author": "Eric Schloss",
+      "author_url": "http://adminnexus.blogspot.com/",
+      "date": "2019-01-22T06:07:45-07:00",
+      "type": "comment",
+      "content": "<p>Mike, I know this is an old post, but I set this up and I&#8217;m only getting 1 entry per system in hardware inventory.  it&#8217;s not the same entry for every system either.  the inventory item shows normally in InventoryAgent.log but resource explorer only shows 1 item.  If I run gwmi -Namespace &#8220;root\\hp\\instrumentedbios&#8221; -Class HP_biosenumeration on the client, I get the full results.<br>\nI set this up over a month ago, so systems have gone through several inventory cycles.  Just wondering if you&#8217;ve ever seen anything like this?</p>",
+      "replies": [
+        {
+          "id": 4435,
+          "parent_id": 4322,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-02-12T18:53:41-07:00",
+          "type": "comment",
+          "content": "<p>Sorry, I have not seen that. I would make sure that it is being processed correctly on the MP and Primary Site Server.</p>",
+          "replies": []
+        },
+        {
+          "id": 95591,
+          "parent_id": 4322,
+          "author": "Stefan Somogyi",
+          "author_url": "",
+          "date": "2021-09-21T08:27:48-07:00",
+          "type": "comment",
+          "content": "<p>Hi Eric, I had the same problem at the first attempt. Additional I did not see the InstanceName at the first try. I then removed the entries and re-enter it and then the InstanceName was available and the Inventory showed up with many entries. Must be something with the Add function in the HW Inventory part in SCCM.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 58394,
+      "parent_id": 0,
+      "author": "OSD Task Sequence boots from network after first restart instead of booting to hard drive - System Management Recipes",
+      "author_url": "https://sysmanrec.com/osd-task-sequence-boots-from-network-after-first-restart-instead-of-booting-to-hard-drive",
+      "date": "2020-08-22T04:25:52-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] <a href=\"https://miketerrill.net/2016/01/31/how-to-inventory-hp-bios-and-uefi-settings-with-configmgr/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2016/01/31/how-to-inventory-hp-bios-and-uefi-settings-with-configmgr/</a> [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 109279,
+      "parent_id": 0,
+      "author": "Windows KB5012170 failing to install (0x800F0922) | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2022/08/25/windows-kb5012170-failing-to-install-0x800f0922/",
+      "date": "2022-08-25T20:29:57-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] my post How to Inventory HP BIOS and UEFI Settings with ConfigMgr on how to get this data back via hardware [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 112318,
+      "parent_id": 0,
+      "author": "HP Devices – Inventory BIOS Settings in ConfigMgr – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/hp-devices-inventory-bios-settings-in-configmgr",
+      "date": "2023-02-13T20:36:40-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] for Setting up: How to Inventory HP BIOS and UEFI Settings with ConfigMgr | Mike&#039;s Tech Blog (miketerrill.net) &#8211; Mike brings up a good point I forgot. being selective on the inventory to decrease the amount of [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

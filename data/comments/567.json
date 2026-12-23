@@ -1,0 +1,26 @@
+{
+  "post_id": 567,
+  "count": 2,
+  "comments": [
+    {
+      "id": 2628,
+      "parent_id": 0,
+      "author": "MDT Tutorial Part 8: Customizing Base MDT Template & ADK WinPE Template WIM | IT in Legal",
+      "author_url": "https://itinlegal.wordpress.com/2017/10/23/mdt-tutorial-part-6b/",
+      "date": "2017-10-23T13:33:09-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Terrill posted some very easy to follow instructions on his site, to solve this problem that has plagued many of [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2789,
+      "parent_id": 0,
+      "author": "ramg1967",
+      "author_url": "http://infotechram.wordpress.com",
+      "date": "2017-12-12T15:19:08-07:00",
+      "type": "comment",
+      "content": "<p>You are amazing.  Saved txt file as batch and completed the process.  Worked excellent.  Thanks for sharing.</p>",
+      "replies": []
+    }
+  ]
+}

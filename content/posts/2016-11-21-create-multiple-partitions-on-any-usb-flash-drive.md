@@ -1,0 +1,24 @@
+---
+title: "Create multiple partitions on ANY USB Flash Drive"
+date: "2016-11-21T10:05:44-07:00"
+lastmod: "2016-11-21T10:05:44-07:00"
+url: "/2016/11/21/create-multiple-partitions-on-any-usb-flash-drive/"
+slug: "create-multiple-partitions-on-any-usb-flash-drive"
+wp_id: 666
+categories: ["ConfigMgr", "OSD", "Windows 10"]
+tags: ["BIOS", "ConfigMgr", "MDT", "Microsoft Deployment Toolkit", "OSD", "SCCM", "SecureBoot", "UEFI", "UFD", "USB", "Win10", "Windows 10", "Windows Server 2016", "WinPE"]
+description: "I have seen a few blog posts lately that talk about splitting large WIM files in order to get them to fit on a USB flash drive that is formatted as Fat32. I am not exactly sure why you would want to do that when you..."
+comments: true
+---
+
+<p>I have seen a few blog posts lately that talk about splitting large WIM files in order to get them to fit on a USB flash drive that is formatted as Fat32. I am not exactly sure why you would want to do that when you don&#8217;t have to, as it sounds like extra work to me (but hey, if you like extra work then be my guest).</p>
+<p>In my previous post, <a href="/2016/10/16/usb-flash-drives-uefi-and-large-wims/" target="_blank">USB Flash Drives, UEFI and large WIMs</a>, I showed how you can create multiple partitions on certain USB Flash Drives that were either already set as a fixed disk or could have the removable bit flipped using a special utility. Having multiple partitions is useful when you need to boot a UEFI system off the USB Flash Drive and install an operating system. UEFI needs a Fat32 formatted partition in order to boot. The problem with Fat32 is that it has a maximum file size limit of 4GB. Custom images (WIMs) can easily exceed 4GB in size (even the install.wim for Windows Server 2016 is larger than 4GB), which prevents them from being copied to a Fat32 formatted partition. In order to over come this, you would need either need to split the WIM or install it from a file share (provided you have network connectivity) or from another NTFS formatted partition/drive.</p>
+<p>Starting in the Windows 10 Insider Preview build 14965, Diskpart now allows you to create multiple partitions on ANY USB Flash Drive &#8211; even ones that have the removable bit set.</p>
+<p><a href="/wp-content/uploads/2016/11/001-disk-management.jpg"><img loading="lazy" data-attachment-id="670" data-orig-size="755,632" class="alignnone size-medium wp-image-670" src="/wp-content/uploads/2016/11/001-disk-management.jpg" alt="001-disk-management" width="300" height="251" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></p>
+<p>The following two USB Flash Drives were ones that I could not flip the removable bit nor get multiple partitions on them previously (note that they both still show as Removable):</p>
+<p>SanDisk Ultra:</p>
+<p><a href="/wp-content/uploads/2016/11/002-sandisk-ultra-general.jpg"><img loading="lazy" data-attachment-id="671" data-orig-size="400,455" class="alignnone size-medium wp-image-671" src="/wp-content/uploads/2016/11/002-sandisk-ultra-general.jpg" alt="002-sandisk-ultra-general" width="264" height="300" sizes="auto, (max-width: 264px) 100vw, 264px" /></a><a href="/wp-content/uploads/2016/11/003-sandisk-ultra-volumes.jpg"><img loading="lazy" data-attachment-id="672" data-orig-size="400,455" class="alignnone size-medium wp-image-672" src="/wp-content/uploads/2016/11/003-sandisk-ultra-volumes.jpg" alt="003-sandisk-ultra-volumes" width="264" height="300" sizes="auto, (max-width: 264px) 100vw, 264px" /></a></p>
+<p>Lexar:</p>
+<p><a href="/wp-content/uploads/2016/11/004-lexar-general.jpg"><img loading="lazy" data-attachment-id="673" data-orig-size="400,455" class="alignnone size-medium wp-image-673" src="/wp-content/uploads/2016/11/004-lexar-general.jpg" alt="004-lexar-general" width="264" height="300" sizes="auto, (max-width: 264px) 100vw, 264px" /></a><a href="/wp-content/uploads/2016/11/005-lexar-volumes.jpg"><img loading="lazy" data-attachment-id="674" data-orig-size="400,455" class="alignnone size-medium wp-image-674" src="/wp-content/uploads/2016/11/005-lexar-volumes.jpg" alt="005-lexar-volumes" width="264" height="300" sizes="auto, (max-width: 264px) 100vw, 264px" /></a></p>
+<p>In order to copy files to the second partition, you will need to use the Windows 10 Insider Preview build 14965 (or later). Windows 10 1607 cannot read the second partition (yet), which means that current Windows setup (Server 2016 or Windows 10) might have an issue reading it (in other words I haven&#8217;t fully tested that part yet).  Now time to experiment more with this and the new WinPE found in the <a href="https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewADK" target="_blank">Windows ADK Insider Preview</a>&#8230;</p>
+<p>Originally posted on <a href="/">https://miketerrill.net/</a></p>

@@ -1,0 +1,110 @@
+{
+  "post_id": 1095,
+  "count": 10,
+  "comments": [
+    {
+      "id": 3899,
+      "parent_id": 0,
+      "author": "Éric Sylvain Périard",
+      "author_url": "",
+      "date": "2018-12-25T14:01:21-07:00",
+      "type": "comment",
+      "content": "<p>Mike buddy, you&#8217;re the man! Have a merry Christmas!</p>",
+      "replies": [
+        {
+          "id": 4012,
+          "parent_id": 3899,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-12-31T16:08:25-07:00",
+          "type": "comment",
+          "content": "<p>Thanks &#8211; you too and Happy New Year!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4281,
+      "parent_id": 0,
+      "author": "David",
+      "author_url": "",
+      "date": "2019-01-14T17:35:22-07:00",
+      "type": "comment",
+      "content": "<p>I really like the idea of this, except that it would mean it adds a lot of overhead having to create these CI every month yeah?</p>",
+      "replies": [
+        {
+          "id": 4284,
+          "parent_id": 4281,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-01-14T18:26:09-07:00",
+          "type": "comment",
+          "content": "<p>Nope &#8211; you only need to modify the CI when a new SSU is released (and thankfully they don&#8217;t release them that often).</p>",
+          "replies": [
+            {
+              "id": 4485,
+              "parent_id": 4284,
+              "author": "leonal1983",
+              "author_url": "",
+              "date": "2019-02-21T05:52:18-07:00",
+              "type": "comment",
+              "content": "<p>Based on the fact that we are assuming SSU&#8217;s are not cumulative (it appears to me that way) would you recommend adding multiple SSU updates to a single baseline?</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4293,
+      "parent_id": 0,
+      "author": "leonal1983",
+      "author_url": "",
+      "date": "2019-01-16T02:44:30-07:00",
+      "type": "comment",
+      "content": "<p>I am seeing lots of Group policy conflict errors when deploying the baselines to my client devices only, servers seem to be evaluating fine, I am now focusing my efforts on looking at the different GPO&#8217;s applied at the OU level, however I was wondering if this was something you have seen before? I am just trying to work out why compliance evaluation would have a GPO conflict?</p>",
+      "replies": [
+        {
+          "id": 4355,
+          "parent_id": 4293,
+          "author": "leonal1983",
+          "author_url": "",
+          "date": "2019-02-01T05:31:52-07:00",
+          "type": "comment",
+          "content": "<p>Resolved this in the end by ensuring that the group policy recommendations were followed as per the Configuration Manager docs, specifically the &#8220;Specify Intranet Microsoft Update Service Location local policy&#8221; settings <a href=\"https://docs.microsoft.com/en-us/sccm/sum/get-started/manage-settings-for-software-updates#specify-intranet-microsoft-update-service-location-local-policy\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://docs.microsoft.com/en-us/sccm/sum/get-started/manage-settings-for-software-updates#specify-intranet-microsoft-update-service-location-local-policy</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4473,
+      "parent_id": 0,
+      "author": "How to install a Win10 SSU before the LCU using Configuration Manager – Tech Konnect",
+      "author_url": "https://techkonnect3.wordpress.com/2019/02/19/how-to-install-a-win10-ssu-before-the-lcu-using-configuration-manager/",
+      "date": "2019-02-19T07:57:57-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] via How to install a Win10 SSU before the LCU using Configuration Manager — Mike&#8217;s Tech Blog [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 4885,
+      "parent_id": 0,
+      "author": "Windows 10 - Servicing Stack Cadence",
+      "author_url": "https://byteben.com/bb/windows-10-servicing-stack-cadence/",
+      "date": "2019-04-05T04:20:09-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Mike Terrill has a pretty cool approach using Configuration Baselines, i recommend you take a look at his blog <a href=\"https://miketerrill.net/2018/12/20/how-to-install-a-win10-ssu-before-the-lcu-using-configuration-man&amp;#8230\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2018/12/20/how-to-install-a-win10-ssu-before-the-lcu-using-configuration-man&#038;#8230</a>; [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 5212,
+      "parent_id": 0,
+      "author": "The Cure For Your SSU Fever - SCCMF12TWICE",
+      "author_url": "http://sccmf12twice.com/2019/05/the-cure-for-your-ssu-fever/",
+      "date": "2019-05-24T07:04:52-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] some people are deploying the SSU in advance to &#8216;prepare&#8217; machines for the CU. Some are using a configuration baseline to determine machines that are ready for the CU. Others take a hands off approach and are just letting everything roll out and it happens when it [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "post_id": 1179,
+  "count": 16,
+  "comments": [
+    {
+      "id": 5527,
+      "parent_id": 0,
+      "author": "How to add AAD users to the Remote Desktop Users Group | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2019/07/04/how-to-add-aad-users-to-the-remote-desktop-users-group/",
+      "date": "2019-07-04T13:27:24-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] my last post, How to create a network share in an AAD only environment, I mentioned how I have been doing some side projects for a friend&#8217;s small business and using [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 5536,
+      "parent_id": 0,
+      "author": "Bavo",
+      "author_url": "http://fullofit.wordpress.com",
+      "date": "2019-07-05T09:18:16-07:00",
+      "type": "comment",
+      "content": "<p>I wish MS would integrate AAD directly into Win10 so you could select it from the Location field. So one would be able to select local machine, local domain or AAD domain, as the case may be&#8230; That would be the ultimate in hybrid functionality :-).</p>",
+      "replies": []
+    },
+    {
+      "id": 5666,
+      "parent_id": 0,
+      "author": "Azure AD参加したデバイスでのAzure ADユーザーサインインについて | Always on the clock",
+      "author_url": "http://azuread.net/2019/07/18/azure-ad-join/",
+      "date": "2019-07-18T01:37:00-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Azure ADユーザーはワークグループのユーザーでもないし、ADドメインユーザーでもない。この場合、ファイル共有を作ってアクセス許可を割り当てようとしてもGUI画面からユーザーを選択できません。そのため、PowerShellのGrant-SmbShareAccessコマンドレットを使ってアクセス許可を割り当てる必要があります。詳しい方法はこちら(英語)で紹介していますので、参考にしてください。 [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 98344,
+      "parent_id": 0,
+      "author": "MehmetZ",
+      "author_url": "",
+      "date": "2021-11-30T11:53:22-07:00",
+      "type": "comment",
+      "content": "<p>I&#8217;ve been searching for a few days how to share a folder on my computer with any of my organization&#8217;s AzureAD members(coming from Office 365 subscription) and I found your great post! That is exactly what I wanted to. Thank you!</p>",
+      "replies": []
+    },
+    {
+      "id": 110950,
+      "parent_id": 0,
+      "author": "BrianChris",
+      "author_url": "",
+      "date": "2022-11-05T05:55:44-07:00",
+      "type": "comment",
+      "content": "<p>Thanks for this article!  On Windows-11, this looked like it was going to work (the steps above worked as described), but I still get prompted from a different AAD computer for credentials, and my credentials don&#8217;t work when I enter them in that prompt (AzureAD\\username@domain.com, with correct password).  Could this be something different with Windows-11?  Also (ironically), the folder that I am trying to share locally is actually a OneDrive for Business folder, so maybe that is the problem here?  Thanks again!</p>",
+      "replies": []
+    },
+    {
+      "id": 111809,
+      "parent_id": 0,
+      "author": "Jeff",
+      "author_url": "",
+      "date": "2023-01-05T22:15:40-07:00",
+      "type": "comment",
+      "content": "<p>Absolutely brilliant! It&#8217;s difficult to understand why Microsoft doesn&#8217;t think that customers would want to be able to do this with the GUI. I should have known that PowerShell was the secret! Unfortunately, I&#8217;m PowerShell inept&#8230;so I rely on good folks like yourself to help in cases like this. Keep up the great work!</p>",
+      "replies": []
+    },
+    {
+      "id": 112748,
+      "parent_id": 0,
+      "author": "Aaron Loney",
+      "author_url": "",
+      "date": "2023-04-04T20:55:01-07:00",
+      "type": "comment",
+      "content": "<p>This worked for one of my clients but not another? Its baffling that Microsoft doesn&#8217;t have a better system for dealing with network shares and AzureAD</p>",
+      "replies": []
+    },
+    {
+      "id": 115808,
+      "parent_id": 0,
+      "author": "Mark Menace",
+      "author_url": "",
+      "date": "2023-12-19T07:47:40-07:00",
+      "type": "comment",
+      "content": "<p>is there a way how to add the AzureAD users in the security tab for sharing?</p>",
+      "replies": [
+        {
+          "id": 115821,
+          "parent_id": 115808,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2024-01-06T15:16:49-07:00",
+          "type": "comment",
+          "content": "<p>I haven&#8217;t found a way, however, I have not look into it in a while. Maybe someone that is reading this has? If so, post a comment.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 115825,
+      "parent_id": 0,
+      "author": "mike s",
+      "author_url": "",
+      "date": "2024-03-18T15:24:44-07:00",
+      "type": "comment",
+      "content": "<p>Is it possible to get this to work if we have an MFP that we want to enable Scan to Folder ie to a machine accessible via Office-LAN as the target location and hard code the MFP with AzureAD admin creds so that any user can scan to folder in an EntraID/Intune ONLY environment?</p>",
+      "replies": [
+        {
+          "id": 115827,
+          "parent_id": 115825,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2024-03-30T13:37:51-07:00",
+          "type": "comment",
+          "content": "<p>Sorry &#8211; I don&#8217;t know the answer to that. However, if you figure it out, feel free to post another reply.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 115829,
+      "parent_id": 0,
+      "author": "lm",
+      "author_url": "",
+      "date": "2024-04-16T06:22:11-07:00",
+      "type": "comment",
+      "content": "<p>Is is possible to do from GUI, just use the same format as in the powershell command: <a href=\"mailto:AzureADuser.example@domain.com\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">AzureADuser.example@domain.com</a> (using AzureADuser.example or <a href=\"mailto:user.example@domain.com\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">user.example@domain.com</a> wont work)</p>",
+      "replies": []
+    },
+    {
+      "id": 115839,
+      "parent_id": 0,
+      "author": "Cathy Leik",
+      "author_url": "http://bettynumb1.wordpress.com",
+      "date": "2024-10-11T09:33:42-07:00",
+      "type": "comment",
+      "content": "<p>Thank you for sharing this.  I set this up and I can access the share from my Win11 AAD joined machine but I cannot write to it &#8211; even though I&#8217;ve granted Full Access to my AAD account on the share and NTFS permissions.  Any thoughts?</p>",
+      "replies": []
+    },
+    {
+      "id": 115840,
+      "parent_id": 0,
+      "author": "Cathy Leik",
+      "author_url": "http://bettynumb1.wordpress.com",
+      "date": "2024-10-11T09:35:25-07:00",
+      "type": "comment",
+      "content": "<p>Hello and thank you for sharing this.  I used the steps to grant my account Full access to a share and NTFS permissions.  I can get to the share from my Win11 AAD joined machine but I can&#8217;t write to it &#8211; says I don&#8217;t have permissions.  It looks like I do have permissions.  Any ideas?</p>",
+      "replies": [
+        {
+          "id": 115843,
+          "parent_id": 115840,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2024-10-14T21:16:18-07:00",
+          "type": "comment",
+          "content": "<p>Maybe some of the Win11 SMB security hardening is related to what you are seeing. See if this helps: <a href=\"https://techcommunity.microsoft.com/t5/storage-at-microsoft/smb-security-hardening-in-windows-server-2025-amp-windows-11/ba-p/4226591\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://techcommunity.microsoft.com/t5/storage-at-microsoft/smb-security-hardening-in-windows-server-2025-amp-windows-11/ba-p/4226591</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 115841,
+      "parent_id": 0,
+      "author": "Luise Leslie Fuzy",
+      "author_url": "",
+      "date": "2024-10-14T06:51:53-07:00",
+      "type": "comment",
+      "content": "<p>Six years after you wrote this post, it still works perfectly and saved me digging through Microsoft help docs. Bravo.</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "post_id": 1212,
+  "count": 2,
+  "comments": [
+    {
+      "id": 39781,
+      "parent_id": 0,
+      "author": "My Tesla Journey Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/05/25/my-tesla-journey-part-2/",
+      "date": "2020-05-25T15:28:36-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] after taking delivery of my wife&#8217;s Tesla Model 3 Long Range Dual Motor (My Tesla Journey), I got a text message from Tesla with a little incentive for their solar program. If I ordered [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 50860,
+      "parent_id": 0,
+      "author": "My Tesla Solar Performance 2020 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/07/19/my-tesla-solar-performance-2020/",
+      "date": "2020-07-19T16:54:06-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] my previous posts for more information: My Tesla Journey Part 1 My Tesla Journey Part [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

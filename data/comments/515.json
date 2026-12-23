@@ -1,0 +1,68 @@
+{
+  "post_id": 515,
+  "count": 6,
+  "comments": [
+    {
+      "id": 1534,
+      "parent_id": 0,
+      "author": "How to Deploy Dell Command | PowerShell Provider with ConfigMgr | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2016/10/23/how-to-deploy-dell-command-powershell-provider-with-configmgr/",
+      "date": "2016-10-23T19:27:37-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Configuration Manager (see How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part 1 and How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part 2). I have also showed How to create a Dell Command | Configure Package in ConfigMgr  that can be [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2090,
+      "parent_id": 0,
+      "author": "Brachus",
+      "author_url": "",
+      "date": "2017-06-12T11:53:25-07:00",
+      "type": "comment",
+      "content": "<p>Could you do a third post please that shows how to actually create reports off the data? Many SCCM admins are not SQL or Report gurus</p>",
+      "replies": [
+        {
+          "id": 2127,
+          "parent_id": 2090,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-06-24T10:26:00-07:00",
+          "type": "comment",
+          "content": "<p>What kind of reports do you have in mind? Anything in particular, like TPM versions/settings? I have a bunch of other blogs in draft right now, but this gives me something to think about when I finish those posts.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2765,
+      "parent_id": 0,
+      "author": "Steve Acx",
+      "author_url": "",
+      "date": "2017-11-27T14:48:36-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, I keep getting invalid namespace.  I have made sure I put in the WMI namespace correctly.  It worked for HP and Lenovo in your other blogs.  Just can&#8217;t connect to root\\dcim\\sysman and I tried several Dell systems.</p>",
+      "replies": [
+        {
+          "id": 2767,
+          "parent_id": 2765,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-11-28T18:21:34-07:00",
+          "type": "comment",
+          "content": "<p>Hi Steve,<br>\nIs the Dell machine running the latest version of Dell Command | Monitor? This agent is what creates the WMI namespace.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 34280,
+      "parent_id": 0,
+      "author": "Configuring WoL with CM for Dell Desktops – Part 3 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/04/28/configuring-wol-with-cm-for-dell-desktops-part-3/",
+      "date": "2020-04-28T18:58:59-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Dell systems (see my blogs How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part 1 and Part 2), it enables BIOS settings to be modified using WMI. The downside is that it needs to be running in [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

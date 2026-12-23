@@ -1,0 +1,120 @@
+{
+  "post_id": 678,
+  "count": 11,
+  "comments": [
+    {
+      "id": 1726,
+      "parent_id": 0,
+      "author": "domainmaster2",
+      "author_url": "http://customstarwarsdomain.wordpress.com",
+      "date": "2017-03-30T06:26:05-07:00",
+      "type": "comment",
+      "content": "<p>How do i boot into the UEFI with the recorder still woking?</p>",
+      "replies": [
+        {
+          "id": 1734,
+          "parent_id": 1726,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-05T20:24:43-07:00",
+          "type": "comment",
+          "content": "<p>I use this capture device from Epiphan: <a href=\"https://www.epiphan.com/products/dvi2usb-3-0/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://www.epiphan.com/products/dvi2usb-3-0/</a><br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1761,
+      "parent_id": 0,
+      "author": "rick",
+      "author_url": "",
+      "date": "2017-04-24T03:01:04-07:00",
+      "type": "comment",
+      "content": "<p>Does this setup work with Linux, as the host, to record another PC?</p>",
+      "replies": [
+        {
+          "id": 1768,
+          "parent_id": 1761,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-25T16:16:26-07:00",
+          "type": "comment",
+          "content": "<p>Sorry, no idea &#8211; I don&#8217;t use Linux.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1762,
+      "parent_id": 0,
+      "author": "rick",
+      "author_url": "",
+      "date": "2017-04-24T03:27:48-07:00",
+      "type": "comment",
+      "content": "<p>The Epiphan &#8220;AV.io HD&#8221; USB3.0 Video frame grabber is half the price of the dvi2usb3, and it can do everything above.<br>\n<a href=\"https://www.epiphan.com/products/compare-usb-video-grabbers/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://www.epiphan.com/products/compare-usb-video-grabbers/</a></p>",
+      "replies": [
+        {
+          "id": 1769,
+          "parent_id": 1762,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-25T16:17:46-07:00",
+          "type": "comment",
+          "content": "<p>The one I use is driver based and the less expensive one is not. I am not sure what kind of impact this has to recording, but if it works just as well then let me know.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1821,
+      "parent_id": 0,
+      "author": "rick",
+      "author_url": "",
+      "date": "2017-05-09T05:16:34-07:00",
+      "type": "comment",
+      "content": "<p>Here you go: a &#8220;driverless&#8221;, ultra-cheap HD Video Capture solution, that works OOTB with Linux.<br>\n<span></span><br>\n and you can grab these at amazon for under a hundred.  🙂<br>\nThe one thing I like about the Epiphan here, is that it&#8217;s usb3, AND, it has DVI, instead of that horrid (hdcp-infected) HDMI.</p>",
+      "replies": [
+        {
+          "id": 1822,
+          "parent_id": 1821,
+          "author": "rick",
+          "author_url": "",
+          "date": "2017-05-09T05:29:13-07:00",
+          "type": "comment",
+          "content": "<p>&#8230;just needed to mention, that as well as Linux, the AGPtEK-VG002*, or the ezCAP-280P will also obviously work in any Windows, Mac, &#8230;, since it&#8217;s independent of the OS. -Also. Quality-wise is not bad either:<br>\n1080p/30fps, (max), 720p/60fps, &#8230;, and it has a &#8220;real&#8221; mic in for audio.<br>\nIt records out to h264/mp4 A/V files to any external USB2.0 drive.<br>\nHDMI-in/HDMI-out ports, for A/V capturing.</p>",
+          "replies": []
+        },
+        {
+          "id": 1823,
+          "parent_id": 1821,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-05-09T20:26:49-07:00",
+          "type": "comment",
+          "content": "<p>Thanks for sharing &#8211; do you have an Amazon link that you can share?</p>",
+          "replies": []
+        },
+        {
+          "id": 2852,
+          "parent_id": 1821,
+          "author": "chrizk",
+          "author_url": "",
+          "date": "2018-01-30T06:40:36-07:00",
+          "type": "comment",
+          "content": "<p>What is the &#8220;ultra cheap&#8221; device you have found?  The Av.IO HD is $400 on Amazon.com, and an incredible £413 on Amazon UK ($585).<br>\nIf anybody has any ideas, I am trying to record my BIOS screens from an (old) HP Probook using the VGA port for video.  I bought a cheap (£10) VGA to hdmi converter (to record using Hauppage HD PVR2), but found the video only becomes available when Windows loads.  I should have tried the VGA port direct into a TV/Monitor first, as this also only shows video at the same point.  I deduced the port is only active when a OS driver is loaded, but your experiences may prove otherwise. Does anybody have any ideas how I can record the ProBook&#8217;s BIOS screens, and perhaps what (truly) cheap device can do it?</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2148,
+      "parent_id": 0,
+      "author": "Derek Dewitt",
+      "author_url": "http://bcdusa.com/bcd-recorders/hdi-250",
+      "date": "2017-06-30T08:00:56-07:00",
+      "type": "comment",
+      "content": "<p>My friend is a huge gamer and live streams himself playing games all the time. His biggest concern is video file size and getting the best quality possible without filling up his hard drive. I&#8217;ll be sure to pass this on to him. Thanks for the help!</p>",
+      "replies": []
+    }
+  ]
+}

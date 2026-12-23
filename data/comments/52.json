@@ -1,0 +1,329 @@
+{
+  "post_id": 52,
+  "count": 31,
+  "comments": [
+    {
+      "id": 61,
+      "parent_id": 0,
+      "author": "Laurent",
+      "author_url": "",
+      "date": "2014-06-13T02:27:18-07:00",
+      "type": "comment",
+      "content": "<p>Nice post and very helpfull<br>\nLaurent</p>",
+      "replies": []
+    },
+    {
+      "id": 227,
+      "parent_id": 0,
+      "author": "Mike D.",
+      "author_url": "http://gravatar.com/mdavis007",
+      "date": "2014-07-28T13:14:03-07:00",
+      "type": "comment",
+      "content": "<p>I realize this blog post is old but hopefully still being monitored. I am trying to use this script to no avail. Not sure what I&#8217;m missing. Any help would be greatly appreciated.</p>\n<p>I am getting the following error:</p>\n<p>Method invocation failed because [System.Char] does not contain a method named &#8216;Split&#8217;.<br>\nAt \\\\server\\Sources\\Tools\\DirectCollection\\DirectCollection.ps1:10 char:5<br>\n+     $collectionname = $filenames.Name[$x].Split(&#8220;.&#8221;)[0]<br>\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException<br>\n    + FullyQualifiedErrorId : MethodNotFound</p>",
+      "replies": [
+        {
+          "id": 231,
+          "parent_id": 227,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2014-07-28T21:16:45-07:00",
+          "type": "comment",
+          "content": "<p>Hi Mike, I think I know the problem.  When I wrote the script I was testing with multiple text files.  The problem is, if you are using a single text file, it will read the length of the filename instead of the number of items returned.  So, you can either add a second (empty) text file in the directory, or use the following updated script that has a few minor changes to handle just one file:<br>\n<code><br>\n#Set path to collection directory<br>\n$collectiondir = &quot;D:\\Collections\\&quot;</p>\n<p>#Pull only .TXT files into array<br>\n$filenames = @(Get-ChildItem $collectiondir* -include *.txt -Name)</p>\n<p>for ($x=0; $x -lt ($filenames.Length); $x++) {<br>\n    $collectionname = $filenames[$x].Split(&quot;.&quot;)[0]<br>\n    $collectionname<br>\n    #Add new collection based on the file name<br>\n    try {<br>\n        New-CMDeviceCollection -Name $collectionname -LimitingCollectionName &quot;All Systems&quot;<br>\n        }<br>\n    catch {<br>\n        &quot;Error creating collection - collection may already exist: $collectionname&quot; | Out-File &quot;$collectiondir\\$collectionname`_invalid.log&quot; -Append<br>\n        }</p>\n<p>    #Read list of computers from the text file<br>\n    $filename = $filenames[$x]<br>\n    $computers = Get-Content $collectiondir$filename<br>\n    foreach($computer in $computers) {<br>\n        try {<br>\n            Add-CMDeviceCollectionDirectMembershipRule  -CollectionName $collectionname -ResourceId $(get-cmdevice -Name $computer).ResourceID<br>\n            }<br>\n        catch {<br>\n            &quot;Invalid client or direct membership rule may already exist: $computer&quot; | Out-File &quot;$collectiondir\\$collectionname`_invalid.log&quot; -Append<br>\n            }<br>\n    }<br>\n}<br>\n</code><br>\nGood catch and sorry for the headache!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 331,
+      "parent_id": 0,
+      "author": "Michael Sweeting",
+      "author_url": "",
+      "date": "2014-09-03T06:13:59-07:00",
+      "type": "comment",
+      "content": "<p>Great post! I&#8217;m having a little trouble getting a successful outcome. The Collection is not getting created. The error message is &#8220;Error creating collection &#8211; collection may already exist:&#8221;<br>\nAny idea what might be going wrong?</p>\n<p>Thank you</p>",
+      "replies": [
+        {
+          "id": 338,
+          "parent_id": 331,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2014-09-03T21:02:49-07:00",
+          "type": "comment",
+          "content": "<p>Sounds like you already have a Collection with the name that is read from the file name, or it created it on a previous run and you need to refresh the console to see it.  Try running Get-CMDeviceCollection -Name &#8216;Name of your collection&#8217; and see if it returns anything.</p>",
+          "replies": [
+            {
+              "id": 344,
+              "parent_id": 338,
+              "author": "Michael Sweeting",
+              "author_url": "",
+              "date": "2014-09-10T12:25:02-07:00",
+              "type": "comment",
+              "content": "<p>Mike,<br>\nI got the script to run finally after a few additions. I&#8217;ll paste it below. I have one other issue that I can&#8217;t seem to figure out. Some machines that do exist in SCCM do not get added to the collection. How can I troubleshoot this issue? Here&#8217;s the script I&#8217;m running:</p>\n<p> #Import Configuration Manager Module<br>\nimport-module ($Env:SMS_ADMIN_UI_PATH.Substring(0,$Env:SMS_ADMIN_UI_PATH.Length-5) + &#8216;\\ConfigurationManager.psd1&#8217;)</p>\n<p> #Set SMS-SiteCode<br>\nSet-Location CPT:</p>\n<p>#Set path to collection directory<br>\n $collectiondir = &#8220;D:\\Collections\\&#8221;</p>\n<p>#Pull only .TXT files into array<br>\n $filenames = @(Get-ChildItem $collectiondir* -include *.txt -Name)</p>\n<p>for ($x=0; $x -lt ($filenames.Length); $x++) {<br>\n $collectionname = $filenames[$x].Split(&#8220;.&#8221;)[0]<br>\n $collectionname</p>\n<p> #Add new collection based on the file name<br>\n try {<br>\n New-CMDeviceCollection -Name $collectionname -LimitingCollectionName &#8220;All Systems&#8221;<br>\n }<br>\n catch {<br>\n &#8220;Error creating collection &#8211; collection may already exist: $collectionname&#8221; | Out-File &#8220;$collectiondir\\$collectionname`_invalid.log&#8221; -Append<br>\n }</p>\n<p> #Read and validate list of computers from the text file<br>\n $filename = $filenames[$x]<br>\n $computers = Get-Content $collectiondir$filename<br>\n foreach($computer in $computers) {<br>\n try {<br>\n Add-CMDeviceCollectionDirectMembershipRule -CollectionName $collectionname -ResourceId $(get-cmdevice -Name $computer).ResourceID<br>\n }<br>\n catch {<br>\n &#8220;Invalid client or direct membership rule may already exist: $computer&#8221; | Out-File &#8220;$collectiondir\\$collectionname`_invalid.log&#8221; -Append<br>\n }<br>\n }<br>\n }</p>\n<p>Thank you!</p>",
+              "replies": [
+                {
+                  "id": 383,
+                  "parent_id": 344,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2014-09-21T20:03:14-07:00",
+                  "type": "comment",
+                  "content": "<p>Hi Michael, thanks for the response and your updates.  As for machines not being added, it could be a couple of things.  If a machine is not part of the limiting collection, then it will not show up.  Depending on the size of the environment, it may take some time for a system to show up if it is a part of the limiting collection.<br>\nThanks,<br>\nMike</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 453,
+      "parent_id": 0,
+      "author": "Matt",
+      "author_url": "",
+      "date": "2014-10-02T07:38:27-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, thanks for the extremely useful script. I assume this creates a collection at the root level. Is there a way to specify a folder within devices collections as the default location?</p>",
+      "replies": [
+        {
+          "id": 479,
+          "parent_id": 453,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2014-10-07T07:55:57-07:00",
+          "type": "comment",
+          "content": "<p>Hi Matt,<br>\nYou can use the CM12 R2 cmdlet <a href=\"http://technet.microsoft.com/en-us/library/dn472968(v=sc.20).aspx\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">Move-CMObject</a> to move them into a folder that already exists.  If you want to create a folder, see Kaido&#8217;s blog <a href=\"http://cm12sdk.net/?p=878\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">How to Create a Configuration Manager Console Folder</a>.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 560,
+      "parent_id": 0,
+      "author": "cyprusg21@gmail.com",
+      "author_url": "http://CyprusGlenn",
+      "date": "2014-11-05T11:01:15-07:00",
+      "type": "comment",
+      "content": "<p>I&#8217;m having the same problem Michael Sweeting was having.  I tried the code that he pasted in his reply and I get a syntax error.  When I run your original powershell script all it says is the name of the text file and nothing else.</p>",
+      "replies": [
+        {
+          "id": 561,
+          "parent_id": 560,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2014-11-06T20:40:28-07:00",
+          "type": "comment",
+          "content": "<p>Sorry to hear that &#8211; without details about your environment it is a little difficult to understand what the problem could be.  I would double check the script you are running to make sure there are not any rogue characters (like smart characters &#8211; i.e. double quotes that get changed to smart quotes).  Also, make sure you are running under a session that already has the CM PowerShell module imported.  In Michael Sweeting&#8217;s script, he imports the module and sets the PS drive to his site code of CPT &#8211; so you might double check that as well.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 627,
+      "parent_id": 0,
+      "author": "GargonTok",
+      "author_url": "",
+      "date": "2014-12-10T13:21:34-07:00",
+      "type": "comment",
+      "content": "<p>Your script saved me time. I needed a limiting collection for devices to NOT software update and had names in a txt. All set.</p>",
+      "replies": []
+    },
+    {
+      "id": 636,
+      "parent_id": 0,
+      "author": "1E Blog / How to add computers listed in a text file to a device collection",
+      "author_url": "http://www.1e.com/blogs/2013/11/28/how-to-add-computers-listed-in-a-text-file-to-a-device-collection/",
+      "date": "2014-12-16T23:16:40-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Continue reading at Mike&#8217;s personal blog. [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 897,
+      "parent_id": 0,
+      "author": "Steve",
+      "author_url": "",
+      "date": "2015-05-13T17:02:22-07:00",
+      "type": "comment",
+      "content": "<p>How can I use this script to add Ad Groups to a collection?  I can add users and machines just fine but can&#8217;t seem to ad ad groups?</p>",
+      "replies": [
+        {
+          "id": 914,
+          "parent_id": 897,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2015-05-23T16:31:02-07:00",
+          "type": "comment",
+          "content": "<p>Hi Steve &#8211; have a look at the Add-CMUserCollectionDirectMembershipRule cmdlet.  This should allow you to add an User Group Resource into a User Collection.  Just keep in mind that Collections are either Device based or User/User Group based in CM 12 &#8211; no more mixing them in the same collections like in CM 07.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 911,
+      "parent_id": 0,
+      "author": "Big Joe",
+      "author_url": "",
+      "date": "2015-05-22T01:45:07-07:00",
+      "type": "comment",
+      "content": "<p>If a system gets reinstalled (and keeps the same computername) it&#8217;s resource ID will change to a new value, which means that you have to re-run the script.</p>",
+      "replies": [
+        {
+          "id": 915,
+          "parent_id": 911,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2015-05-23T16:33:45-07:00",
+          "type": "comment",
+          "content": "<p>Hi Big Joe, CM 12 has gotten better about detecting newly installed clients and merging them into the existing resource ID.  I am not saying it always works, but I just installed (wipe and load) a bunch of Win10 clients on existing VMs and they managed to keep their previous resource IDs and existing collection memberships.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1073,
+      "parent_id": 0,
+      "author": "Scheduled OS deployments - Page 2",
+      "author_url": "http://www.edugeek.net/forums/o-s-deployment/160605-scheduled-os-deployments-2.html#post1373408",
+      "date": "2015-10-17T08:59:06-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] task every 6 weeks to run a PowerShell script to add the necessary PCs to the collection (such as How to add computers listed in a text file to a collection | Mike&#039;s Tech Blog). Add a final step in your task sequence to remove the PCs from the collection and it should not [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1208,
+      "parent_id": 0,
+      "author": "Bob Stuggarts",
+      "author_url": "",
+      "date": "2016-03-11T14:46:14-07:00",
+      "type": "comment",
+      "content": "<p>Michael thank you this saved me so much time!!!</p>",
+      "replies": [
+        {
+          "id": 1210,
+          "parent_id": 1208,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-03-14T07:37:10-07:00",
+          "type": "comment",
+          "content": "<p>Thanks for the feedback! Glad you found it useful!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1278,
+      "parent_id": 0,
+      "author": "James",
+      "author_url": "",
+      "date": "2016-05-23T08:15:12-07:00",
+      "type": "comment",
+      "content": "<p>Great stuff, thank you so much for sharing this. I would have spent hours manually adding systems to collections without your valuable insights!</p>",
+      "replies": [
+        {
+          "id": 1279,
+          "parent_id": 1278,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-05-23T11:09:26-07:00",
+          "type": "comment",
+          "content": "<p>Thanks James!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1345,
+      "parent_id": 0,
+      "author": "Hanson",
+      "author_url": "",
+      "date": "2016-07-05T15:08:47-07:00",
+      "type": "comment",
+      "content": "<p>Mike, Thank you for the useful script. When I ran your original scripts for single file, I got the same error with Mike D . Then I have run the script from Michael Sweeting to import the Configuration Manager Module, I got this error:</p>\n<p>PS C:\\Users\\temp\\Desktop\\scripts&gt; .\\CollectionFromSingleFile.ps1<br>\nGet-ChildItem : Cannot retrieve the dynamic parameters for the cmdlet. Value cannot be null.<br>\nParameter name: drive<br>\nAt C:\\Users\\temp\\Desktop\\scripts\\CollectionFromSingleFile.ps1:15 char:16<br>\n+ $filenames = @(Get-ChildItem $collectiondir* -include *.txt -Name)<br>\n+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>\n    + CategoryInfo          : InvalidArgument: (:) [Get-ChildItem], ParameterBindingException<br>\n    + FullyQualifiedErrorId : GetDynamicParametersException,Microsoft.PowerShell.Commands.GetChildItemCommand</p>\n<p>Please Help!</p>",
+      "replies": [
+        {
+          "id": 1363,
+          "parent_id": 1345,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-07-14T18:33:02-07:00",
+          "type": "comment",
+          "content": "<p>It could be that you do not have a psdrive for your site defined in your PowerShell session (like when you launch PowerShell from the CM Console). That could be the problem.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1601,
+      "parent_id": 0,
+      "author": "System Center | Everything To Be Virtual",
+      "author_url": "https://e2bv.wordpress.com/2016/12/26/system-center/",
+      "date": "2016-12-26T12:17:16-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] How to add computers listed in a text file to a&nbsp;collection [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2184,
+      "parent_id": 0,
+      "author": "Dave",
+      "author_url": "",
+      "date": "2017-07-11T07:12:23-07:00",
+      "type": "comment",
+      "content": "<p>Mike I have one small issue, I want my device collection called<br>\n&#8220;Great Program ver 1.6.7.9&#8221; the device collection that is made is called &#8220;Great Program ver 1&#8221;<br>\nIs there any way to have periods in the device collection name?<br>\nIt works correctly if I name the text file device collection &#8220;Great Program ver 1_6_7_9.txt vs &#8220;Great Program ver 1.6.7.9.txt&#8221;<br>\n-Dave</p>",
+      "replies": [
+        {
+          "id": 2188,
+          "parent_id": 2184,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-07-12T21:06:59-07:00",
+          "type": "comment",
+          "content": "<p>It can be done by changing some of the logic around &#8216;Split&#8217;. Maybe instead parse the file name to exclude the last four characters (the dot and file extension).</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2195,
+      "parent_id": 0,
+      "author": "Dave",
+      "author_url": "",
+      "date": "2017-07-14T13:37:06-07:00",
+      "type": "comment",
+      "content": "<p>Thank you, I did get it to work maybe not the best way but it works for me.<br>\nI changed this:<br>\n$collectionname = $filenames[$x].Split(“.”)[0]<br>\nto<br>\n$collectionname = $filenames[$x].Split(“_”)[0]</p>\n<p>I now end all my Text files with _.txt<br>\n &#8220;Great Program ver 1.6.7.9_.txt”</p>",
+      "replies": []
+    },
+    {
+      "id": 2351,
+      "parent_id": 0,
+      "author": "Doran",
+      "author_url": "",
+      "date": "2017-08-17T21:48:34-07:00",
+      "type": "comment",
+      "content": "<p>Hi all, I can&#8217;t seem to get it work. I try to change the split to _ and also all txt file to end with _ but I still get the error below. </p>\n<p>Method invocation failed because [System.Char] does not contain a method named &#8216;Split&#8217;.<br>\nAt line:8 char:5<br>\n+     $collectionname = $filenames.Name[$x].Split(&#8220;_&#8221;)[0]<br>\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException<br>\n    + FullyQualifiedErrorId : MethodNotFound</p>\n<p>Method invocation failed because [System.Char] does not contain a method named &#8216;Split&#8217;.<br>\nAt line:8 char:5<br>\n+     $collectionname = $filenames.Name[$x].Split(&#8220;_&#8221;)[0]<br>\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException<br>\n    + FullyQualifiedErrorId : MethodNotFound</p>\n<p>Get-Content : Cannot bind argument to parameter &#8216;Path&#8217; because it is null.<br>\nAt line:19 char:30<br>\n+     $computers = Get-Content $filenames[$x]<br>\n+                              ~~~~~~~~~~~~~~<br>\n    + CategoryInfo          : InvalidData: (:) [Get-Content], ParameterBindingValidationException<br>\n    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.GetContentCommand</p>",
+      "replies": []
+    },
+    {
+      "id": 2362,
+      "parent_id": 0,
+      "author": "Doran",
+      "author_url": "",
+      "date": "2017-08-19T23:48:12-07:00",
+      "type": "comment",
+      "content": "<p>Hi all, I get the error below. I try to change the txt file to _ and the split function in the powershell too but still get the same error message.</p>\n<p>Method invocation failed because [System.Char] does not contain a method named &#8216;Split&#8217;.<br>\nAt line:8 char:5<br>\n+     $collectionname = $filenames.Name[$x].Split(&#8220;.&#8221;)[0]<br>\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException<br>\n    + FullyQualifiedErrorId : MethodNotFound</p>",
+      "replies": [
+        {
+          "id": 2452,
+          "parent_id": 2362,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-09-03T14:17:43-07:00",
+          "type": "comment",
+          "content": "<p>Check your version of PowerShell and this thread:<br>\n<a href=\"https://social.technet.microsoft.com/Forums/scriptcenter/en-US/0b052a59-535f-4498-88e1-f9506a153b25/method-invocation-failed-because-systemobject-doesnt-contain-a-method-named-split?forum=winserverpowershell\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://social.technet.microsoft.com/Forums/scriptcenter/en-US/0b052a59-535f-4498-88e1-f9506a153b25/method-invocation-failed-because-systemobject-doesnt-contain-a-method-named-split?forum=winserverpowershell</a></p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

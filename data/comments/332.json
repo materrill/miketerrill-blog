@@ -1,0 +1,234 @@
+{
+  "post_id": 332,
+  "count": 22,
+  "comments": [
+    {
+      "id": 1067,
+      "parent_id": 0,
+      "author": "Mike Terrill on Windows 10’s Secure Boot and Cfg Mgr | Firmware Security",
+      "author_url": "http://firmwaresecurity.com/2015/10/13/mike-terrill-on-windows-10s-secure-boot-and-cfg-mgr/",
+      "date": "2015-10-13T13:52:52-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] <a href=\"http://miketerrill.net/2015/10/11/inventory-secure-boot-state-and-uefi-with-configmgr/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">http://miketerrill.net/2015/10/11/inventory-secure-boot-state-and-uefi-with-configmgr/</a> [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1068,
+      "parent_id": 0,
+      "author": "Jegadesh",
+      "author_url": "",
+      "date": "2015-10-14T14:16:12-07:00",
+      "type": "comment",
+      "content": "<p>This is great. I did configure this and can find machines that is running UEFI and secure boot. One of the item that I am missing is machines that are UEFI capable but running on BIOS because the technicians decided to turn UEFI off.</p>",
+      "replies": [
+        {
+          "id": 1069,
+          "parent_id": 1068,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2015-10-14T14:33:25-07:00",
+          "type": "comment",
+          "content": "<p>Awesome &#8211; glad you found it useful and thanks for the feedback. In future posts, I plan on showing how you can determine which systems are UEFI capable.  What manufacturers are you using?</p>",
+          "replies": [
+            {
+              "id": 1071,
+              "parent_id": 1069,
+              "author": "Jegadesh",
+              "author_url": "",
+              "date": "2015-10-15T09:37:15-07:00",
+              "type": "comment",
+              "content": "<p>Thank you. I am using Lenova and HP&#8217;s but might soon run it to other models like Dell. </p>\n<p>Thanks again.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1105,
+      "parent_id": 0,
+      "author": "qxziw",
+      "author_url": "http://",
+      "date": "2015-11-17T07:39:15-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike,<br>\nGreat post! This is exactly what I need. But I don’t seem to get it to work.</p>\n<p>I’ve added the UEFI_SECUREBOOT_CONFIGURATION.mof code to configuration.mof.<br>\nBut when I try to import UEFI_SECUREBOOT_SMS_DEF.mof I get this error<br>\n“The MOF file you tried to import could not be compiled. Ensure that the MOF file contains valid data. You can use the command line mofcomp utility to test the data.”</p>\n<p>If I try to check the mof file with mofcomp it says:<br>\nMOF file has been successfully parsed<br>\nStoring data in the repository&#8230;<br>\nAn error occurred while creating object 2 defined on lines 11 &#8211; 15:<br>\n0X80041002 Class, instance, or property &#8216;SMS_Class_Template22&#8217; was not found. Compiler returned error 0x8004100</p>\n<p>Do you know what could be wrong? I have SCCM R2 SP1 CU1 installed.</p>",
+      "replies": [
+        {
+          "id": 1107,
+          "parent_id": 1105,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2015-11-19T08:31:23-07:00",
+          "type": "comment",
+          "content": "<p>Hi Henrik, it sounds like the file is corrupt. I would try to create it from scratch and then import it.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1151,
+      "parent_id": 0,
+      "author": "Kenneth davis",
+      "author_url": "",
+      "date": "2016-01-13T09:41:30-07:00",
+      "type": "comment",
+      "content": "<p>Great post. Did you ever get around to posting if the BIOS is capable of UEFI?</p>",
+      "replies": [
+        {
+          "id": 1155,
+          "parent_id": 1151,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-01-14T14:29:10-07:00",
+          "type": "comment",
+          "content": "<p>Not yet but I need to write it up soon&#8230;so stay tuned!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1166,
+      "parent_id": 0,
+      "author": "The Power of Power BI | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2016/01/24/the-power-of-power-bi/",
+      "date": "2016-01-24T21:18:49-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] I added a pie chart for the Secure Boot State (see my previous post on Inventory Secure Boot State and UEFI with ConfigMgr on how to inventory this data with [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1423,
+      "parent_id": 0,
+      "author": "Renaud",
+      "author_url": "http://www.series-info.com",
+      "date": "2016-09-06T05:04:41-07:00",
+      "type": "comment",
+      "content": "<p>Hi, thank you for this post ! great article<br>\nI have modified the configuration.mof file and created a UEFI_SECUREBOOT_SMS_DEF.mof file.<br>\ni have an error when i try to import the custom mof file.<br>\n&#8220;The following classes for which you are trying to import settings do not exist. Import the required class definitions and then try to import the settings again.<br>\nSecure Boot State (SecureBootState)&#8221;</p>\n<p>Any idea ? Should i import first the configuration.mof file before ? I use a custom client settings policy but it should be OK with any policy.<br>\nThanks</p>",
+      "replies": [
+        {
+          "id": 1433,
+          "parent_id": 1423,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-09-17T08:53:14-07:00",
+          "type": "comment",
+          "content": "<p>Hi Renaud, You need to import the classes on the Default Client Settings. You do not need to enable them on the Default Client Settings if you want to enable them on a custom client settings (like I prefer). Also, I add the settings to the Configuration.mof first before importing the classes into the Default Client Settings. I hope this helps!<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1473,
+      "parent_id": 0,
+      "author": "Joshua Denzik",
+      "author_url": "",
+      "date": "2016-09-29T09:39:33-07:00",
+      "type": "comment",
+      "content": "<p>Its giving me an error &#8220;The MOF file you tried to import could not be compiled. Ensure that the MOF file contains valid data. You can use the command line mofcomp utility to test the data. &#8220;when i go to import the client settings can you re-post your files for download? I know i have the code copied correctly.</p>",
+      "replies": [
+        {
+          "id": 1483,
+          "parent_id": 1473,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-10-01T16:15:36-07:00",
+          "type": "comment",
+          "content": "<p>Sorry about that, not sure why the links stopped working but it should work for you now. Let me know if it does not.<br>\nThanks, Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1713,
+      "parent_id": 0,
+      "author": "CM1701 TP: Hardware Inventory Collets UEFI information - RONNIPEDERSEN.COM",
+      "author_url": "https://www.ronnipedersen.com/2017/01/21/cm1701-tp-hardware-inventory-collets-uefi-information/",
+      "date": "2017-03-13T11:02:41-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] In the meantime Mike Terrill (@miketerrill) has a great blog on how this can be done right here: <a href=\"https://miketerrill.net/2015/10/11/inventory-secure-boot-state-and-uefi-with-configmgr/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2015/10/11/inventory-secure-boot-state-and-uefi-with-configmgr/</a> [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1715,
+      "parent_id": 0,
+      "author": "Notes from Microsoft TechTalks.fi 2016 - RONNIPEDERSEN.COM",
+      "author_url": "https://www.ronnipedersen.com/2016/10/12/notes-from-microsoft-techtalks-fi-2016/",
+      "date": "2017-03-13T14:29:42-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Inventory Secure Boot State and UEFI with ConfigMgr: <a href=\"https://miketerrill.net/2015/10/11/inventory-secure-boot-state-and-uefi-with-configmgr/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2015/10/11/inventory-secure-boot-state-and-uefi-with-configmgr/</a> [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1793,
+      "parent_id": 0,
+      "author": "Adam",
+      "author_url": "",
+      "date": "2017-05-04T05:46:00-07:00",
+      "type": "comment",
+      "content": "<p>We implemented this, but we have almost all Windows 7 devices now.  The only machines that are reporting any data back are Windows 10 and Server 2012 boxes.  Can anyone confirm if this registry key is supposed to exist on Windows 7?  None of the Windows 7 machines that I&#8217;ve checked have the registry key.</p>",
+      "replies": [
+        {
+          "id": 1795,
+          "parent_id": 1793,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-05-04T06:54:34-07:00",
+          "type": "comment",
+          "content": "<p>The key does not exist on systems that don&#8217;t support Secure Boot. This was one way that I found to help determine which machines were in BIOS vs UEFI. Therefore, if the key does not exist, then you can assume the system is in BIOS mode (there is an exception if you deployed Win 7 x64 in UEFI Hybrid mode) since Secure Boot is only supported in UEFI Native mode. In CM CB 1702, there is a new inventory class (SMS_Firmware) that now inventories systems running UEFI (and inventorying Secure Boot is in the Technical Preview).</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1829,
+      "parent_id": 0,
+      "author": "Jerry",
+      "author_url": "",
+      "date": "2017-05-11T05:45:13-07:00",
+      "type": "comment",
+      "content": "<p>Is there any way to put this into a report showing this for all systems in a collection or group?</p>",
+      "replies": [
+        {
+          "id": 1833,
+          "parent_id": 1829,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-05-11T16:27:07-07:00",
+          "type": "comment",
+          "content": "<p>Sure &#8211; ConfigMgr will automatically create the SQL view called v_GS_UEFI_SecureBootState0 that you can use for SSRS reports. There will also be a corresponding Attribute Class called Secure Boot State that you can use for Collection membership queries.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1839,
+      "parent_id": 0,
+      "author": "BIOS and Secure Boot State Detection during a Task Sequence | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/05/13/bios-and-secure-boot-state-detection-during-a-task-sequence/",
+      "date": "2017-05-13T08:59:04-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] feature has showed up in the Technical Preview 1703 release. In the meantime, see my blog called Inventory Secure Boot State and UEFI with ConfigMgr on how to extend hardware inventory in Current Branch 1702 or older in order to collect this [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 5673,
+      "parent_id": 0,
+      "author": "Custom Windows 10 OS Build Number WMI Classes and reporting into SCCM",
+      "author_url": "http://thesccm.com/custom-windows10-osbuildnumber-wmiclasses/",
+      "date": "2019-07-18T18:57:30-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] a typo. Here are some links about how to get registry to hardware inventory, thanks again to Mike: <a href=\"https://miketerrill.net/2015/10/11/inventory-secure-boot-state-and-uefi-with-configmgr/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2015/10/11/inventory-secure-boot-state-and-uefi-with-configmgr/</a> <a href=\"http://www.enhansoft.com/blog/how-to-use-regkeytomof\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">http://www.enhansoft.com/blog/how-to-use-regkeytomof</a> [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 110069,
+      "parent_id": 0,
+      "author": "Windows 10 Resources List – jorgep.com",
+      "author_url": "https://test00.jorgep.com/windows-10-resources-list/",
+      "date": "2022-09-23T20:55:41-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Inventory Secure Boot State and UEFI with ConfigMgr&nbsp;– by Mike Terrill&nbsp; &#8211;&nbsp; [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

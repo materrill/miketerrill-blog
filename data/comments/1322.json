@@ -1,0 +1,47 @@
+{
+  "post_id": 1322,
+  "count": 4,
+  "comments": [
+    {
+      "id": 34281,
+      "parent_id": 0,
+      "author": "Configuring WoL with Configuration Manager – Part 1 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/04/21/configuring-wol-with-configuration-manager-part-1/",
+      "date": "2020-04-28T19:01:19-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] 2, I get into the details on the BIOS/UEFI specific settings for current model HP desktops and in Part 3, I cover the BIOS/UEFI specific settings for current model Dell desktops. These are the only two [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 34282,
+      "parent_id": 0,
+      "author": "Configuring WoL with CM for HP Desktops – Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/04/21/configuring-wol-with-cm-for-hp-desktops-part-2/",
+      "date": "2020-04-28T19:02:02-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] and Configuration Items, modify them for your HP models and test it out in your environment. In Part 3, I cover the BIOS/UEFI specific settings for current model Dell [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 115806,
+      "parent_id": 0,
+      "author": "Anthony",
+      "author_url": "",
+      "date": "2023-11-30T11:24:56-07:00",
+      "type": "comment",
+      "content": "<p>Thanks for putting this together Mike! It was super helpful in accomplishing a general idea we had with making sure our WoL and Deep Sleep Control were compliant using CM. In our environment we had everything set in the BIOS during imaging with Dell Command packages but we&#8217;ve noticed the WoL and Deep Sleep Control settings seem to get defaulted back to original settings during Dell Command | Update updates (or so we think). This helps ensure the values we want are enforced.  Was looking at the about and saw AZMUG just went to MMS Miami and loving all the resources the community puts together. Appreciate you taking the time to make these posts they really help and inform!</p>",
+      "replies": [
+        {
+          "id": 115820,
+          "parent_id": 115806,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2024-01-06T15:15:42-07:00",
+          "type": "comment",
+          "content": "<p>Thanks for the feedback and I am glad it was helpful! MMS is great and I am planning on being at both of them this year. If you make it, be sure to say hi.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

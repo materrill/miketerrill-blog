@@ -1,0 +1,58 @@
+{
+  "post_id": 1575,
+  "count": 5,
+  "comments": [
+    {
+      "id": 109326,
+      "parent_id": 0,
+      "author": "Master patch list for August 30, 2022 @ AskWoody",
+      "author_url": "https://www.askwoody.com/2022/master-patch-list-for-august-30-2022/",
+      "date": "2022-08-30T06:00:46-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] This update on some systems triggers the request for a bitlocker recovery key and if you have no bloody clue&#8230;.as in the case of Mike and his father-in-law &#8220;. This happened to my father-in-law’s [&#8230;]</p>",
+      "replies": [
+        {
+          "id": 109739,
+          "parent_id": 109326,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2022-09-12T15:36:17-07:00",
+          "type": "comment",
+          "content": "<p>This article states: &#8220;Note I have never seen a windows patch turn on bitlocker.&#8221;<br>\nThat is correct, this patch does not turn on BitLocker. In my article, I do not state that it does turn on BitLocker, so I am unsure of where the author of this article gets that impression. As I stated to a previous comment, I am pretty sure the laptop came with Win10 and he created a local account instead of using his MSFT account. When he upgraded it to Win11, that is when BitLocker got enabled but it had no where to store the recovery keys as he never signed on to it with his MSFT account.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 109327,
+      "parent_id": 0,
+      "author": "Bruce Roberts",
+      "author_url": "",
+      "date": "2022-08-30T06:17:55-07:00",
+      "type": "comment",
+      "content": "<p>&#8221; This happened to my father-in-law’s laptop and unfortunately the recovery key was not listed in his Microsoft account. His laptop was basically ransomwared without the ability to pay the ransom (luckily his son-in-law knows a thing or two about deploying Windows).&#8221;</p>\n<p>Was the key in your Microsoft account? (If not, how could you recover?)</p>",
+      "replies": [
+        {
+          "id": 109738,
+          "parent_id": 109327,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2022-09-12T15:32:28-07:00",
+          "type": "comment",
+          "content": "<p>No, it wasn&#8217;t in his account. What I think happened was the laptop came installed with Win10 and he used a local account (instead of his MSFT account). When he upgraded to Win11, it automatically encrypted the drive but had no where to store the recovery keys&#8230;</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 112654,
+      "parent_id": 0,
+      "author": "When Windows updating goes bad — the case of the problematic patch - IT News UG",
+      "author_url": "https://www.itnewsug.com/when-windows-updating-goes-bad-the-case-of-the-problematic-patch/",
+      "date": "2023-03-26T03:14:26-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] the side effects can be disastrous. Just ask Mike Terrill, who writes Mike&#8217;s Tech Blog, who explained recently how the bad side of patching played out for him. Most likely, he had a [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "post_id": 1124,
+  "count": 6,
+  "comments": [
+    {
+      "id": 8139,
+      "parent_id": 0,
+      "author": "Derrell Brame",
+      "author_url": "",
+      "date": "2019-09-09T13:10:43-07:00",
+      "type": "comment",
+      "content": "<p>I got lost around the tsmbootstrap as it is not clear where you got that. the way you wrote this assumes i know where to go, which i do not. also, what/where do you create the directory for the .wim&#8217;s you get from the create usb media?</p>",
+      "replies": [
+        {
+          "id": 8140,
+          "parent_id": 8139,
+          "author": "Derrell Brame",
+          "author_url": "",
+          "date": "2019-09-09T13:26:18-07:00",
+          "type": "comment",
+          "content": "<p>i believe i answered my own question. i was using the standalone boot media and not bootable media. I&#8217;m creating the bootable media now and will go through that.</p>",
+          "replies": [
+            {
+              "id": 8141,
+              "parent_id": 8140,
+              "author": "Derrell Brame",
+              "author_url": "",
+              "date": "2019-09-09T13:30:35-07:00",
+              "type": "comment",
+              "content": "<p>nvm&#8230; still lost</p>",
+              "replies": [
+                {
+                  "id": 8152,
+                  "parent_id": 8141,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2019-09-09T20:27:49-07:00",
+                  "type": "comment",
+                  "content": "<p>Mount the bootable ISO you created and grab the TsmBootStrap.ini and Variables.dat from the SMS\\data directory. Let me know if this still doesn&#8217;t help.<br>\n-Mike</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15729,
+      "parent_id": 0,
+      "author": "Jiske",
+      "author_url": "",
+      "date": "2019-12-04T09:03:17-07:00",
+      "type": "comment",
+      "content": "<p>How does this work when you have two wds servers, with different images. Do you need to create special bootimage like above to import in the other WDS? Or can you just use the bootimage from WDS1 and import it in WDS2 and have the same selection choice to which server F12 must go?</p>",
+      "replies": [
+        {
+          "id": 15896,
+          "parent_id": 15729,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-12-05T20:16:41-07:00",
+          "type": "comment",
+          "content": "<p>If you have multiple WDS servers, then you would just import the required boot images on each of the WDS servers and configure them accordingly.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

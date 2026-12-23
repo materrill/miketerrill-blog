@@ -1,0 +1,58 @@
+{
+  "post_id": 444,
+  "count": 5,
+  "comments": [
+    {
+      "id": 1249,
+      "parent_id": 0,
+      "author": "Jason",
+      "author_url": "",
+      "date": "2016-05-05T05:43:42-07:00",
+      "type": "comment",
+      "content": "<p>Any way to get this from Dell?</p>",
+      "replies": [
+        {
+          "id": 1251,
+          "parent_id": 1249,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-05-05T20:42:12-07:00",
+          "type": "comment",
+          "content": "<p>Hi Jason,<br>\nI do have something for Dell coming &#8211; I have the first part written, just need to finish the second part and then I will publish both of them. Basically, first you need to deploy the Dell Command | Monitor so that the WMI classes and properties get created and populated. Then you can extend the CM hardware inventory to collect the following:<br>\nNamespace: root\\dcim\\sysman<br>\nClass: DCIM_BIOSEnumeration<br>\nProperties: AttributeName, CurrentValue, IsReadOnly, PossibleValues, PossibleValuesDescription</p>\n<p>I hope this is enough to get you pointed in the right direction. Stay tuned for the coming blog posts.<br>\nThanks,<br>\nMike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1563,
+      "parent_id": 0,
+      "author": "Daniel Ratliff",
+      "author_url": "http://www.PotentEngineer.com",
+      "date": "2016-11-16T10:37:22-07:00",
+      "type": "comment",
+      "content": "<p>Hey Mike, you got a typo on step 12. HP not Lenovo. Take care!</p>",
+      "replies": []
+    },
+    {
+      "id": 18743,
+      "parent_id": 0,
+      "author": "Philbert",
+      "author_url": "",
+      "date": "2020-01-08T12:15:10-07:00",
+      "type": "comment",
+      "content": "<p>Anyway to do this for Surface Pro?</p>",
+      "replies": [
+        {
+          "id": 18765,
+          "parent_id": 18743,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-01-08T19:11:35-07:00",
+          "type": "comment",
+          "content": "<p>Unfortunately, not that I can find.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+---
+title: "How to install a Win10 SSU before the LCU using Configuration Manager"
+date: "2018-12-20T20:43:55-07:00"
+lastmod: "2018-12-20T20:48:40-07:00"
+url: "/2018/12/20/how-to-install-a-win10-ssu-before-the-lcu-using-configuration-manager/"
+slug: "how-to-install-a-win10-ssu-before-the-lcu-using-configuration-manager"
+wp_id: 1095
+categories: ["ConfigMgr", "Uncategorized", "Windows 10"]
+tags: ["ConfigMgr", "LCU", "SCCM", "Software Updates", "SSU", "Win10", "Windows 10"]
+description: "If you are involved in patching Windows 10 systems, then you might be familiar with the Servicing Stack Update (SSU) dilemma that has been going on in the Configuration Manager (or SCCM as some like to call it) world..."
+comments: true
+---
+
+<p>If you are involved in patching Windows 10 systems, then you might be familiar with the Servicing Stack Update (SSU) dilemma that has been going on in the Configuration Manager (or SCCM as some like to call it) world lately. If you read the notes at the bottom of a KB for any of the cumulative updates you will see the following:</p>
+<p><span style="text-align:left;color:#000000;text-transform:none;text-indent:0;letter-spacing:normal;font-family:Segoe UI, SegoeUI, 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-style:normal;font-variant:normal;font-weight:400;text-decoration:none;word-spacing:0;float:none;display:inline !important;white-space:normal;orphans:2;background-color:transparent;">Microsoft strongly recommends you install the latest servicing stack update (SSU) for your operating system before installing the latest cumulative update (LCU). SSUs improve the reliability of the update process to mitigate potential issues while installing the LCU. For more information, see </span><a class="managed-link content-anchor-link" href="https://docs.microsoft.com/windows/deployment/update/servicing-stack-updates#why-should-servicing-stack-updates-be-installed-and-kept-up-to-date" target="_blank" rel="noopener" data-bi-name="content-anchor-link" data-content-id="" data-content-type="">Servicing stack updates</a></p>
+<p>Now, if you are getting updates via Microsoft Update, then you have nothing to worry about as MU knows to sequence the SSU before the LCU. However, if you are deploying updates with Configuration Manager, it uses WSUS and cannot (currently) handle the sequencing the SSU before the LCU. So what is a ConfigMgr admin to do? Simple &#8211; it involves a little pixie dust (who doesn&#8217;t like pixie dust?), configuration items, collections and deployments. You see, I got this crazy idea as I was watching my Twitter feed and internal emails going back and forth on how to handle this issue. It was a relatively peaceful afternoon and I had decided to configure some CIs and Baselines to enable and configure BranchCache when I had a light bulb moment. So be sure to thank the <a href="https://2pintsoftware.com/" target="_blank" rel="noopener">2Pint Software</a> guys for spawning this idea (and be sure to check out their downloadable CI to enable BranchCache <a href="https://2pintsoftware.com/download/branchcache-tuner-ci-configmgr/" target="_blank" rel="noopener">here</a>).</p>
+<p>Now here is where the light bulb moment happened &#8211; as I was creating the Configuration Baseline, I happened to notice that they can be comprised of Configuration Items, <em>Software Updates</em>, or other Configuration Baselines. After all, Software Updates are really just CIs. Then I remembered that we can create a collection based on the results of the Configuration Baseline. By creating a collection for your Windows 10 systems &#8211; target the Configuration Baseline and SSU to this collection and then target the LCU to the Compliant collection. This way we can be sure that the SSU gets installed before the LCU.</p>
+<p>Here is a simple example that you can follow for your environment:</p>
+<ol>
+<li>Create a collection called All Windows 10 1709 x64 Clients<br />
+I use DDR information for this: select SMS_R_SYSTEM.ResourceID,SMS_R_SYSTEM.ResourceType,SMS_R_SYSTEM.Name,SMS_R_SYSTEM.SMSUniqueIdentifier,SMS_R_SYSTEM.ResourceDomainORWorkgroup,SMS_R_SYSTEM.Client from SMS_R_System where SMS_R_System.OperatingSystemNameandVersion like &#8220;Microsoft Windows NT Workstation 10.0%&#8221; and SMS_R_System.Build = &#8220;10.0.16299&#8221;<br />
+NOTE: Be careful of &#8220;smart quotes&#8221; if you are copying and pasting this query.</li>
+<li>Make sure you have the latest SSU synchronized in CM. For this example I am using 2018-12 Update for Windows 10 Version 1709 for x64-based Systems (KB4477136).</li>
+<li>Create a new Configuration Baseline<br />
+Name: Windows 10 1709 x64 SSU<br />
+Description: Checks compliance for the Servicing Stack Update KB4477136<br />
+Complete the other items like filtering and the option for co-managed clients as required by your environment.<br />
+<a href="/wp-content/uploads/2018/12/001-Baseline.jpg"><img loading="lazy" data-attachment-id="1096" data-orig-size="638,580" class="alignnone size-medium wp-image-1096" src="/wp-content/uploads/2018/12/001-Baseline.jpg" alt="" width="300" height="273" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></li>
+<li>Click the Add button and select Software Updates. Search for KB4477136 and then expand the Name field so that you select the correct update (and check the box next to it in order to select it).<br />
+<a href="/wp-content/uploads/2018/12/002-Baseline.jpg"><img loading="lazy" data-attachment-id="1097" data-orig-size="724,487" class="alignnone size-medium wp-image-1097" src="/wp-content/uploads/2018/12/002-Baseline.jpg" alt="" width="300" height="202" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></li>
+<li>Deploy the Configuration Baseline to the All Windows 1709 x64 Clients collection created in step 1. Pick a schedule that works with your environment.<br />
+<a href="/wp-content/uploads/2018/12/003-Baseline.jpg"><img loading="lazy" data-attachment-id="1098" data-orig-size="658,662" class="alignnone size-medium wp-image-1098" src="/wp-content/uploads/2018/12/003-Baseline.jpg" alt="" width="298" height="300" sizes="auto, (max-width: 298px) 100vw, 298px" /></a></li>
+<li>On the Deployments tab of the Configuration Baseline, right-click and select Create New Collection &gt; Compliant<br />
+<a href="/wp-content/uploads/2018/12/004-Baseline.jpg"><img loading="lazy" data-attachment-id="1099" data-orig-size="910,289" class="alignnone size-medium wp-image-1099" src="/wp-content/uploads/2018/12/004-Baseline.jpg" alt="" width="300" height="95" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></li>
+<li>For the collection name, enter: All Windows 10 1709 x64 SSU Compliant Clients and configure and evaluation schedule that works for your environment.<br />
+<a href="/wp-content/uploads/2018/12/005-Collection.jpg"><img loading="lazy" data-attachment-id="1100" data-orig-size="713,650" class="alignnone size-medium wp-image-1100" src="/wp-content/uploads/2018/12/005-Collection.jpg" alt="" width="300" height="273" sizes="auto, (max-width: 300px) 100vw, 300px" /></a><a href="/wp-content/uploads/2018/12/006-Collection.jpg"><img loading="lazy" data-attachment-id="1101" data-orig-size="713,650" class="alignnone size-medium wp-image-1101" src="/wp-content/uploads/2018/12/006-Collection.jpg" alt="" width="300" height="273" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></li>
+<li>Run the Configuration Baseline on a client that you know is missing the SSU and it should show up as Non-compliant.<br />
+<a href="/wp-content/uploads/2018/12/007-Non-compliant.jpg"><img loading="lazy" data-attachment-id="1102" data-orig-size="1366,768" class="alignnone size-medium wp-image-1102" src="/wp-content/uploads/2018/12/007-Non-compliant.jpg" alt="" width="300" height="169" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></li>
+<li>Target the SSU to the All Windows 10 1709 x64 Clients collection, make sure a client updates and then rerun the Configuration Baseline. It should now show as Compliant.<br />
+<a href="/wp-content/uploads/2018/12/008-Compliant.jpg"><img loading="lazy" data-attachment-id="1103" data-orig-size="1366,768" class="alignnone size-medium wp-image-1103" src="/wp-content/uploads/2018/12/008-Compliant.jpg" alt="" width="300" height="169" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></li>
+<li>Back in the Configuration Manager Console, after a collection evaluation, the All Windows 10 1709 x64 SSU Compliant collection should now show Win 10 devices that have the SSU installed. You can now use this collection to target the deployment for the LCU.<br />
+<a href="/wp-content/uploads/2018/12/009-Compliant-Collection.jpg"><img loading="lazy" data-attachment-id="1104" data-orig-size="1138,143" class="alignnone size-medium wp-image-1104" src="/wp-content/uploads/2018/12/009-Compliant-Collection.jpg" alt="" width="300" height="38" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></li>
+</ol>
+<p>For more information on SSUs, see the following links:</p>
+<p><a href="https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/ADV990001" target="_blank" rel="noopener">ADV990001 | Latest Servicing Stack Updates</a></p>
+<p><a href="https://docs.microsoft.com/en-us/windows/deployment/update/servicing-stack-updates" target="_blank" rel="noopener">Servicing stack updates</a></p>
+<p><a href="https://www.osdeploy.com/osbuilder/knowledge/servicing-stacks" target="_blank" rel="noopener">Servicing Stacks</a> by <a href="https://twitter.com/SeguraOSD" target="_blank" rel="noopener">@SeguraOSD</a> (he goes into log details in this post)</p>
+<p>Originally posted on <a href="/">https://miketerrill.net/</a></p>

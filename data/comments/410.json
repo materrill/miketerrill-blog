@@ -1,0 +1,143 @@
+{
+  "post_id": 410,
+  "count": 13,
+  "comments": [
+    {
+      "id": 1217,
+      "parent_id": 0,
+      "author": "Martin Eskesen",
+      "author_url": "",
+      "date": "2016-03-23T01:12:24-07:00",
+      "type": "comment",
+      "content": "<p>Hey Mike, great post.</p>\n<p>Would it be possible to pass variable argurments to the script like the config file and password file required by BCU during OSD?</p>",
+      "replies": [
+        {
+          "id": 1218,
+          "parent_id": 1217,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-03-25T19:35:22-07:00",
+          "type": "comment",
+          "content": "<p>Hi Martin &#8211; glad you like the post! Your suggestion sounds like a great future blog post 😉</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2119,
+      "parent_id": 0,
+      "author": "Andrew Kenny",
+      "author_url": "",
+      "date": "2017-06-21T04:33:35-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike</p>\n<p>Thanks &#8211; If you want I can share the OSD part with you?</p>\n<p>Andrew</p>",
+      "replies": [
+        {
+          "id": 2128,
+          "parent_id": 2119,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-06-24T10:29:04-07:00",
+          "type": "comment",
+          "content": "<p>HP&#8217;s can contain many different configurations since at one point in time they had 3 different BIOS teams. In my prior job, we analyzed probably 30 &#8211; 40 different HP models and built the logic into the BIOS settings tool I architected and designed. However, I am no longer in that business so if you want to share what you have and the models you have tested it on, that could help someone else out. Thanks, Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3352,
+      "parent_id": 0,
+      "author": "Andy Mackey",
+      "author_url": "",
+      "date": "2018-07-18T10:13:32-07:00",
+      "type": "comment",
+      "content": "<p>Did you ever write the Task Sequence usage post you mentioned ? I am struggling with getting the BIOS Config util to enable TPM during OSD TS.</p>",
+      "replies": [
+        {
+          "id": 3383,
+          "parent_id": 3352,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-08-04T13:02:07-07:00",
+          "type": "comment",
+          "content": "<p>Not yet, but I have a TPM project coming up after our 1709 upgrade is complete.</p>",
+          "replies": [
+            {
+              "id": 3386,
+              "parent_id": 3383,
+              "author": "Andy Mackey",
+              "author_url": "",
+              "date": "2018-08-04T14:55:48-07:00",
+              "type": "comment",
+              "content": "<p>Thanks, I figured it out !</p>",
+              "replies": []
+            }
+          ]
+        },
+        {
+          "id": 3658,
+          "parent_id": 3352,
+          "author": "Jake",
+          "author_url": "",
+          "date": "2018-11-09T08:59:26-07:00",
+          "type": "comment",
+          "content": "<p>Can you share how you got the task sequence to work?</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3759,
+      "parent_id": 0,
+      "author": "acjuelich",
+      "author_url": "http://deployablesnet.wordpress.com",
+      "date": "2018-12-06T14:33:22-07:00",
+      "type": "comment",
+      "content": "<p>I&#8217;ve gotten this to work for the most part.  Only issue I get while running this in WinPE during the Task Sequence is related to &#8216;MS Digital Marker.&#8217;  Searching points to it being related to TPM which we do not use.  Have you seen this before?  Right now I have just chosen &#8216;continue on error&#8217; to proceed with testing.</p>",
+      "replies": [
+        {
+          "id": 3762,
+          "parent_id": 3759,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-12-06T18:56:37-07:00",
+          "type": "comment",
+          "content": "<p>I have not seen this before &#8211; can you share more information or possibly a screen shot?</p>",
+          "replies": [
+            {
+              "id": 3764,
+              "parent_id": 3762,
+              "author": "acjuelich",
+              "author_url": "http://deployablesnet.wordpress.com",
+              "date": "2018-12-07T07:59:16-07:00",
+              "type": "comment",
+              "content": "<p>Running the TS action in WinPE.  Here is the error snippet:</p>\n<p>\tInstallSoftware\t12/3/2018 9:44:18 AM\t1444 (0x05A4)<br>\n\t\tInstallSoftware\t12/3/2018 9:44:21 AM\t1444 (0x05A4)<br>\nProcess completed with exit code 13\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\n\t\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\n\t\t\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\n\t\t\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\n\t\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\n\t\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\n\t\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\n\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\nCommand line &#8220;D:\\_SMSTaskSequence\\Packages\\KSD00505\\BiosConfigUtility64.exe&#8221;  /Set:&#8221;650G1Config.bin&#8221; /cspwdfile:&#8221;650G1.bin&#8221; returned 13\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\nReleaseSource() for D:\\_SMSTaskSequence\\Packages\\KSD00505.\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\nreference count 1 for the source D:\\_SMSTaskSequence\\Packages\\KSD00505 before releasing\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\nReleased the resolved source D:\\_SMSTaskSequence\\Packages\\KSD00505\tInstallSoftware\t12/3/2018 9:44:24 AM\t1444 (0x05A4)<br>\nProcess completed with exit code 13\tTSManager\t12/3/2018 9:44:24 AM\t612 (0x0264)<br>\n!&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;!\tTSManager\t12/3/2018 9:44:24 AM\t612 (0x0264)<br>\nFailed to run the action: HP 650 G1.<br>\nThe data is invalid. (Error: 0000000D; Source: Windows)\tTSManager\t12/3/2018 9:44:24 AM\t612 (0x0264)</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3821,
+      "parent_id": 0,
+      "author": "materrill",
+      "author_url": "https://materrill.wordpress.com",
+      "date": "2018-12-18T19:32:42-07:00",
+      "type": "comment",
+      "content": "<p>Are you running this as a Run Command Line step?</p>",
+      "replies": [
+        {
+          "id": 4016,
+          "parent_id": 3821,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-12-31T16:22:47-07:00",
+          "type": "comment",
+          "content": "<p>Just in case others come across something similar and stumble across these comments &#8211; the above was solved by reducing the number of settings in the HP BCU answer file to only those settings that were relevant to all systems of the same model. The setting in the answer file that was causing an issue was the MS Digital Marker. This setting is part of the Windows licensing activation on newer systems and is likely unique based on the licensing key and hardware properties. So long story short, make sure this isn&#8217;t in the answer file.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

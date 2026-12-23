@@ -1,0 +1,203 @@
+{
+  "post_id": 747,
+  "count": 19,
+  "comments": [
+    {
+      "id": 2138,
+      "parent_id": 0,
+      "author": "Upgrading the BIOS Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/06/26/upgrading-the-bios-part-2/",
+      "date": "2017-06-26T19:49:29-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] BitLocker to be suspended for x number of reboots or indefinitely. See my previous blog, called How to detect, suspend, and re-enable BitLocker during a Task Sequence, for more information and examples. For 3rd party disk encryption you are on your own. Your best [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2477,
+      "parent_id": 0,
+      "author": "Windows 10 BIOS to UEFI In-place Upgrade Task Sequence using MBR2GPT | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/09/06/windows-10-bios-to-uefi-in-place-upgrade-task-sequence-using-mbr2gpt/",
+      "date": "2017-09-06T21:02:04-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Once the system has been configured for UEFI Native with Secure Boot and booted back up into Windows 10, it is time to re-enable BitLocker. The Re-enable BitLocker Group will run in a full OS and only if the OSDBitLockerStatus equals &#8220;Protected&#8221;. This variable gets set earlier in the Task Sequence before the operating system is upgrade. For more information, see my blog How to detect, suspend, and re-enable BitLocker during a Task Sequence. [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2532,
+      "parent_id": 0,
+      "author": "Simon Whitfield",
+      "author_url": "",
+      "date": "2017-09-20T05:27:03-07:00",
+      "type": "comment",
+      "content": "<p>I&#8217;ve come through to this blog from your BIOS to UEFI inplace upgrade blog. The Set OSDBitLockerStatus step fails for me, when testing the query in the task sequence editor it comes back as access denied. When running the actual task sequence it fails at that step. Is there another mechanism for detecting whether bitlocker is enabled?</p>",
+      "replies": [
+        {
+          "id": 2581,
+          "parent_id": 2532,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-10-09T19:07:04-07:00",
+          "type": "comment",
+          "content": "<p>root\\cimv2\\Security\\MicrosoftVolumeEncryption is a secured namespace so it can only be viewed elevated. If testing from the admin console, you will need to launch the console as administrator in order to be able to use the Test Query feature.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2632,
+      "parent_id": 0,
+      "author": "Dan",
+      "author_url": "",
+      "date": "2017-10-25T17:24:44-07:00",
+      "type": "comment",
+      "content": "<p>Thank you</p>\n<p>If SCCM wasn&#8217;t an option, what is recommended for the management side of things with BitLocker</p>",
+      "replies": [
+        {
+          "id": 2737,
+          "parent_id": 2632,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-11-15T09:48:18-07:00",
+          "type": "comment",
+          "content": "<p>Depends on the level of control &#8211; they are starting to incorporate more BitLocker functionality in Azure connected devices but that will require the latest versions of Windows 10.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3082,
+      "parent_id": 0,
+      "author": "Steve Whitcher",
+      "author_url": "https://www.neighborgeek.net",
+      "date": "2018-06-05T12:47:53-07:00",
+      "type": "comment",
+      "content": "<p>Thanks for a great post, the bit on detecting Bitlocker during a Task Sequence to selectively skip the related steps is exactly what I was looking for. </p>\n<p>I did run into one issue, the wmi query for the Set OSDBitlockerStatus did not work for me as written above.  I had to change it slightly, removing spaces around the equals signs: </p>\n<p>select * from win32_encryptablevolume WHERE driveletter=&#8217;c:&#8217; and protectionstatus=&#8217;1&#8242;</p>\n<p>Thanks again!</p>",
+      "replies": []
+    },
+    {
+      "id": 3483,
+      "parent_id": 0,
+      "author": "Joe",
+      "author_url": "",
+      "date": "2018-09-19T13:27:00-07:00",
+      "type": "comment",
+      "content": "<p>Thanks for this blog post Mike. I wish they would at least change the wording to Suspend Bitlocker instead of Disable. That would have saved me some time in my TS.</p>",
+      "replies": []
+    },
+    {
+      "id": 3708,
+      "parent_id": 0,
+      "author": "rohitc36",
+      "author_url": "http://expertsadvise.tk",
+      "date": "2018-11-28T03:16:02-07:00",
+      "type": "comment",
+      "content": "<p>Reblogged this on <a href=\"https://systemcenterexperts.wordpress.com/2018/11/28/how-to-detect-suspend-and-re-enable-bitlocker-during-a-task-sequence/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">system center experts</a>.</p>",
+      "replies": []
+    },
+    {
+      "id": 3788,
+      "parent_id": 0,
+      "author": "Dustin",
+      "author_url": "",
+      "date": "2018-12-12T12:48:22-07:00",
+      "type": "comment",
+      "content": "<p>Great post, though I have a question.  I&#8217;m using the multiple reboot Suspend/Disable step, then changing a bunch of BIOS settings (enable VTx, etc.).  After that I boot to PE and do MBR2GPT, immediately followed by a step to convert Legacy to UEFI boot(using a 1E plug in).  After it reboots into the OS it is unable to enable BitLocker again.  I&#8217;ve tried using the step you have above, Manage-bde -protectors -enable C: , and even manually doing it from Control Panel.  All fail with 80070002 (cannot find the file specified).  Note:  all above steps work on a machine built from scratch, though in that scenario I turn on BitLocker after the BIOS to UEFI conversion.</p>\n<p>Any advice?</p>",
+      "replies": [
+        {
+          "id": 4014,
+          "parent_id": 3788,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-12-31T16:14:49-07:00",
+          "type": "comment",
+          "content": "<p>You need to delete the protectors and recreate them once the system is UEFI. Depending on the encryption algorithm you are using, you might be better off decrypting and encrypting with a newer encryption algorithm. Check this blog for more details on the different types: <a href=\"https://blogs.technet.microsoft.com/dubaisec/2016/03/04/bitlocker-aes-xts-new-encryption-type/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://blogs.technet.microsoft.com/dubaisec/2016/03/04/bitlocker-aes-xts-new-encryption-type/</a><br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4303,
+      "parent_id": 0,
+      "author": "IPU-Woes",
+      "author_url": "",
+      "date": "2019-01-17T08:52:51-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike</p>\n<p>On the re-enable bitlocker step, the condition for OSDBitLockerStatus equals protected. In my test this does not re-enable BitLocker as it says the condition is FALSE, which is correct as I disabled BitLocker earlier in the TS.</p>\n<p>Am I missing something here? I&#8217;ve added this into the Post Processing group in an IPU TS. So when In Place is finished BitLocker is still suspended.</p>",
+      "replies": [
+        {
+          "id": 4437,
+          "parent_id": 4303,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-02-12T18:57:45-07:00",
+          "type": "comment",
+          "content": "<p>I set the OSDBitLockerStatus at the beginning so that the same sequence can be used on systems with and without BitLocker. That way, on the flip side, we know what the starting state was and what actions need to be performed. In other words when starting if the system had BitLocker enabled, then re-enable BitLocker. Otherwise do nothing since BitLocker wasn&#8217;t enabled at the start. Hopefully that makes sense.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4616,
+      "parent_id": 0,
+      "author": "Kevin",
+      "author_url": "",
+      "date": "2019-03-05T10:06:15-07:00",
+      "type": "comment",
+      "content": "<p>So after reading over what I just posted, I can tell you the DRA is not getting applied b/c the &#8220;unique identifier&#8221; setting is not getting applied from the GPO that we have linked to the OU.</p>\n<p>According to the online help for this setting:</p>\n<p>Computer Config &gt; Policies &gt; Administrative Templates &gt; Windows Components &gt; BitLocker Drive Encryption &gt; &#8220;Provide the unique identifiers for your organization&#8221;</p>\n<p>Identification fields are required for management of certificate-based data recovery agents on BitLocker-protected drives. BitLocker will only manage and update certificate-based data recovery agents when the identification field is present on a drive and is identical to the value configured on the computer. The identification field can be any value of 260 characters or fewer.</p>\n<p>The status for the &#8220;no DRA&#8221; computer shows the identification field is &#8220;unknown&#8221; :</p>\n<p>    Size:                 231.97 GB<br>\n    BitLocker Version:    2.0<br>\n    Conversion Status:    Used Space Only Encrypted<br>\n    Percentage Encrypted: 100.0%<br>\n    Encryption Method:    XTS-AES 128<br>\n    Protection Status:    Protection On<br>\n    Lock Status:          Unlocked<br>\n    Identification Field: Unknown<br>\n    Key Protectors:<br>\n        Numerical Password<br>\n        TPM</p>\n<p>So now my question if I have confirmed the GPO with the setting is linked to the correct OU, and gpresult shows it &#8220;should&#8221; be applied, why would this setting be missing?</p>",
+      "replies": [
+        {
+          "id": 4889,
+          "parent_id": 4616,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-04-05T10:54:12-07:00",
+          "type": "comment",
+          "content": "<p>Honestly I am not sure. Have you solved it or opened up a case with Microsoft support yet?</p>",
+          "replies": [
+            {
+              "id": 4891,
+              "parent_id": 4889,
+              "author": "Kevin H.",
+              "author_url": "",
+              "date": "2019-04-05T16:05:24-07:00",
+              "type": "comment",
+              "content": "<p>The &#8220;manage-bde.exe -sI c:&#8221; command would not work during the deploy b/c the computer based group policies hadn&#8217;t really been applied yet.  It might sound crazy, but what we did was add a Group Policy setting to our BitLocker GPO to create a Scheduled Task that runs the manage-bde command &#8220;immediately, one time&#8221; on next start up.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4658,
+      "parent_id": 0,
+      "author": "Kevin H.",
+      "author_url": "",
+      "date": "2019-03-12T09:16:47-07:00",
+      "type": "comment",
+      "content": "<p>No matter what syntax I try, I get an error when trying to run &#8220;manage-bde.exe -SetIdentifier c:&#8221; as a Command Line task to populate the volume identifier as set by my GPO.  </p>\n<p>If I pause my TS and run the command by hand in a command prompt, I see</p>\n<p>ERROR: An error occurred code 0x80070490):<br>\nElement not found.</p>\n<p>Other manage-bde commands work (-status, -protectors get).</p>",
+      "replies": []
+    },
+    {
+      "id": 90611,
+      "parent_id": 0,
+      "author": "Bob Snodgrass",
+      "author_url": "",
+      "date": "2021-01-30T13:10:58-07:00",
+      "type": "comment",
+      "content": "<p>Just in case anyone else runs into this cut-n-paste issue, when you copy the WMI Query: above you&#8217;ll need to fix the right and left single quotes above around the C: and 1 values with single quotes.  Otherwise you&#8217;ll get a 80041017 error when the WMI Query fails.  Another poster above mentioned they had to remove spaces but that&#8217;s not the issue and I suspect that when they did that they retyped the quotes at the same time and thought the spaces were the issue.  Also note that unlike many WMI Queries the TS Editors &#8220;Test query&#8221; button won&#8217;t work because it requires elevated rights.  If the fix above is made it will run in the TS since they always run with elevated rights.</p>",
+      "replies": [
+        {
+          "id": 94890,
+          "parent_id": 90611,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2021-08-28T16:34:24-07:00",
+          "type": "comment",
+          "content": "<p>Yep &#8211; always be careful when copying and pasting, especially quotes. 😉</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

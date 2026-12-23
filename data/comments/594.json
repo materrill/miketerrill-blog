@@ -1,0 +1,217 @@
+{
+  "post_id": 594,
+  "count": 20,
+  "comments": [
+    {
+      "id": 1519,
+      "parent_id": 0,
+      "author": "Rich Mawdsley",
+      "author_url": "",
+      "date": "2016-10-19T02:19:05-07:00",
+      "type": "comment",
+      "content": "<p>There is another setting in which will disable the ability to communicate with Windows Update, but will continue to allow the Store to work.</p>\n<p>&#8220;Turn Off Access To All Windows Update Features&#8221;</p>\n<p>Computer Configuration/Administrative Templates/System/Internet Communication Management/Internet Communication Settings</p>",
+      "replies": [
+        {
+          "id": 1523,
+          "parent_id": 1519,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-10-19T19:03:48-07:00",
+          "type": "comment",
+          "content": "<p>Yep &#8211; you are right Rich. Thanks for that tip as well!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1521,
+      "parent_id": 0,
+      "author": "Don",
+      "author_url": "",
+      "date": "2016-10-19T09:28:53-07:00",
+      "type": "comment",
+      "content": "<p>Good information, thanks.  Does this also disable the ability to install a driver from Microsoft when an unknown device is plugged into the PC?</p>",
+      "replies": [
+        {
+          "id": 1524,
+          "parent_id": 1521,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-10-19T19:04:49-07:00",
+          "type": "comment",
+          "content": "<p>Hi Don, I haven&#8217;t tested it but I imagine it would block it as well.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1554,
+      "parent_id": 0,
+      "author": "Dietmar",
+      "author_url": "https://www.einfaches-netzwerk.at/",
+      "date": "2016-11-08T08:58:30-07:00",
+      "type": "comment",
+      "content": "<p>Thanks! Do you think this setting will be separated from Store in future?</p>",
+      "replies": [
+        {
+          "id": 1558,
+          "parent_id": 1554,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-11-13T07:29:47-07:00",
+          "type": "comment",
+          "content": "<p>Not sure, but you can try the setting that Rich suggested: “Turn Off Access To All Windows Update Features”</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1559,
+      "parent_id": 0,
+      "author": "Dietmar",
+      "author_url": "https://www.einfaches-netzwerk.at/",
+      "date": "2016-11-14T10:30:21-07:00",
+      "type": "comment",
+      "content": "<p>We set &#8220;Turn Off Access To All Windows Update Features&#8221; but this does not remove the link &#8220;Check online for updates from Microsoft Update&#8221;. One more setting we miss in Windows 10.</p>",
+      "replies": [
+        {
+          "id": 1561,
+          "parent_id": 1559,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-11-14T19:44:19-07:00",
+          "type": "comment",
+          "content": "<p>Good to know &#8211; I know it disappears with the other setting. I will provide feedback to Microsoft on it.<br>\nThanks,<br>\nMike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1605,
+      "parent_id": 0,
+      "author": "Jesse",
+      "author_url": "",
+      "date": "2016-12-28T01:55:23-07:00",
+      "type": "comment",
+      "content": "<p>Any news on this subject?</p>",
+      "replies": [
+        {
+          "id": 1611,
+          "parent_id": 1605,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-01-05T19:17:22-07:00",
+          "type": "comment",
+          "content": "<p>None that I know of &#8211; maybe we will see something with the Windows 10 Creator&#8217;s Update.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1701,
+      "parent_id": 0,
+      "author": "Chris",
+      "author_url": "",
+      "date": "2017-03-01T12:28:56-07:00",
+      "type": "comment",
+      "content": "<p>This does not seem to work for me with Win10 1607 LTSB.  I have Specify intranet Microsoft update service location enabled for SCCM, but when I also enable Do not connect to any Windows Update internet Locations, the Check online for updates from Microsoft Update link remains.  Even after a GPUpdate force and or reboot.  Have you come across any other methods for removing this link from 1607?</p>",
+      "replies": [
+        {
+          "id": 1702,
+          "parent_id": 1701,
+          "author": "Chris",
+          "author_url": "",
+          "date": "2017-03-01T13:04:38-07:00",
+          "type": "comment",
+          "content": "<p>Disregard my previous comment.  This does in fact seem to be working.  Thanks for the post!</p>",
+          "replies": [
+            {
+              "id": 2846,
+              "parent_id": 1702,
+              "author": "kent.persson@swedive.com",
+              "author_url": "",
+              "date": "2018-01-24T07:42:54-07:00",
+              "type": "comment",
+              "content": "<p>Do you still have access to Microsoft Store? When I enables this value, then I&#8217;m missing Microsoft Store 😦</p>",
+              "replies": [
+                {
+                  "id": 2863,
+                  "parent_id": 2846,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2018-02-06T20:06:20-07:00",
+                  "type": "comment",
+                  "content": "<p>No, and I mention that in bold in the blog: &#8220;If you enable this setting, you will not only disable the ability to check online for updates from Microsoft Update, but <strong>you will also disable the ability to install software from the Windows Store</strong>.&#8221; It is a catch-22 until the later version of Windows 10.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1723,
+      "parent_id": 0,
+      "author": "How to Remove “Windows 10 Creators Update is on its way” link using ConfigMgr | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/03/28/how-to-remove-windows-10-creators-update-is-on-its-way-link-using-configmgr/",
+      "date": "2017-03-28T20:02:43-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] turn off checking for updates from Microsoft Update on managed systems (see my other blog on how to Disable &#8220;Check online for updates from Microsoft Update&#8221; in Windows 10 on how to get rid of that link on enterprise managed [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2312,
+      "parent_id": 0,
+      "author": "Henk",
+      "author_url": "",
+      "date": "2017-07-27T03:36:33-07:00",
+      "type": "comment",
+      "content": "<p>We want to create the follow settings:<br>\n-. Updates are distributed through SCCM/WSUS<br>\n-. The user can&#8217;t check online for Microsoft updates.<br>\n-. Windows Store needs to work<br>\n-. Drivers must be installed if new hardware is pluged in.</p>\n<p>Anyone suggestions to achieve this ?</p>",
+      "replies": [
+        {
+          "id": 2448,
+          "parent_id": 2312,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-09-03T14:04:16-07:00",
+          "type": "comment",
+          "content": "<p>Hi Henk,<br>\nWindows 10 1703 has this option:<br>\nRemove access to use all Windows Update features<br>\nBy enabling the Group Policy setting under Computer Configuration\\Administrative Templates\\Windows Components\\Windows update\\Remove access to use all Windows update features, administrators can disable the &#8220;Check for updates&#8221; option for users. Any background update scans, downloads and installations will continue to work as configured.<br>\n<a href=\"https://docs.microsoft.com/en-us/windows/deployment/update/waas-wu-settings\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://docs.microsoft.com/en-us/windows/deployment/update/waas-wu-settings</a></p>\n<p>I have not tested it yet, but it sounds like it should work and achieve what you are trying to do.<br>\n-Mike</p>",
+          "replies": [
+            {
+              "id": 2845,
+              "parent_id": 2448,
+              "author": "kent.persson@swedive.com",
+              "author_url": "",
+              "date": "2018-01-24T07:39:55-07:00",
+              "type": "comment",
+              "content": "<p>Does not work for me.<br>\nAlso, if i set the value =  Do not connecet to any Windows Update Internet locations to enabled, then our Microsoft Store is not working</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2839,
+      "parent_id": 0,
+      "author": "Tom",
+      "author_url": "",
+      "date": "2018-01-19T06:10:40-07:00",
+      "type": "comment",
+      "content": "<p>The  “Turn Off Access To All Windows Update Features” setting will also prevent Windows Defender/SCEP/FEP from searching the Microsoft Update URL for definitions. Automatic updating from MMPC and internal sources will continue to work as they are defined by this group policy setting: &#8220;Define the order of sources for downloading definition updates&#8221;</p>",
+      "replies": [
+        {
+          "id": 3395,
+          "parent_id": 2839,
+          "author": "FCOA",
+          "author_url": "",
+          "date": "2018-08-06T14:53:48-07:00",
+          "type": "comment",
+          "content": "<p>Tom, Could you confirm that “Turn Off Access To All Windows Update Features” in conjunction with MMPC as your default source of Defender/SCEP signature definitions, allowed you to continue to receive AV signature updates? Were there any other side effects of this configuration to consider?  Thanks.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "post_id": 126,
+  "count": 2,
+  "comments": [
+    {
+      "id": 477,
+      "parent_id": 0,
+      "author": "Including Pre-Flight Checks in Your Ultimate Task Sequence - 1E Blogs - Insight and debate on IT Efficiency | 1E Blogs - Insight and debate on IT Efficiency",
+      "author_url": "http://blogs.1e.com/2014/10/03/including-pre-flight-checks-in-your-ultimate-task-sequence-2/",
+      "date": "2014-10-07T00:45:12-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &#8211; 1E Product Manager &#8211; has created a fantastic blog with instructions on how to do it: Creating Your Own TS Templates…check it [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 491,
+      "parent_id": 0,
+      "author": "IT-DevConnections Session Links | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2014/10/09/it-devconnections-session-links/",
+      "date": "2014-10-09T21:04:53-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &larr; ConfigMgr 2012 R2 OSD: Create Your Own TS&nbsp;Templates [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

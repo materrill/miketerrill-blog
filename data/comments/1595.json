@@ -1,0 +1,90 @@
+{
+  "post_id": 1595,
+  "count": 8,
+  "comments": [
+    {
+      "id": 115833,
+      "parent_id": 0,
+      "author": "Pin",
+      "author_url": "",
+      "date": "2024-07-15T22:03:52-07:00",
+      "type": "comment",
+      "content": "<p>Tried the script on windows 11, I got the error bellow, is it this method not working on windows 11 ?</p>\n<p>New-CimInstance : The requested operation is not supported.<br>At line:1 char:19</p>\n<ul>\n<li>… $Result = New-CimInstance -Namespace &#8216;rootcimv2mdmdmmap&#8217; -ClassN …</li>\n<li><del>~</del><del>~</del><del>~</del><del>~</del><del>~</del><del>~</del><del>~</del><del>~</del><del>~</del><del>~</del><del>~</del>~~\n<ul>\n<li>CategoryInfo : NotImplemented: (MDM_Policy_Config01_Bluetooth02:CimInstance) [New-CimInstance], CimException</li>\n<li>FullyQualifiedErrorId : MI RESULT 7,Microsoft.Management.Infrastructure.CimCmdlets.NewCimInstanceCommand</li>\n</ul>\n</li>\n</ul>",
+      "replies": [
+        {
+          "id": 115835,
+          "parent_id": 115833,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2024-07-16T15:54:45-07:00",
+          "type": "comment",
+          "content": "<p>Are you running it as SYSTEM?</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 115837,
+      "parent_id": 0,
+      "author": "P",
+      "author_url": "",
+      "date": "2024-08-06T20:19:08-07:00",
+      "type": "comment",
+      "content": "<p>it worked for me. I can&#8217;t find the link to the article for enabling it:</p>\n<p>&#8220;In the links above, I have also created a CI and Baseline that will enable file transfer again by clearing the ServicesAllowedList value. &#8220;</p>",
+      "replies": [
+        {
+          "id": 115842,
+          "parent_id": 115837,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2024-10-14T21:04:53-07:00",
+          "type": "comment",
+          "content": "<p>Hmm&#8230;you are right. I must have missed that. Sorry for the late reply, however, I have updated it with links to both if you still need it.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 115852,
+      "parent_id": 0,
+      "author": "ramprasadbuchi",
+      "author_url": "http://ramprasadbuchi.wordpress.com",
+      "date": "2025-03-24T06:42:53-07:00",
+      "type": "comment",
+      "content": "<p>hello materrill,</p>\n<p>thank you so much for the configuration details, iwas testing this policy on couple of device on dell and hp laptops but after enforcing this policy pairing is not successful, it showing as driver error the device where we have applied this configuration policy. </p>",
+      "replies": [
+        {
+          "id": 115853,
+          "parent_id": 115852,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2025-03-26T19:22:45-07:00",
+          "type": "comment",
+          "content": "<p>I would open a support case up with the device manufacturer to see if they have GUID that can be used (like what I needed to do for the Polycom devices).</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 115876,
+      "parent_id": 0,
+      "author": "Le Hoa",
+      "author_url": "",
+      "date": "2025-06-10T20:39:33-07:00",
+      "type": "comment",
+      "content": "<p>I followed the instructions but it returns Error what is going on</p>\n<p>Computer Name:HO-HOALX1-L1Evaluation Time:11/6/2025 10:33:44 AM&nbsp;Baseline Name:Bluetooth File Transfer – DisableRevision:1Compliance State:ErrorNon-Compliance Severity:CriticalDescription:Summary:NameRevisionTypeBaseline<br>PolicyCompliance<br>StateNon-Compliance<br>SeverityDiscovery<br>FailuresNon-Compliant<br>RulesRemediated<br>RulesConflicting<br>Rules</p>\n<p><a>Bluetooth File Transfer – Disable</a>&nbsp;1&nbsp;Baseline&nbsp;ErrorCritical2100</p>\n<p><a>Bluetooth File Transfer – Disable</a>&nbsp;2&nbsp;Application ConfigurationRequiredErrorCritical1000Details:</p>\n<p>Name:Bluetooth File Transfer – DisableType:BaselineRevision:1Compliance State:ErrorNon-Compliance Severity:CriticalDescription:Non-Compliant Rules:SettingNameSettingTypeSettingDescriptionRule NameRule DescriptionSeverityInstance DataBluetooth File Transfer – DisableOther Bluetooth File Transfer – Disable CriticalExpressionCurrentValueInstanceSourceRuleTypeRequired AppNot-DetectedBluetooth File Transfer – DisableValueDiscovery Failures:Errors:Error TypeError CodeError DescriptionError SourceCI Discovery Error0x87d00327Script is not signedCCM</p>\n<p>Name:Bluetooth File Transfer – DisableType:Application ConfigurationRevision:2Compliance State:ErrorNon-Compliance Severity:CriticalDescription:Discovery Failures:Errors:Error TypeError CodeError DescriptionError SourceCI Discovery Error0x87d00327Script is not signedCCM</p>",
+      "replies": [
+        {
+          "id": 115877,
+          "parent_id": 115876,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2025-06-24T16:22:12-07:00",
+          "type": "comment",
+          "content": "<p>Looks like you have script signing enabled: &#8220;Script is not signed&#8221;</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

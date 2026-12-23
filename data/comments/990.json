@@ -1,0 +1,170 @@
+{
+  "post_id": 990,
+  "count": 16,
+  "comments": [
+    {
+      "id": 2872,
+      "parent_id": 0,
+      "author": "carpetbomberz",
+      "author_url": "http://carpetbomberz.com/",
+      "date": "2018-02-12T10:47:27-07:00",
+      "type": "comment",
+      "content": "<p>Reblogged this on <a href=\"http://carpetbomberz.com/2018/02/12/adding-windows-10-version-bios-mode-and-secure-boot-state-to-bginfo/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">Carpet Bomberz Inc.</a> and commented:<br>\nMike Terrill&#8217;s got some very useful tweaks to the SysInternals BGInfo desktop app. Will be adapting this for work real soon now.</p>",
+      "replies": []
+    },
+    {
+      "id": 2873,
+      "parent_id": 0,
+      "author": "carpetbomberz",
+      "author_url": "http://carpetbomberz.com/",
+      "date": "2018-02-13T08:58:40-07:00",
+      "type": "comment",
+      "content": "<p>Mike thanks for packaging this all up and wrapping it with a bow. Very much appreciated.</p>\n<p>I&#8217;m noting some errors testing the .vbs file. And it&#8217;s my lack of programming skills more than anything that&#8217;s causing the issue. When I test either .vbs script in an elevated cmd prompt I get an error on the last Echo command in the If-Else conditional</p>\n<p>type mismatch Echo</p>\n<p>This is just running the command as: cscript SecureBoot.vbs</p>\n<p>And this is in both of the .vbs files. I&#8217;m looking up anything I can about syntax on echo or type mismatches, but I cannot seem to get this to display the Secure Boot and Boot Mode on. Secure Boot displays as: (none) as does the Boot Mode.</p>\n<p>It&#8217;s happening on a 1709 and 1607 W10 ENT install.</p>",
+      "replies": [
+        {
+          "id": 2889,
+          "parent_id": 2873,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-02-24T16:34:15-07:00",
+          "type": "comment",
+          "content": "<p>For some reason BGInfo &amp; BGInfo64 requires you to remove the &#8216;wscript.&#8217; in order for it to read the output. Don&#8217;t ask me why, that&#8217;s just how it is. For testing purposes on the command line with cscript, I put wscript.echo in the script. Once I get it working the way I like, I then remove it and use it with BGInfo(64).</p>",
+          "replies": [
+            {
+              "id": 2891,
+              "parent_id": 2889,
+              "author": "carpetbomberz",
+              "author_url": "http://carpetbomberz.com/",
+              "date": "2018-02-24T16:39:40-07:00",
+              "type": "comment",
+              "content": "<p>Mike, thanks so much for that follow-up. I will give it a whirl and see if I can get it working.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2874,
+      "parent_id": 0,
+      "author": "Windows 10 Soup Sandwiches – Skatterbrainz Blog",
+      "author_url": "https://skatterbrainz.wordpress.com/2018/02/14/windows-10-soup-sandwiches/",
+      "date": "2018-02-13T22:03:36-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Customize and Push BGInfo to Desktops (script) [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2876,
+      "parent_id": 0,
+      "author": "adding BIOS Mode and Secure Boot state to BGInfo | Firmware Security",
+      "author_url": "http://firmwaresecurity.com/2018/02/14/adding-bios-mode-and-secure-boot-state-to-bginfo/",
+      "date": "2018-02-14T13:15:26-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Adding Windows 10 Version, BIOS Mode and Secure Boot State to&nbsp;BGInfo [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2888,
+      "parent_id": 0,
+      "author": "Newsletter: February 24, 2018 – Notes from MWhite",
+      "author_url": "http://notesfrommwhite.net/2018/02/24/newsletter-february-24-2018/",
+      "date": "2018-02-24T14:24:38-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] 10 Version, BIOS Mode, and Secure Boot State to BGInfo This is a very interesting and useful article.  I use BGInfo in my templates for all my VMs &#8211; Windows anyway, and I find it quite [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2896,
+      "parent_id": 0,
+      "author": "Windows 10 Version in BGInfo | Dennis Bray's Virtual Place",
+      "author_url": "http://vminstructor.com/2018/02/27/windows-10-version-in-bginfo/",
+      "date": "2018-02-27T15:59:11-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] via Adding Windows 10 Version, BIOS Mode and Secure Boot State to BGInfo [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 4474,
+      "parent_id": 0,
+      "author": "John V. Kumpf",
+      "author_url": "",
+      "date": "2019-02-19T14:39:25-07:00",
+      "type": "comment",
+      "content": "<p>This seems also helpful and in the same spirit:</p>\n<p>Identifier: OS 32 or 64:<br>\nWMI Query: SELECT OSArchitecture from Win32_OperatingSystem</p>\n<p>(Of course, if you&#8217;ve selected BGInfo vs BGInfo64 at the start, this information might be redundant. I run BGInfo (32bit) always and then this query tells OS bitness.)</p>",
+      "replies": []
+    },
+    {
+      "id": 4487,
+      "parent_id": 0,
+      "author": "BGinfo Updating MDT Default Templates – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/bginfo-updating-mdt-default-templates",
+      "date": "2019-02-22T09:09:33-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] information: This image below is pretty close to the default, after adding 2 of the items Mike Terrill blogged about, and one additional Item based on a TS [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 4817,
+      "parent_id": 0,
+      "author": "jllorente",
+      "author_url": "http://javierllorente.es",
+      "date": "2019-03-29T05:11:23-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike!</p>\n<p>Just a small addition: Lenovo is a bit tricky with their BIOS information, so the Model field only shows the alphanumeric model number (something like 20F9003SUK). To see the full product name you need to gather either the SystemFamily value from ComputerSystem or the Version value from ComputerSystemProduct (which for the model number I mentioned before is ThinkPad T460s)</p>\n<p>The queries for this would be the following:<br>\nSELECT SystemFamily FROM Win32_ComputerSystem<br>\nSELECT Version FROM Win32_ComputerSystemProduct</p>\n<p>By the way, thanks for this useful post. 🙂</p>\n<p>Regards from Spain,<br>\n&#8212; Wayfarer</p>",
+      "replies": [
+        {
+          "id": 4886,
+          "parent_id": 4817,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-04-05T10:43:15-07:00",
+          "type": "comment",
+          "content": "<p>Yep &#8211; I probably should have mentioned that for Lenovo. I wrote a blog on this back in my 1e days: <a href=\"https://www.1e.com/news-insights/blogs/getting-ready-for-windows-10-using-configuration-manager-inventory/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://www.1e.com/news-insights/blogs/getting-ready-for-windows-10-using-configuration-manager-inventory/</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 10400,
+      "parent_id": 0,
+      "author": "Marilyn Christie",
+      "author_url": "",
+      "date": "2019-10-10T10:33:42-07:00",
+      "type": "comment",
+      "content": "<p>Very Useful!  Thank you Mike.</p>",
+      "replies": []
+    },
+    {
+      "id": 73331,
+      "parent_id": 0,
+      "author": "Frederic Hall",
+      "author_url": "",
+      "date": "2020-11-04T06:15:08-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, the vbs scripts are not working reliably, as it seems that the subkey &#8220;state&#8221; is deprecated or mostly absent. I can&#8217;t find it on a win10 1909 (and later ). Verified on three PCs booted in UEFI Mode (but non secure mode).<br>\nRegards from Germany Frederic</p>",
+      "replies": [
+        {
+          "id": 89644,
+          "parent_id": 73331,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2021-01-24T17:43:53-07:00",
+          "type": "comment",
+          "content": "<p>Hi Frederic, sorry to hear that you are having an issue with this. I have validated that these keys exist and are working correctly on newer builds in our work environment along with my colleagues labs. If you figure out what is happening in your environment, please let me know.<br>\nThanks,<br>\nMike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 115878,
+      "parent_id": 0,
+      "author": "Tori",
+      "author_url": "https://www.torirowland.com/",
+      "date": "2025-07-12T04:42:37-07:00",
+      "type": "comment",
+      "content": "<p>This is a really helpful tip for quickly identifying system configurations.</p>",
+      "replies": []
+    }
+  ]
+}

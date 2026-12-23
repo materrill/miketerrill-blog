@@ -1,0 +1,37 @@
+{
+  "post_id": 1701,
+  "count": 3,
+  "comments": [
+    {
+      "id": 115887,
+      "parent_id": 0,
+      "author": "delicately80203965f3",
+      "author_url": "",
+      "date": "2026-04-17T00:30:57-07:00",
+      "type": "comment",
+      "content": "<p>Nice work, Mike. As always 🙂</p>",
+      "replies": []
+    },
+    {
+      "id": 115888,
+      "parent_id": 0,
+      "author": "Son Nguyen",
+      "author_url": "",
+      "date": "2026-04-17T02:54:49-07:00",
+      "type": "comment",
+      "content": "<p>Thank you Mike.</p>\n<p>In my time SCCM was the only sustem we have. We are now fully autopilot laptop build process.</p>\n<p>I am interested to hear a bit more about 2Pint Software <a href=\"https://materrill.wordpress.com/?action=user_content_redirect&amp;uuid=e8ad12d6bed9f7647e5d02646cea20b6940c4aee5daa21a03400f03c9d1e17f2&amp;blog_id=59107279&amp;post_id=1701&amp;user_id=0&amp;subs_id=416982279&amp;signature=64e1b01c82252bc4eeb5fc2d9123f9ad&amp;email_name=new-post&amp;user_email=sonnguyen35@gmail.com&amp;encoded_url=aHR0cHM6Ly8ycGludHNvZnR3YXJlLmNvbS8&amp;email_id=74366fc8a8d21aebd5ea73ffe0450d30\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://materrill.wordpress.com/?action=user_content_redirect&#038;uuid=e8ad12d6bed9f7647e5d02646cea20b6940c4aee5daa21a03400f03c9d1e17f2&#038;blog_id=59107279&#038;post_id=1701&#038;user_id=0&#038;subs_id=416982279&#038;signature=64e1b01c82252bc4eeb5fc2d9123f9ad&#038;email_name=new-post&#038;user_email=sonnguyen35@gmail.com&#038;encoded_url=aHR0cHM6Ly8ycGludHNvZnR3YXJlLmNvbS8&#038;email_id=74366fc8a8d21aebd5ea73ffe0450d30</a>  DeployR <a href=\"https://materrill.wordpress.com/?action=user_content_redirect&amp;uuid=98fbd54c9cad30e9cc093355ee7e67f768b56ee5a1c2605a2d312805ac2f786e&amp;blog_id=59107279&amp;post_id=1701&amp;user_id=0&amp;subs_id=416982279&amp;signature=ab88f744c6214716713908beaba647a0&amp;email_name=new-post&amp;user_email=sonnguyen35@gmail.com&amp;encoded_url=aHR0cHM6Ly8ycGludHNvZnR3YXJlLmNvbS9wcm9kdWN0cy9kZXBsb3ly&amp;email_id=74366fc8a8d21aebd5ea73ffe0450d30\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://materrill.wordpress.com/?action=user_content_redirect&#038;uuid=98fbd54c9cad30e9cc093355ee7e67f768b56ee5a1c2605a2d312805ac2f786e&#038;blog_id=59107279&#038;post_id=1701&#038;user_id=0&#038;subs_id=416982279&#038;signature=ab88f744c6214716713908beaba647a0&#038;email_name=new-post&#038;user_email=sonnguyen35@gmail.com&#038;encoded_url=aHR0cHM6Ly8ycGludHNvZnR3YXJlLmNvbS9wcm9kdWN0cy9kZXBsb3ly&#038;email_id=74366fc8a8d21aebd5ea73ffe0450d30</a></p>\n<p>Best regards Sonny</p>",
+      "replies": [
+        {
+          "id": 115889,
+          "parent_id": 115888,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2026-04-17T08:12:22-07:00",
+          "type": "comment",
+          "content": "<p>Sure &#8211; I will be writing some blogs here on DeployR, as well as on the 2Pint blog site. We also have a bunch of videos on our YouTube channel where you can learn more about it &#8211; <a href=\"https://www.youtube.com/@2PintSoftware\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://www.youtube.com/@2PintSoftware</a></p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "post_id": 1,
+  "count": 7,
+  "comments": [
+    {
+      "id": 2808,
+      "parent_id": 0,
+      "author": "Vern Bateman",
+      "author_url": "",
+      "date": "2018-01-02T07:12:55-07:00",
+      "type": "comment",
+      "content": "<p>Hey Mike, I was watching your presentation you did for the Chicago User Group on Task Sequences..Any chance you will be posting your task sequence for a Wipe and Load soon. Once again thanks for all you do for the community!</p>",
+      "replies": []
+    },
+    {
+      "id": 3505,
+      "parent_id": 0,
+      "author": "Kevin H.",
+      "author_url": "",
+      "date": "2018-09-26T19:09:55-07:00",
+      "type": "comment",
+      "content": "<p>Mike, I just discovered your site today. So much great information!!  I wonder if you could do me a favor and tell me where to start (with your multitude of blog posts) if I&#8217;m looking for help in deploying Win 10 to a Dell after setting it to UEFI + Secure Boot.</p>",
+      "replies": [
+        {
+          "id": 3512,
+          "parent_id": 3505,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-10-01T21:04:59-07:00",
+          "type": "comment",
+          "content": "<p>Thanks! A pretty generic TS will deploy to Dell systems just fine. However, the goal should be to boot a system up regardless of how it is configured (BIOS or UEFI), convert it if needed and then continue the TS like usual.</p>",
+          "replies": [
+            {
+              "id": 3518,
+              "parent_id": 3512,
+              "author": "Kevin H.",
+              "author_url": "",
+              "date": "2018-10-03T07:14:52-07:00",
+              "type": "comment",
+              "content": "<p>I agree a one-TS-for-all model is the way to go. I was looking for advice on how to navigate your many blog posts to see how you have done it.  I did read the post that included a link to a sample TS. I cannot import it however. I get the following error:</p>\n<p>Cannot validate a dependency to Operating System Image PHX0000A</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3515,
+      "parent_id": 0,
+      "author": "Kevin H.",
+      "author_url": "",
+      "date": "2018-10-02T03:24:09-07:00",
+      "type": "comment",
+      "content": "<p>We&#8217;ve been using the MDT 2013 TS for a while with Dell computers. We&#8217;re currently doing BitLocker (with TPM+PIN for laptops). I&#8217;d like to switch to UEFI+Secure Boot. We also have a bunch of legacy Win 7. Will the MDT TS properly format a blank drive for a UEFI computer that we want to enable BitLocker for?  Which of your blog posts do I start with?  Did you ever right a post for a &#8220;blank drive&#8221;?</p>",
+      "replies": []
+    },
+    {
+      "id": 68962,
+      "parent_id": 0,
+      "author": "Jeremy",
+      "author_url": "",
+      "date": "2020-10-16T13:09:28-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike &#8211; I was just looking at your Configuring WoL with CM for Dell Desktops – Part 3 post, and I am trying to do something similar with Dell BIOS settings and just AutoOn settings with CI\\CB.  Can you share the AutoOn CI that you have set so I can compare? Your post has gotten me so close.</p>",
+      "replies": [
+        {
+          "id": 71058,
+          "parent_id": 68962,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-10-25T17:49:43-07:00",
+          "type": "comment",
+          "content": "<p>It should be in the download and you should be able to import it into your test site. If not, let me know. The setting name is simply &#8216;Auto On&#8217; and it takes the following values &#8211; 1-Disable, 2-Everyday, 3-Weekdays, 4-Select days.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

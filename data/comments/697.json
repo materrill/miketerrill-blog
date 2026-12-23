@@ -1,0 +1,193 @@
+{
+  "post_id": 697,
+  "count": 18,
+  "comments": [
+    {
+      "id": 1629,
+      "parent_id": 0,
+      "author": "Using MBR2GPT with Configuration Manager OSD | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/01/15/using-mbr2gpt-with-configuration-manager-osd/",
+      "date": "2017-01-15T15:50:45-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &larr; Getting Started with&nbsp;MBR2GPT [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1630,
+      "parent_id": 0,
+      "author": "Using MBR2GPT with Configuration Manager OSD | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/01/15/using-mbr2gpt-with-configuration-manager-osd/",
+      "date": "2017-01-15T15:50:45-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &larr; Getting Started with&nbsp;MBR2GPT [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1631,
+      "parent_id": 0,
+      "author": "BIOS to UEFI made easier with Windows 10 Creators Update | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/01/15/bios-to-uefi-made-easier-with-windows-10-creators-update/",
+      "date": "2017-01-15T15:52:13-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] my next post, Getting Started with MBR2GPT, we will talk a look at this tool in action and keep in mind that this is pre-release software for [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1635,
+      "parent_id": 0,
+      "author": "Mathieu Aït Azzouzene",
+      "author_url": "",
+      "date": "2017-01-16T08:29:06-07:00",
+      "type": "comment",
+      "content": "<p>Sounds good, thanks for sharing!<br>\nDo you know if the tool is already compatible with Windows 10 CB</p>",
+      "replies": [
+        {
+          "id": 1638,
+          "parent_id": 1635,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-01-16T20:55:46-07:00",
+          "type": "comment",
+          "content": "<p>Works? I have only tested it on build 15002 but I plan on testing it on 1607 (CBB). Is it supported in 1607? Nope Will it be supported on 1607 in the future? I don&#8217;t know.</p>",
+          "replies": [
+            {
+              "id": 1642,
+              "parent_id": 1638,
+              "author": "materrill",
+              "author_url": "https://materrill.wordpress.com",
+              "date": "2017-01-18T10:02:25-07:00",
+              "type": "comment",
+              "content": "<p>FYI&#8230;I tested on 1607 with and without BitLocker and it is failing:<br>\nLayoutConversion: Layout conversion failed. Error: 0x00000032[gle=0x00000032]<br>\nCannot perform layout conversion. Error: 0x00000032[gle=0x00000032]</p>",
+              "replies": []
+            },
+            {
+              "id": 1654,
+              "parent_id": 1638,
+              "author": "Martony",
+              "author_url": "",
+              "date": "2017-01-19T12:55:20-07:00",
+              "type": "comment",
+              "content": "<p>Thank you for letting us know</p>",
+              "replies": []
+            },
+            {
+              "id": 1657,
+              "parent_id": 1638,
+              "author": "Mathieu Aït Azzouzene",
+              "author_url": "",
+              "date": "2017-01-20T08:27:53-07:00",
+              "type": "comment",
+              "content": "<p>Too bad! I&#8217;ll wait&#8230;</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1649,
+      "parent_id": 0,
+      "author": "François",
+      "author_url": "",
+      "date": "2017-01-19T02:05:01-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike,</p>\n<p>Could you confirm that this still be a destructive process for data hosted on the machine? I know that it&#8217;s written in the first paragraph but with the explaination after I&#8217;m not sure.<br>\nBecause it seems to beatiful to be true.</p>\n<p>Thank you</p>",
+      "replies": [
+        {
+          "id": 1651,
+          "parent_id": 1649,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-01-19T09:27:04-07:00",
+          "type": "comment",
+          "content": "<p>This is a <strong>non</strong>-destructive process &#8211; it simply changes the disk layout from MBR to GPT without data loss.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1784,
+      "parent_id": 0,
+      "author": "Herman van Drie",
+      "author_url": "",
+      "date": "2017-05-02T07:55:15-07:00",
+      "type": "comment",
+      "content": "<p>Got the same error as Materrill attempting to perform a somewhat unsupported conversion during a OS refresh from Offline Windows 7 to Windows 10 1703 in a WinPE 10.0.14393 (1607):</p>\n<p>2017-05-03 01:18:27, Info                         MBR2GPT: Performing the layout conversion<br>\n2017-05-03 01:18:27, Error                        LayoutConversion: Layout conversion failed. Error: 0x00000032[gle=0x00000032]<br>\n2017-05-03 01:18:27, Error                        Cannot perform layout conversion. Error: 0x00000032[gle=0x00000032]<br>\n2017-05-03 01:18:27, Info                         MBR2GPT: Partition information at error point</p>\n<p>Using process monitor I attempted to monitor what happened. I see that mbr2gpt utilizes the process vds.exe (Virtual Disk Service) and shows some errors that might be related to function requests to VDS that aren&#8217;t available in the winpe 10.0.14393 (1607)&#8217;s VDS.</p>\n<p>As soon as I grab a WinPE 10.0.15063 (1703), and run the same mbr2gpt command, it converts the volume beautifully.<br>\nBefore I run off to using the ADK 1703, I wanna make sure that the signature problem is fixed properly, causing requirement to disable Secure Boot. I didn&#8217;t see much follow up on that&#8230;<br>\nIn my opinion, 2 choices: go with ADK 1703&#8217;s WinPE, or attempt to &#8216;upgrade&#8217; 1607 WinPE with 1703 binaries for the VDS service.</p>",
+      "replies": [
+        {
+          "id": 1794,
+          "parent_id": 1784,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-05-04T06:43:49-07:00",
+          "type": "comment",
+          "content": "<p>Stay on the supported path and use the WinPE from ADK 1703. If you don&#8217;t want to (or can&#8217;t) disable Secure Boot in order to install ADK 1703, then wait for a fix which is TBA.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2904,
+      "parent_id": 0,
+      "author": "gator",
+      "author_url": "",
+      "date": "2018-03-09T14:24:58-07:00",
+      "type": "comment",
+      "content": "<p>So, If I have Windows 10 version 1511, I can make a copy of MBR2GPT.EXE and paste to the 1511 version and run it with success?</p>",
+      "replies": [
+        {
+          "id": 2973,
+          "parent_id": 2904,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-04-22T16:23:56-07:00",
+          "type": "comment",
+          "content": "<p>No &#8211; unsupported. Boot from a supported version of WinPE that has MBR2GPT and run it from there.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3607,
+      "parent_id": 0,
+      "author": "Brolin Empey",
+      "author_url": "",
+      "date": "2018-10-26T14:18:36-07:00",
+      "type": "comment",
+      "content": "<p>I successfully used the MBR2GPT program included with Windows Server 2019 for an offline conversion of a SATA drive connected via USB as an external drive because I did not have a sufficiently new version of Windows 10 nor WinPE that includes MBR2GPT.  Before I realised that Windows Server 2019 includes MBR2GPT, I too tried to retrofit MBR2GPT into my old version of Windows 10 but had the same failure mode as previous posters:<br>\n“Cannot perform layout conversion. Error: 0x00000032”<br>\nI searched the Internet (using DuckDuckGo) for this error message and found this post.</p>",
+      "replies": [
+        {
+          "id": 3614,
+          "parent_id": 3607,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-10-29T20:22:41-07:00",
+          "type": "comment",
+          "content": "<p>You should be able to download any of the ADK versions that include the latest version of WinPE, in which all the recent ones have MBR2GPT since Creator&#8217;s Update. If you are still having issues, I would dig into the log files that mbr2gpt creates. They will be in the %windir% directory &#8211; diagerr.xml, diagwrn.xml, setupact.log, and setuperr.log.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 93646,
+      "parent_id": 0,
+      "author": "Venkat",
+      "author_url": "",
+      "date": "2021-07-01T10:02:14-07:00",
+      "type": "comment",
+      "content": "<p>The MBR2GPT in my case does not work and the log says this. I am not aware how that Partition Number 0 came which is preventing the conversion. Do you have an idea? Is it some malware created partition? Is it possible to delete it using an app like Gpart? would the disk be bootable after deletion? Presently the disk is bootable and works fine. Is it only third party programs that can overcome this problem?</p>\n<p>[06/28/2021 08:29.45.573] WudfCoInstaller: Created marker file C:\\WINDOWS\\system32\\drivers\\Msft_User_WpdFs_01_11_00.Wdf.</p>\n<p>2021-06-28 15:05:16, Info                         MBR2GPT was explicitly asked to run in full OS mode.<br>\n2021-06-28 15:05:16, Info                         MBR2GPT: Attempting to convert disk 0<br>\n2021-06-28 15:05:16, Info                         MBR2GPT: Retrieving layout of disk<br>\n2021-06-28 15:05:16, Info                         MBR2GPT: Initial partition information<br>\n2021-06-28 15:05:16, Info                         ===========================================================<br>\n2021-06-28 15:05:16, Info                         Partition layout for disk: 0<br>\n2021-06-28 15:05:16, Info                         Partition style          : MBR<br>\n2021-06-28 15:05:16, Info                         MBR signature: 2436502349<br>\n2021-06-28 15:05:16, Info                         Number of partitions     : 5<br>\n2021-06-28 15:05:16, Info                         ===================PARTITION===============================<br>\n2021-06-28 15:05:16, Info                              Number: 1<br>\n2021-06-28 15:05:16, Info                                Type: 7<br>\n2021-06-28 15:05:16, Info                                Boot: Yes<br>\n2021-06-28 15:05:16, Info                          Recognized: Yes<br>\n2021-06-28 15:05:16, Info                               Style: 0<br>\n2021-06-28 15:05:16, Info                              Offset: 1048576<br>\n2021-06-28 15:05:16, Info                              Length: 104857600<br>\n2021-06-28 15:05:16, Info                              Volume: \\\\?\\Volume{8d87eb44-ba3b-11e5-aca7-806e6f6e6963}\\<br>\n2021-06-28 15:05:16, Info                               Drive: None<br>\n2021-06-28 15:05:16, Info                             NT Path: \\Device\\HardDisk0\\Partition1<br>\n2021-06-28 15:05:16, Info                         ===================PARTITION===============================<br>\n2021-06-28 15:05:16, Info                              Number: 2<br>\n2021-06-28 15:05:16, Info                                Type: 7<br>\n2021-06-28 15:05:16, Info                                Boot: No<br>\n2021-06-28 15:05:16, Info                          Recognized: Yes<br>\n2021-06-28 15:05:16, Info                               Style: 0<br>\n2021-06-28 15:05:16, Info                              Offset: 105906176<br>\n2021-06-28 15:05:16, Info                              Length: 185428082688<br>\n2021-06-28 15:05:16, Info                              Volume: \\\\?\\Volume{8d87eb45-ba3b-11e5-aca7-806e6f6e6963}\\<br>\n2021-06-28 15:05:16, Info                               Drive: C:\\<br>\n2021-06-28 15:05:16, Info                             NT Path: \\Device\\HardDisk0\\Partition2<br>\n2021-06-28 15:05:16, Info                         ===================PARTITION===============================<br>\n2021-06-28 15:05:16, Info                              Number: 3<br>\n2021-06-28 15:05:16, Info                                Type: 7<br>\n2021-06-28 15:05:16, Info                                Boot: No<br>\n2021-06-28 15:05:16, Info                          Recognized: Yes<br>\n2021-06-28 15:05:16, Info                               Style: 0<br>\n2021-06-28 15:05:16, Info                              Offset: 185533988864<br>\n2021-06-28 15:05:16, Info                              Length: 157286400000<br>\n2021-06-28 15:05:16, Info                              Volume: \\\\?\\Volume{8d87eb46-ba3b-11e5-aca7-806e6f6e6963}\\<br>\n2021-06-28 15:05:16, Info                               Drive: D:\\<br>\n2021-06-28 15:05:16, Info                             NT Path: \\Device\\HardDisk0\\Partition3<br>\n2021-06-28 15:05:16, Info                         ===================PARTITION===============================<br>\n2021-06-28 15:05:16, Info                              Number: 0<br>\n2021-06-28 15:05:16, Info                                Type: 15<br>\n2021-06-28 15:05:16, Info                                Boot: No<br>\n2021-06-28 15:05:16, Info                          Recognized: No<br>\n2021-06-28 15:05:16, Info                               Style: 0<br>\n2021-06-28 15:05:16, Info                              Offset: 342820388864<br>\n2021-06-28 15:05:16, Info                              Length: 157286400000<br>\n2021-06-28 15:05:16, Info                              Volume: , Error:0x00000012<br>\n2021-06-28 15:05:16, Info                               Drive: None<br>\n2021-06-28 15:05:16, Info                             NT Path: \\Device\\HardDisk0\\Partition0<br>\n2021-06-28 15:05:16, Info                         ===================PARTITION===============================<br>\n2021-06-28 15:05:16, Info                              Number: 4<br>\n2021-06-28 15:05:16, Info                                Type: 7<br>\n2021-06-28 15:05:16, Info                                Boot: No<br>\n2021-06-28 15:05:16, Info                          Recognized: Yes<br>\n2021-06-28 15:05:16, Info                               Style: 0<br>\n2021-06-28 15:05:16, Info                              Offset: 342821437440<br>\n2021-06-28 15:05:16, Info                              Length: 157285351424<br>\n2021-06-28 15:05:16, Info                              Volume: \\\\?\\Volume{e7040264-b9ca-11e5-b279-83dd5a2580dd}\\<br>\n2021-06-28 15:05:16, Info                               Drive: F:\\<br>\n2021-06-28 15:05:16, Info                             NT Path: \\Device\\HardDisk0\\Partition4<br>\n2021-06-28 15:05:16, Info                         ===========================================================<br>\n2021-06-28 15:05:16, Info                         ESP partition size will be 104857600<br>\n2021-06-28 15:05:16, Info                         MBR2GPT: Validating layout, disk sector size is: 512 bytes<br>\n2021-06-28 15:05:16, Error                        ValidateLayout: Unrecognized partition found, index 3<br>\n2021-06-28 15:05:16, Error                        Disk layout validation failed for disk 0<br>\n2021-06-28 15:05:16, Info                         MBR2GPT: Partition information at error point</p>",
+      "replies": [
+        {
+          "id": 94894,
+          "parent_id": 93646,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2021-08-28T17:36:27-07:00",
+          "type": "comment",
+          "content": "<p>How many primary partitions are there? There can only be three primary partitions. Also, that partition type15 might be a OEM partition. If you want to delete it, I would clone it or make a backup. Diskpart should be able to delete that partition.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "post_id": 1190,
+  "count": 10,
+  "comments": [
+    {
+      "id": 48537,
+      "parent_id": 0,
+      "author": "Niels Ziegler",
+      "author_url": "",
+      "date": "2020-07-09T09:37:18-07:00",
+      "type": "comment",
+      "content": "<p>Does it work with AD groups too?</p>",
+      "replies": [
+        {
+          "id": 50864,
+          "parent_id": 48537,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-07-19T17:04:13-07:00",
+          "type": "comment",
+          "content": "<p>That I haven&#8217;t tested as this environment is strictly AAD.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 61285,
+      "parent_id": 0,
+      "author": "Paul R",
+      "author_url": "",
+      "date": "2020-09-07T03:38:37-07:00",
+      "type": "comment",
+      "content": "<p>So &#8211; I could login using the old Remote Desktop client with my AzureAD account, but not with the new client. I added the AzureAD account into the RDG, and thought that this would fix it, but it doesnt for me and others. The new client still fails when trying to login with a password error &#8220;The password used to connect to the remote PC didn&#8217;t work&#8221;. Definately the right password and am a bit perplexed as to what the issue is, is there any other tweaks that you know of.</p>",
+      "replies": [
+        {
+          "id": 63557,
+          "parent_id": 61285,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-09-20T19:58:37-07:00",
+          "type": "comment",
+          "content": "<p>You might need to disable NLA (&#8220;Allow connections only from computers running Remote Desktop with Network Level Authentication&#8221;) and then add the following to the remote desktop connection file:<br>\nenablecredsspsupport:i:0<br>\nauthentication level:i:2</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 93937,
+      "parent_id": 0,
+      "author": "DJ",
+      "author_url": "",
+      "date": "2021-07-20T01:45:09-07:00",
+      "type": "comment",
+      "content": "<p>Great post MIke. I would assume this would be possible to do via Intune for multiple users on devices joined to AAD ?</p>",
+      "replies": [
+        {
+          "id": 94895,
+          "parent_id": 93937,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2021-08-28T17:37:16-07:00",
+          "type": "comment",
+          "content": "<p>It should be possible via a PowerShell script delivered via Intune.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 93948,
+      "parent_id": 0,
+      "author": "George Z",
+      "author_url": "",
+      "date": "2021-07-20T19:52:38-07:00",
+      "type": "comment",
+      "content": "<p>Actually that works great. Thank you.</p>\n<p>Is there a way that to happen automatically when a machine is joined to azure ad without the need to add people manually?</p>",
+      "replies": [
+        {
+          "id": 94896,
+          "parent_id": 93948,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2021-08-28T17:38:34-07:00",
+          "type": "comment",
+          "content": "<p>You could likely do it using a PowerShell script and delivering it via Intune.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 94287,
+      "parent_id": 0,
+      "author": "Daniel Donda",
+      "author_url": "",
+      "date": "2021-08-09T06:41:07-07:00",
+      "type": "comment",
+      "content": "<p>Thank you !</p>",
+      "replies": []
+    },
+    {
+      "id": 111521,
+      "parent_id": 0,
+      "author": "Azure Ad",
+      "author_url": "https://www.infrassist.com/how-to-add-azure-ad-user-to-remote-desktop-users-group-if-a-device-is-connected-with-azure-ad-joined/",
+      "date": "2022-12-07T12:19:04-07:00",
+      "type": "comment",
+      "content": "<p>Thank you Sharing that me also used Azure ad Remote Desktop Users Group if a Device is Connected with Azure AD Joined</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "post_id": 1014,
+  "count": 2,
+  "comments": [
+    {
+      "id": 3430,
+      "parent_id": 0,
+      "author": "Michael",
+      "author_url": "",
+      "date": "2018-08-28T12:58:33-07:00",
+      "type": "comment",
+      "content": "<p>will this work in an upgrade sequence too? I am testing it, but thought you may know already :).</p>",
+      "replies": [
+        {
+          "id": 3510,
+          "parent_id": 3430,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-10-01T21:01:00-07:00",
+          "type": "comment",
+          "content": "<p>It should work for any type of TS.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

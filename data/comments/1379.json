@@ -1,0 +1,36 @@
+{
+  "post_id": 1379,
+  "count": 3,
+  "comments": [
+    {
+      "id": 39782,
+      "parent_id": 0,
+      "author": "My Tesla Journey | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/05/24/my-tesla-journey/",
+      "date": "2020-05-25T15:29:47-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] And this is only just the start of my Tesla journey. To be continued&#8230; [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 50861,
+      "parent_id": 0,
+      "author": "My Tesla Solar Performance 2020 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/07/19/my-tesla-solar-performance-2020/",
+      "date": "2020-07-19T16:54:09-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] See my previous posts for more information: My Tesla Journey Part 1 My Tesla Journey Part 2 [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 89628,
+      "parent_id": 0,
+      "author": "My Tesla Solar Performance 2020 ROI Analysis | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2021/01/24/my-tesla-solar-performance-2020-roi-analysis/",
+      "date": "2021-01-24T16:49:35-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] are probably wondering how my first full year ROI turned out for my solar decision. At the end of My Tesla Journey Part 2, I listed out the following variables that ultimately influenced my [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "post_id": 1264,
+  "count": 2,
+  "comments": [
+    {
+      "id": 33099,
+      "parent_id": 0,
+      "author": "Configuring WoL with CM for HP Desktops – Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/04/21/configuring-wol-with-cm-for-hp-desktops-part-2/",
+      "date": "2020-04-22T15:49:10-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &larr; Configuring WoL with Configuration Manager &#8211; Part 1       Search [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 34277,
+      "parent_id": 0,
+      "author": "Configuring WoL with CM for Dell Desktops – Part 3 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/04/28/configuring-wol-with-cm-for-dell-desktops-part-3/",
+      "date": "2020-04-28T18:58:49-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] In Configuring WoL with Configuration Manager – Part 1, I covered the settings that are required to enable Wake-On-LAN that are not hardware manufacturer specific. In Part 2 I cover the BIOS (UEFI) specific settings for current HP desktops and in Part 3, I am going to go over the BIOS (UEFI) specific settings for current model Dell desktops. There are multiple ways to configure BIOS settings on Dell desktops and laptops. Dell provides Dell Command | Configure, which is a command line utility that can be used to get and set BIOS settings and can even be used to set multiple settings using an answer file. Dell also provides the Dell Command | PowerShell Provider, which is a module that makes BIOS configuration manageable through PowerShell. Another method for managing Dell systems is by using the Dell Command | Integration Suite for System Center. The Dell Command | Integration Suite for System Center is a console extension for Microsoft Endpoint Manager Configuration Manager (MEMCM – previously called System Center Configuration Manager) that integrates the other Dell Command Suite components. Dell is also starting to provide direct WMI access (without any required dependencies), but it is only supported on Gen 10 systems and Gen 9 systems running a current BIOS (any generation below is out of luck). Lastly, Dell also provides Dell Command | Monitor. Dell Command | Monitor not only enables administrators to inventory and monitor Dell systems (see my blogs How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part 1 and Part 2), it enables BIOS settings to be modified using WMI. The downside is that it needs to be running in the full OS and cannot be used in WinPE. However, since I like collecting Dell specific inventory with MEMCM and I will be enforcing/monitoring WoL BIOS settings in the full OS, I will be using the WMI methods that Dell Command | Monitor enables in this blog. [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

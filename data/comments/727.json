@@ -1,0 +1,119 @@
+{
+  "post_id": 727,
+  "count": 11,
+  "comments": [
+    {
+      "id": 1672,
+      "parent_id": 0,
+      "author": "ersatyle",
+      "author_url": "http://",
+      "date": "2017-02-03T09:43:31-07:00",
+      "type": "comment",
+      "content": "<p>that&#8217;s cool, just in time for me to rewrite completely my task sequence, yay!<br>\nDo you know if it works across all model or is limited to the newer one?<br>\nthanks for sharing!</p>",
+      "replies": [
+        {
+          "id": 1676,
+          "parent_id": 1672,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-02-03T19:51:52-07:00",
+          "type": "comment",
+          "content": "<p>Not sure, as there isn&#8217;t much information on it yet.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1714,
+      "parent_id": 0,
+      "author": "CodeyH",
+      "author_url": "",
+      "date": "2017-03-13T13:54:14-07:00",
+      "type": "comment",
+      "content": "<p>Used this last week. Very handy to have.</p>",
+      "replies": []
+    },
+    {
+      "id": 1759,
+      "parent_id": 0,
+      "author": "Philippe",
+      "author_url": "",
+      "date": "2017-04-20T02:22:37-07:00",
+      "type": "comment",
+      "content": "<p>I used steps mentioned and got this error in my TS</p>\n<p>The task sequence execution engine failed executing the action (Latitude 7370) in the group (Dell) with the error code 2<br>\nAction output: &#8230; kages\\ls100278\\hapi is a directory. Setting directory security<br>\nContent successfully downloaded at C:\\_SMSTaskSequence\\Packages\\LS100278.<br>\nResolved source to &#8216;C:\\_SMSTaskSequence\\Packages\\LS100278&#8217;<br>\nCommand line for extension .exe is &#8220;%1&#8221; %*<br>\nSet command line: Run command line<br>\nWorking dir &#8216;C:\\_SMSTaskSequence\\Packages\\LS100278&#8217;<br>\nExecuting command line: Run command line<br>\nCommand line &#8220;C:\\_SMSTaskSequence\\Packages\\LS100278\\Flash64W.exe&#8221;  /b=L7370_1.9.3.exe /s returned 2<br>\nReleaseSource() for C:\\_SMSTaskSequence\\Packages\\LS100278.<br>\nreference count 1 for the source C:\\_SMSTaskSequence\\Packages\\LS100278 before releasing<br>\nReleased the resolved source C:\\_SMSTaskSequence\\Packages\\LS100278. The operating system reported error 2: The system cannot find the file specified. </p>\n<p>With /s /r option, I got error 6 and the BIOS is never updated.<br>\nwithout any option the update wizard start and then crash with error 2<br>\nplease note that I run this update after OS and drivers instllation. so I am not in the WinPE</p>\n<p>any Idea?</p>\n<p>thanks for help</p>",
+      "replies": [
+        {
+          "id": 1763,
+          "parent_id": 1759,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-24T11:19:16-07:00",
+          "type": "comment",
+          "content": "<p>Sorry &#8211; I am not sure on that one, you might have to call Dell Support. But if you are running in the full OS, there is a 32-bit subsystem and the regular Bios upgrade exe should run just fine. Flash64w is mainly intended when running in 64-bit only (without a 32-bit subsystem), although it should work fine either way.</p>",
+          "replies": []
+        },
+        {
+          "id": 4933,
+          "parent_id": 1759,
+          "author": "Joseph WIlson",
+          "author_url": "",
+          "date": "2019-04-11T11:23:32-07:00",
+          "type": "comment",
+          "content": "<p>Exit code 2 and 6 are both reboot exit codes, so you would need to add them as return codes on your task sequence step so it succeeds that step.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1799,
+      "parent_id": 0,
+      "author": "Peter K",
+      "author_url": "",
+      "date": "2017-05-04T21:49:39-07:00",
+      "type": "comment",
+      "content": "<p>Is this compatible under WinPE Version 6.3 (win 8.1). I&#8217;ve done as suggested and I receive the following error during the task sequence upon running that step &#8220;0x0000000A&#8221; so I&#8217;m guessing it may not be. I&#8217;ve also tried disabling 64bit redirection for BIOS upgrade step but still the same error is given.</p>",
+      "replies": [
+        {
+          "id": 1801,
+          "parent_id": 1799,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-05-05T08:29:39-07:00",
+          "type": "comment",
+          "content": "<p>That error means &#8220;The environment is incorrect&#8221;. The Dell Support Page for Flash64w (<a href=\"http://www.dell.com/support/home/us/en/04/drivers/DriversDetails?driverId=V5PJD\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">http://www.dell.com/support/home/us/en/04/drivers/DriversDetails?driverId=V5PJD</a>) says that Windows 8.1 64-bit is supported. If you can&#8217;t get it to work, I&#8217;d suggest logging a support ticket with Dell.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2139,
+      "parent_id": 0,
+      "author": "Upgrading the BIOS Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/06/26/upgrading-the-bios-part-2/",
+      "date": "2017-06-26T19:49:32-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Dell requires a utility called Flash64w in order to flash in WinPE x64 (see First look – Dell 64-bit Flash BIOS Utility). [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2899,
+      "parent_id": 0,
+      "author": "Éric Sylvain Périard",
+      "author_url": "https://www.facebook.com/app_scoped_user_id/927744577359630/",
+      "date": "2018-02-28T11:41:56-07:00",
+      "type": "comment",
+      "content": "<p>In case someone tries to use the tool on Dell 9020 Non-AIO. It is not compatible.</p>\n<p>See thread</p>\n<p><a href=\"https://www.dell.com/community/Enterprise-Client/Dell-9020-WinPE-x64-Flash64W-exe-BIOS-A22/m-p/6011368/highlight/false#M5660\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://www.dell.com/community/Enterprise-Client/Dell-9020-WinPE-x64-Flash64W-exe-BIOS-A22/m-p/6011368/highlight/false#M5660</a></p>",
+      "replies": []
+    },
+    {
+      "id": 3819,
+      "parent_id": 0,
+      "author": "Dell Bios Upgrade in OSD WinPE x64 – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/dell-bios-upgrade-in-osd-winpe-x64",
+      "date": "2018-12-18T10:19:05-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Ok, So for a long time, You couldn’t upgrade Dell’s Bios in WinPE x64 because they didn’t have native x64 bios installer, this has recently changed. – Download HERE Mike wrote up a nice intro to the new utility HERE [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "post_id": 67,
+  "count": 4,
+  "comments": [
+    {
+      "id": 34,
+      "parent_id": 0,
+      "author": "Peter Clark",
+      "author_url": "http://",
+      "date": "2014-05-07T10:45:24-07:00",
+      "type": "comment",
+      "content": "<p>All the best for Tech Ed Mike, I look forward to watching the recordings from your sessions.</p>",
+      "replies": []
+    },
+    {
+      "id": 38,
+      "parent_id": 0,
+      "author": "RF",
+      "author_url": "",
+      "date": "2014-05-15T13:49:27-07:00",
+      "type": "comment",
+      "content": "<p>Are the powershell scripts that you used during the Tech-ED session available for download anywhere? I missed the beginning of the class, but anxious to take a look at those materials and give it a go.</p>",
+      "replies": [
+        {
+          "id": 39,
+          "parent_id": 38,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2014-05-15T15:18:25-07:00",
+          "type": "comment",
+          "content": "<p>I am not sure why they did not show up on the TechEd site, but I will be posting them on my blog as soon as I get a chance.  Thanks for coming to my session and I hope you found it useful.</p>",
+          "replies": [
+            {
+              "id": 42,
+              "parent_id": 39,
+              "author": "RF",
+              "author_url": "",
+              "date": "2014-05-19T10:02:56-07:00",
+              "type": "comment",
+              "content": "<p>I absolutly did. I found the links on your blog and look forward to putting the information to use. Cheers!</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

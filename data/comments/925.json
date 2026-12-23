@@ -1,0 +1,491 @@
+{
+  "post_id": 925,
+  "count": 46,
+  "comments": [
+    {
+      "id": 2479,
+      "parent_id": 0,
+      "author": "Vinod",
+      "author_url": "",
+      "date": "2017-09-07T05:39:28-07:00",
+      "type": "comment",
+      "content": "<p>Excellent article. How about in Wipe and load scenario? Can we use MBR2GPT as well ? Also we have Windows 7 running with bitlocker. So when we upgrade wipe and load method do we need to also reset the TPM after disabling the bitlocker ?</p>",
+      "replies": [
+        {
+          "id": 2489,
+          "parent_id": 2479,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-09-10T10:41:31-07:00",
+          "type": "comment",
+          "content": "<p>Thanks! I have a BIOS to UEFI Task Sequence for Wipe-and-Load that I covered at MMSMOA, but it does not use MBR2GPT. Rather it uses the TSUEFIDrive variable that Microsoft introduced in CB1610. I can see a use case for using MBR2GPT in a non-destructive Wipe-and-Load (one that doesn&#8217;t format and partition the disk but clears everything outside of the protected directories). This would be where you might be going from x86 to x64 but want to keep the USMT capture locally. As for Win7 with BitLocker, it will depend on what you want to do TPM ownership. The TPM can be used after a re-image, but it will say with limited functionality. Also, you might want to leverage the newer crypto algorithms and flash it to TPM 2.0 if capable.</p>",
+          "replies": [
+            {
+              "id": 2490,
+              "parent_id": 2489,
+              "author": "Vinod",
+              "author_url": "",
+              "date": "2017-09-10T12:40:05-07:00",
+              "type": "comment",
+              "content": "<p>Thanks Mike. Can you let me know the URL where i can find the BIOS to UEFI TS for Wipe and Load.</p>",
+              "replies": [
+                {
+                  "id": 2492,
+                  "parent_id": 2490,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2017-09-11T10:28:32-07:00",
+                  "type": "comment",
+                  "content": "<p>I don&#8217;t have a blog that specifically explains the BIOS to UEFI for Wipe and Load, but I will be making both of my Task Sequences downloadable in Part 2 of my Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control blog post.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2480,
+      "parent_id": 0,
+      "author": "BRANDON HILGEMAN",
+      "author_url": "http://www.derployment.com",
+      "date": "2017-09-08T07:24:00-07:00",
+      "type": "comment",
+      "content": "<p>THANK YOU!! I&#8217;ve had a task sequence for months that could convert from mbr to gpt and bios to uefi, but couldn&#8217;t for the life of me figure out how to re-enable bitlocker and it was driving me nuts!<br>\nCan&#8217;t wait to give this a try!</p>",
+      "replies": []
+    },
+    {
+      "id": 2481,
+      "parent_id": 0,
+      "author": "Steve",
+      "author_url": "",
+      "date": "2017-09-08T12:09:24-07:00",
+      "type": "comment",
+      "content": "<p>Thanks for posting this.  Helped us resolve BitLocker recovery prompts we were receiving after the MBR2GPT process.</p>",
+      "replies": []
+    },
+    {
+      "id": 2775,
+      "parent_id": 0,
+      "author": "Suresh Vijayaraghavan",
+      "author_url": "",
+      "date": "2017-12-05T10:24:42-07:00",
+      "type": "comment",
+      "content": "<p>Hi After resetting the Bitlocker protectors for MBR2GPT, when i try to enable Bitlocker it is failing to enable the bitlocker. When i try to manually run the enable bitlocker step, it throws the following error.</p>\n<p>C:\\WINDOWS\\system32&gt; manage-bde -protectors -enable c:</p>\n<p>BitLocker Drive Encryption: Configuration Tool version 10.0.15063</p>\n<p>Copyright (C) 2013 Microsoft Corporation. All rights reserved.</p>\n<p>ERROR: An error occurred (code 0x80070002):</p>\n<p>The system cannot find the file specified.</p>\n<p>Then when i rename the ReAgent.xml file to old and run the enable bitlocker command it works fine. Is it advisable to run this step in case the protection is off even after running the windows recovery environment step.?</p>",
+      "replies": [
+        {
+          "id": 2809,
+          "parent_id": 2775,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-01-02T07:23:46-07:00",
+          "type": "comment",
+          "content": "<p>That error &#8211; 0x80070002 &#8211; is The system cannot find the file specified. So if you are getting that when trying to run manage-bde, it sounds like you have a bigger problem. As for renaming reagent.xml, that does seem to work, however, I have not (or heard) any sort of support from Microsoft for doing it this way, so your mileage may vary.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2820,
+      "parent_id": 0,
+      "author": "Aaron",
+      "author_url": "https://www.jch.org",
+      "date": "2018-01-08T06:51:18-07:00",
+      "type": "comment",
+      "content": "<p>Can this task sequence be modified to work with currently build Windows 10 machines that I do not wan&#8217;t to wipe?</p>",
+      "replies": [
+        {
+          "id": 2823,
+          "parent_id": 2820,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-01-10T21:10:03-07:00",
+          "type": "comment",
+          "content": "<p>Hi Aaron, this Task Sequence is not a Wipe-n-Load TS. It does not have any format and partition steps. It is for non-destructive, in-place upgrades.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2858,
+      "parent_id": 0,
+      "author": "JagoWu",
+      "author_url": "",
+      "date": "2018-02-05T08:11:33-07:00",
+      "type": "comment",
+      "content": "<p>Mike,<br>\n  Thanks for the post. I have a question though. I would like to make this work without a TS just to see how it goes. I have a Dell Precision T3600 that has Win7 on it. BIOS is set to Legacy. This system is not encrypted or anything like that. I used SCCM to perform the Windows 10 in place upgrade and that was successful. Then I ran the MBR2GPT manually using a /validate switch and it passed OK. So I ran mbr2gpt /convert /allowFULLOS /Logs:C:\\Windows\\Temp and it said the conversion was completed successfully and to set the BIOS to UEFI. I rebooted into the BIOS and set it to UEFI. I noticed there was no windows boot manager. I clicked ok and rebooted but it cannot find a boot drive. In this manual process what am I missing? I just wanted to understand it better before trying to use a TS. Thanks</p>",
+      "replies": [
+        {
+          "id": 2861,
+          "parent_id": 2858,
+          "author": "JagoWu",
+          "author_url": "",
+          "date": "2018-02-06T10:37:57-07:00",
+          "type": "comment",
+          "content": "<p>Mike,<br>\n   After further testing I see what happened. Even though I manually choose UEFI in the BIOS, when I did, there was nothing showing at the top. Usually you will see &#8220;Windows Boot Manager&#8221;. For some reason this was not showing though. I added a boot option and then it worked. Is this added correctly if I try your automated method? Thank you</p>",
+          "replies": [
+            {
+              "id": 2865,
+              "parent_id": 2861,
+              "author": "materrill",
+              "author_url": "https://materrill.wordpress.com",
+              "date": "2018-02-06T20:10:03-07:00",
+              "type": "comment",
+              "content": "<p>I am not familiar with that particular model, however, when a system is configured to boot UEFI it looks in the locations for the boot files that are defined in the UEFI specification. Once Windows Boot Manager boots up in UEFI for the first time, it will create this entry in the boot options.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2897,
+      "parent_id": 0,
+      "author": "Sheikh",
+      "author_url": "",
+      "date": "2018-02-28T05:12:09-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike,<br>\nExcellent article, thank you!!<br>\nI&#8217;m a bit confused, or missed something. On the &#8220;Reset Windows Recovery Environment&#8221; step you said to add the condition: Task Sequence Variable BIOSMode equals “LegacyBIOS”. But, since the Firmware Settings has already been applied and system restarted to Windows full OS, should this step still be under &#8220;LegacyBIOS&#8221;? Appreciate if you could clarify please.<br>\nSheikh</p>",
+      "replies": [
+        {
+          "id": 2978,
+          "parent_id": 2897,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-04-22T16:43:34-07:00",
+          "type": "comment",
+          "content": "<p>Since this TS is built to be modular and work on both Legacy systems and UEFI systems, we need to track which mode the system starts out in. I accomplish this by creating the LegacyBIOS variable &#8211; when it is set to true, I know that it started out that way and that I need to do some additional steps after the system has been converted to UEFI.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2987,
+      "parent_id": 0,
+      "author": "Andrew",
+      "author_url": "",
+      "date": "2018-04-27T03:38:08-07:00",
+      "type": "comment",
+      "content": "<p>Great article, I&#8217;ve enjoyed going through it! One question however..<br>\nAt the step of regenerating the reagent.xml file, I can successfully disable it, but cannot enable it again, with the error &#8220;REAGENTC.EXE: Windows RE cannot be enabled on a volume with BitLocker Drive Encryption enabled&#8221;.</p>\n<p>Looking at our task sequence (done by a previous colleague), if BIOS then it formats/partitions MBR, if UEFI, it formats/partitions GPT.<br>\nMBR: 350MB System Reserved, Windows 99%, and Windows Recovery 1% remaining.<br>\nGPT: EFI 500MB, MSR 128MB, Windows 99% and Windows Recovery again 1%</p>\n<p>On my desktop (Optiplex 3020), I have a 456MB recovery partition, and I can disable/enable winre successfully. On my SP3, it&#8217;s configured to use the main windows partition as the recovery location (as reagentc.exe /info tells me, which I&#8217;ve discovered Windows does if the RE partition is too small), I can disable, yet can&#8217;t re-enable with the same error above. My other test machine is the same as the SP3. </p>\n<p>My question is if throughout the past few years, the disk config has been changed and we have different machines with different WinRE partitions setup all over the place, how can I resolve enabling winre again? Seems I&#8217;ll need to create a new partition during the TS and move the RE to it?</p>\n<p>I&#8217;ve increased WinRE to 100% of remaining disk space as per <a href=\"https://winpeguy.wordpress.com/2015/07/08/partitions-my-recommendations-for-windows-deployments/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://winpeguy.wordpress.com/2015/07/08/partitions-my-recommendations-for-windows-deployments/</a> and am currently testing, which will resolve for future machines, but obviously this TS is targeting legacy machines.</p>\n<p>Thanks for any help.</p>",
+      "replies": [
+        {
+          "id": 3033,
+          "parent_id": 2987,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-05-26T16:28:58-07:00",
+          "type": "comment",
+          "content": "<p>Thanks for reading and sorry for the late response. As for these partitions, it seems to change with the different versions of Windows. So depending on the version of Windows you are deploying, your partition layout maybe be different. Windows 10 likes the recovery partition to follow the Windows partition. This is so that it can dynamically adjust the recovery partition if needed by shrinking the Windows partition (provided there is enough free space). I have a method on this post <a href=\"https://miketerrill.net/2017/07/12/configuration-manager-osd-recovery-partitions-and-mbr2gpt/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2017/07/12/configuration-manager-osd-recovery-partitions-and-mbr2gpt/</a> that I like using to control the size of the recovery partition &#8211; you basically do the partitioning in two steps, but you can get the size exact. As for the guide lines for Windows 10 partitions see: <a href=\"https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions</a>. I haven&#8217;t tested the latest build to see what happens during a Win10 to Win10 upgrade, but previously I would find that it would not want to use the existing recovery partition and it would create a new one.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3065,
+      "parent_id": 0,
+      "author": "User79net",
+      "author_url": "",
+      "date": "2018-05-31T19:41:11-07:00",
+      "type": "comment",
+      "content": "<p>HI, I am getting an issue when converting from Win7 to Win10.Build completes BitLocker is on but in the TPM administration I am getting 0x900 error. Do I need to clear the TPM?</p>",
+      "replies": [
+        {
+          "id": 3076,
+          "parent_id": 3065,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-06-05T06:42:16-07:00",
+          "type": "comment",
+          "content": "<p>I haven&#8217;t seen that error before so I am not sure. Let me know if you do figure it out. Thx, Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3567,
+      "parent_id": 0,
+      "author": "Kevin H.",
+      "author_url": "",
+      "date": "2018-10-16T13:52:40-07:00",
+      "type": "comment",
+      "content": "<p>I&#8217;m sorry to ask a dumb question, but how does your initial restart into WinPE not create a loop in your TS where it continually starts the TS over from the beginning? When I try to replicate the relevant pieces of your example, my TS starts over from the top.</p>",
+      "replies": [
+        {
+          "id": 3578,
+          "parent_id": 3567,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-10-20T15:16:59-07:00",
+          "type": "comment",
+          "content": "<p>The task sequence state is written to the disk, so that on a reboot, it knows what step it left off at and can continue. It sounds like something isn&#8217;t configured correctly in your environment.</p>",
+          "replies": [
+            {
+              "id": 3593,
+              "parent_id": 3578,
+              "author": "Kevin H.",
+              "author_url": "",
+              "date": "2018-10-23T16:47:44-07:00",
+              "type": "comment",
+              "content": "<p>Thanks for the confirmation. I did find the issue with the reboots. Now permit me to ask a larger question. </p>\n<p>If I&#8217;m dealing with a population of Dell computers with Win 7 (64-bit), Legacy BIOS, TPM 1.2, some BitLocker encrypted (some with NO TPM and some TPM + PIN). Our goal is to get every computer converted to UEFI + SecureBoot + BitLocker + TPM 2.0 + Win 10 (64-bit).</p>\n<p>We&#8217;re not even going to consider USMT. We&#8217;re going to assume each re-image is a disk-wipe + a TPM Clear</p>\n<p>Putting aside how to do each step, would the proper order of steps be:</p>\n<p>1. Update BIOS<br>\n2. Update TPM 1.2 to 2.0 (where possible)<br>\n3. Run task sequence similar to yours to set &#8220;standard&#8221; BIOS configuration<br>\n4. Clear TPM (requires reboot)<br>\n5. Deploy Win 10</p>",
+              "replies": [
+                {
+                  "id": 3616,
+                  "parent_id": 3593,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2018-10-29T20:27:36-07:00",
+                  "type": "comment",
+                  "content": "<p>You could do it a few different ways, however, if you BIOS versions are rather old, then I would update them in WinPE prior to loading Win10. Also, the TPM will need to be cleared in order to be updated or flashed to 2.0 for those capable. Depending on the current state, it might be best for this to be done in WinPE as well so that it can be used for existing machines, as well as new, out of the box machines. A fresh install of Win10 will want to provision and take ownership of an available TPM (unless you disable this in your build process).</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3612,
+      "parent_id": 0,
+      "author": "Kevin H.",
+      "author_url": "",
+      "date": "2018-10-29T07:35:09-07:00",
+      "type": "comment",
+      "content": "<p>Mike,</p>\n<p>Did you ever post a version of this article for a &#8220;clean slate&#8221; scenario where it&#8217;s either a new computer out of the box, or it&#8217;s a computer you know you want to wipe the disk from the get go?</p>\n<p>Is it the case that the &#8220;upgrade&#8221; task sequence above is started from a Full OS session, and not WinPE?</p>",
+      "replies": [
+        {
+          "id": 3613,
+          "parent_id": 3612,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-10-29T20:15:15-07:00",
+          "type": "comment",
+          "content": "<p>Hi Kevin,</p>\n<p>Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control Part 2 (<a href=\"https://miketerrill.net/2017/09/17/configuration-manager-dynamic-drivers-bios-management-with-total-control-part-2/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2017/09/17/configuration-manager-dynamic-drivers-bios-management-with-total-control-part-2/</a>) has a new computer sequence that covers BIOS to UEFI. It uses the native CM method of using the TSUEFIDrive variable. There should be a download link for the sample Task Sequences in the blog. See if that gets you what you are looking for.<br>\nThanks,<br>\nMike</p>",
+          "replies": []
+        },
+        {
+          "id": 3618,
+          "parent_id": 3612,
+          "author": "Andrew",
+          "author_url": "",
+          "date": "2018-10-30T00:52:30-07:00",
+          "type": "comment",
+          "content": "<p>Hi Kevin,<br>\nThis blog really helped me when I was attempting to sort out my environment. <a href=\"https://ibb.co/gRe58L\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://ibb.co/gRe58L</a> is an overview of the TS I developed. There are plenty of blogs that show how to do each step, but let me know if you have any questions or need a specific command. I had already done all the bios updates for our environment separately, and all supported devices were already TPM2.0. But you could potentially do the bios updates and TPM firmware update (if supported) first.</p>",
+          "replies": [
+            {
+              "id": 3625,
+              "parent_id": 3618,
+              "author": "Kevin H.",
+              "author_url": "",
+              "date": "2018-10-31T06:51:12-07:00",
+              "type": "comment",
+              "content": "<p>Thanks for the pic of the TS layout. It looks like I&#8217;m close. One big roadblock for me has been how to &#8220;Clear TPM&#8221; and &#8220;Get TPM Status&#8221; from WinPE. Can you provide any further details on those steps?  </p>\n<p>Also, do all your &#8220;Get * Status&#8221; steps write to a log file, or do you do any pop-ups?</p>",
+              "replies": [
+                {
+                  "id": 3626,
+                  "parent_id": 3625,
+                  "author": "Andrew",
+                  "author_url": "",
+                  "date": "2018-10-31T06:55:48-07:00",
+                  "type": "comment",
+                  "content": "<p>The Get Status just writes the current state of that setting to the log so I could verify it had been set correctly, not really needed once setup correctly. </p>\n<p>Clear TPM &#8211; <a href=\"https://msdn.microsoft.com/en-us/library/windows/desktop/aa376478(v=vs.85).aspx\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://msdn.microsoft.com/en-us/library/windows/desktop/aa376478(v=vs.85).aspx</a><br>\npowershell.exe -executionpolicy bypass -command &#8220;(Get-WmiObject -Namespace &#8220;root\\CIMV2\\Security\\MicrosoftTpm&#8221; -Class Win32_TPM).SetPhysicalPresenceRequest(5)&#8221;</p>\n<p>Get-TPM Status<br>\ncctk.cmd &#8211;tpm</p>\n<p>Enable TPM<br>\ncctk.cmd &#8211;tpm=on &#8211;valsetuppwd=&#8221;password&#8221; (if bios password set)</p>\n<p>Get TPM Activation status</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3627,
+      "parent_id": 0,
+      "author": "Andrew",
+      "author_url": "",
+      "date": "2018-10-31T06:56:47-07:00",
+      "type": "comment",
+      "content": "<p>Hit enter before finishing.</p>\n<p>Get TPM Activation status<br>\ncctk.cmd &#8211;tpmactivation</p>\n<p>ActivateTPM<br>\ncctk.cmd &#8211;tpmactivation=activate &#8211;valsetuppwd=&#8221;password&#8221;</p>\n<p>All available from Dell.</p>",
+      "replies": [
+        {
+          "id": 3628,
+          "parent_id": 3627,
+          "author": "Kevin H.",
+          "author_url": "",
+          "date": "2018-10-31T10:10:31-07:00",
+          "type": "comment",
+          "content": "<p>Sorry to keep asking questions, but if your &#8220;Restart -&gt; WinPE&#8221; task is a &#8220;Restart Computer&#8221; with the &#8220;boot image&#8221; selected, how does your TS pick up where it left off?  When I try a restart to WinPE task, it starts the TS over again.</p>",
+          "replies": [
+            {
+              "id": 3634,
+              "parent_id": 3628,
+              "author": "Andrew",
+              "author_url": "",
+              "date": "2018-11-01T00:59:30-07:00",
+              "type": "comment",
+              "content": "<p>I do recall having that issue at one point, but don&#8217;t remember exactly how I resolved it. The reason for the restart at that point is for two reasons, one to allow _SMSTSBootUEFI to be detected as True further on down the TS, and two, as F12 needs to be pressed to clear TPM. I couldn&#8217;t figure out a way to do it unattended, not sure if our hardware supports it.</p>\n<p>I do have the boot image assigned to that step, and it only runs if variable _SMSTSLastActionSucceeded is True (previous step was successful).</p>\n<p>Other than that, you might just need to do some googling/testing. Sorry I couldn&#8217;t be more specific.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3669,
+      "parent_id": 0,
+      "author": "Kevin H.",
+      "author_url": "",
+      "date": "2018-11-12T13:53:44-07:00",
+      "type": "comment",
+      "content": "<p>Andrew &#8211; is there any way you could export the TS you use, or the one that you based your TS on, so I could look at the settings to see how you restart to WinPE and pick up where you left off in your TS (without starting over)?</p>",
+      "replies": [
+        {
+          "id": 3674,
+          "parent_id": 3669,
+          "author": "Andrew",
+          "author_url": "",
+          "date": "2018-11-15T02:35:10-07:00",
+          "type": "comment",
+          "content": "<p>Kevin there is no specific setting, it&#8217;s simply a restart to the boot image assigned to the task sequence. Exporting my TS won&#8217;t help I&#8217;m afraid. If I were you I&#8217;d do more testing, i.e. create another TS with a few simple steps including the restart to see if that works. If it does, perhaps recreate your TS.</p>",
+          "replies": [
+            {
+              "id": 3676,
+              "parent_id": 3674,
+              "author": "materrill",
+              "author_url": "https://materrill.wordpress.com",
+              "date": "2018-11-15T07:32:05-07:00",
+              "type": "comment",
+              "content": "<p>I have a theory on what could be happening in Kevin&#8217;s situation. Back when I first started my research into doing BIOS to UEFI, I noticed that on some systems if you enabled UEFI PXE, that would become the first boot device on the next boot when switching to UEFI. If a deployment is configured to be Required and also includes Clients, Boot Media and PXE, then I can see where it could be PXE booting after the switch to UEFI and restarting the Task Sequence (or it could also have another Required Deployment targeted to it that includes PXE). So the rule of thumb is to only make your IPU Deployment available to clients (not Boot Media and PXE) and also do not enable UEFI PXE at the same time you switch to UEFI &#8211; this can be done later in the Task Sequence so that the system does not try to PXE Boot the first boot after switching to UEFI.</p>",
+              "replies": []
+            }
+          ]
+        },
+        {
+          "id": 3688,
+          "parent_id": 3669,
+          "author": "Andrew",
+          "author_url": "",
+          "date": "2018-11-19T03:29:48-07:00",
+          "type": "comment",
+          "content": "<p>Hi Kevin,</p>\n<p>I believe I&#8217;ve come across the solution going through my TS again..</p>\n<p>I have a format GPT step after the first boot into WinPE. This is because if the drive is formatted MBR, the next restart to WinPE will fail. If formatted GPT, it boots fine into WinPE.</p>\n<p>Give that a go and let me know how you get on.<br>\nAndrew.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4423,
+      "parent_id": 0,
+      "author": "dj3094",
+      "author_url": "http://gravatar.com/dj3094",
+      "date": "2019-02-11T07:35:57-07:00",
+      "type": "comment",
+      "content": "<p>Hello Mike good Post.<br>\nI am missing something, I am trying to upgrade from LTSB to 1803 and upgrade works good. we want to change to UEFI, I followd the article and did step by step. After I run the TS, It upgrade OS and runs MBR2GPT step as well after that it wont do anything. iT stuck in BIOS. to bring it back i Have to change secureboot, legacy rom and uefi to legacy then it will boot other wise no boot image found.<br>\nAny suggestions?<br>\nThanks</p>",
+      "replies": [
+        {
+          "id": 4429,
+          "parent_id": 4423,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-02-12T18:34:07-07:00",
+          "type": "comment",
+          "content": "<p>It sounds like MBR2GPT did not run successfully. If it had converted the disk, then it would no longer be able to boot legacy.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4477,
+      "parent_id": 0,
+      "author": "dj3094",
+      "author_url": "http://gravatar.com/dj3094",
+      "date": "2019-02-20T06:03:36-07:00",
+      "type": "comment",
+      "content": "<p>thanks for the comment Mike, I have the exact TS like yours and its failing on MBr2GPT step. So I ran it manually after upgarde. it fails too. too many partitions found. So before upgrade I have 3 partitions and after upgrade it is creating one, MBR2GPT works if there are 3 but I have 4. I am thing that is the reason. Any suggestions? I am banging my head with this past 2 months.<br>\nthanks</p>",
+      "replies": []
+    },
+    {
+      "id": 4646,
+      "parent_id": 0,
+      "author": "Westy",
+      "author_url": "",
+      "date": "2019-03-11T01:10:42-07:00",
+      "type": "comment",
+      "content": "<p>Thank you for this post Mike, it&#8217;s been very helpful.  It has however uncovered a few issues in the environment I&#8217;m currently working with.  I have just started to put together a plan to flip around 7000 Windows 10 machines (HP &amp; Lenovo) from BIOS to UEFI but have run into the following issues.</p>\n<p>Firstly I&#8217;ve found that the disk partitions have been created using an old SCCM/MDT task sequence template and the recovery partition was set to only use 1% of remaining disk.  All explained here:</p>\n<p><a href=\"https://blogs.technet.microsoft.com/jchalfant/configuration-manager-2012-sp2-r2-sp1-incorrectly-sizes-partitions-during-formatting-steps/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://blogs.technet.microsoft.com/jchalfant/configuration-manager-2012-sp2-r2-sp1-incorrectly-sizes-partitions-during-formatting-steps/</a></p>\n<p>This means that the recovery partition on most of my machines is only 12mb in size, rendering it useless.</p>\n<p>Whilst testing your method above, I noticed that my 12mb recovery partition was being assigned a drive letter following the MBR2GPT conversion.  I then discovered that this was happening due to the recovery partition actually being a &#8220;Primary&#8221; partition! I went back a tested several scenarios in my task sequence but it appears to create a primary partition each time which is very odd.</p>\n<p>Anyway my main reason for commenting here was to try and get some clarity around the Recovery Environment reset step.  I have the same issue as one of the other commenters above where if I disable the RE agent I can&#8217;t then re-enable it as my recovery partition is junk.</p>\n<p>Can you please explain the reasons for resetting the recovery environment as I can&#8217;t see any issues with my machine if I convert to UEFI using the MBR2GPT tool without resetting the RE?</p>",
+      "replies": [
+        {
+          "id": 4888,
+          "parent_id": 4646,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-04-05T10:51:57-07:00",
+          "type": "comment",
+          "content": "<p>Windows 10 will want to set up and manage its own recovery partition and will not use an old one. Best to get rid of the old one since it will not be used anymore. For updated partitioning guidance, see Gary Blok&#8217;s post here: <a href=\"https://garytown.com/osd-partition-setup-mike-terrill-edition-the-optimized-way\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://garytown.com/osd-partition-setup-mike-terrill-edition-the-optimized-way</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 5091,
+      "parent_id": 0,
+      "author": "AJP",
+      "author_url": "",
+      "date": "2019-05-09T07:49:28-07:00",
+      "type": "comment",
+      "content": "<p>You can use this condition as well I think for MBR/GPT detection:</p>\n<p>Select * FROM Win32_DiskPartition WHERE Type = &#8220;GPT: System&#8221;</p>",
+      "replies": [
+        {
+          "id": 5147,
+          "parent_id": 5091,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-05-17T19:56:30-07:00",
+          "type": "comment",
+          "content": "<p>Yea &#8211; but then you have to make sure you have the correct disk if there are more than one. Just use _SMSTSBootUEFI.</p>",
+          "replies": [
+            {
+              "id": 5169,
+              "parent_id": 5147,
+              "author": "AJP",
+              "author_url": "",
+              "date": "2019-05-20T06:50:14-07:00",
+              "type": "comment",
+              "content": "<p>Thanks</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9643,
+      "parent_id": 0,
+      "author": "Windows 7 32-bit to Windows 10 64-bit task sequence and MBR2GPT – Modern Man",
+      "author_url": "https://modernman.jonnordin.com/2019/09/29/windows-7-32-bit-to-windows-10-64-bit-task-sequence-and-mbr2gpt/",
+      "date": "2019-09-29T13:43:01-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] we know we have to suspend Bitlocker to get the task sequence cooking successfully. Mike Terrill blogged about this and presented on it a couple of years back. Microsoft also has good supporting material [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 63186,
+      "parent_id": 0,
+      "author": "Paul",
+      "author_url": "",
+      "date": "2020-09-18T08:36:07-07:00",
+      "type": "comment",
+      "content": "<p>Hello</p>\n<p>Thanks for the article.</p>\n<p>If you&#8217;re using MBAM to manage your recovery keys can you still use the Enable Bitlocker step at the end of the Task sequence ie will the recovery key be escrowed to mbam correctly ?</p>",
+      "replies": [
+        {
+          "id": 63554,
+          "parent_id": 63186,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-09-20T19:43:11-07:00",
+          "type": "comment",
+          "content": "<p>Hi Paul &#8211; thanks and I am not sure on this one but if you find out let me know with a follow up comment.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "post_id": 1110,
+  "count": 3,
+  "comments": [
+    {
+      "id": 4037,
+      "parent_id": 0,
+      "author": "Windows as a Service in the Enterprise Overview Part 1 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2018/10/01/windows-as-a-service-in-the-enterprise-overview-part-1/",
+      "date": "2019-01-01T15:26:42-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Windows as a Service in the Enterprise Table of Contents [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 4038,
+      "parent_id": 0,
+      "author": "Windows as a Service in the Enterprise Overview Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2019/01/01/windows-as-a-service-in-the-enterprise-overview-part-2/",
+      "date": "2019-01-01T15:28:29-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Windows as a Service in the Enterprise Table of Contents &#8211; this link contains a list of blogs covering different parts of the solution. [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 5096,
+      "parent_id": 0,
+      "author": "WaaS PreAssessment & PreFlight using Config Items – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/waas-preassessment-preflight-using-config-items",
+      "date": "2019-05-09T23:00:27-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] PreAssessment &amp; PreFlight.&nbsp; If you’re asking what those are, please stop and go here: <a href=\"https://miketerrill.net/2019/01/01/windows-as-a-service-in-the-enterprise-table-of-contents/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2019/01/01/windows-as-a-service-in-the-enterprise-table-of-contents/</a>, then read the blog post: Windows as a Service in the Enterprise Overview Part [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

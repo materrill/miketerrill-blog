@@ -1,0 +1,16 @@
+{
+  "post_id": 88,
+  "count": 1,
+  "comments": [
+    {
+      "id": 41,
+      "parent_id": 0,
+      "author": "David Sixsmith",
+      "author_url": "https://www.facebook.com/dsixsmith",
+      "date": "2014-05-17T16:20:53-07:00",
+      "type": "comment",
+      "content": "<p>Good info in your lab last Wednesday. Bought two PowerShell books from the TechEd store and looking forward to using PS a lot more, starting with your virtual lab!</p>",
+      "replies": []
+    }
+  ]
+}

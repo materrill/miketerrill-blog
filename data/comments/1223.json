@@ -1,0 +1,638 @@
+{
+  "post_id": 1223,
+  "count": 60,
+  "comments": [
+    {
+      "id": 27330,
+      "parent_id": 0,
+      "author": "How to find software update deployments enabled with download content from Microsoft update for clients from VPN CMG internet connected | All about Microsoft Endpoint Manager",
+      "author_url": "http://eskonr.com/2020/03/how-to-find-software-update-deployments-enabled-with-download-content-from-microsoft-update-for-clients-from-vpn-cmg-internet-connected/",
+      "date": "2020-03-20T04:53:17-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Please read more information about managing the remote devices using configuration manager <a href=\"https://techcommunity.microsoft.com/t5/configuration-manager-blog/managing-remote-machines-with-cloud-management-gateway-in/ba-p/1233895\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://techcommunity.microsoft.com/t5/configuration-manager-blog/managing-remote-machines-with-cloud-management-gateway-in/ba-p/1233895</a> and <a href=\"https://miketerrill.net/2020/03/18/forcing-configuration-manager-vpn-clients-to-get-patches-from-mic&amp;#8230\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2020/03/18/forcing-configuration-manager-vpn-clients-to-get-patches-from-mic&#038;#8230</a>; [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 27654,
+      "parent_id": 0,
+      "author": "Quinn",
+      "author_url": "",
+      "date": "2020-03-22T19:56:06-07:00",
+      "type": "comment",
+      "content": "<p>Really appreciate this post. I currently use sites as BG’s. Would it be more advantageous to switch those to IP address ranges to complement this procedure? Also would opening up the VPN clients to MU bring all updates including feature updates?</p>",
+      "replies": [
+        {
+          "id": 27731,
+          "parent_id": 27654,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-03-23T07:03:40-07:00",
+          "type": "comment",
+          "content": "<p>As far as the AD Sites vs. IP Ranges, I prefer the IP Ranges because I can be in total control and I can explicitly define the entire range. With AD Sites, that is not something I control nor is it easy to define the entire range. By allowing the VPN to split tunnel, you are just allowing the traffic to go through the individual&#8217;s ISP to the Internet vs. going back through the VPN tunnel to the corpnet and then out to the Internet. ConfigMgr will control the policies if this is how you have it configured.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 27711,
+      "parent_id": 0,
+      "author": "Alexandr",
+      "author_url": "",
+      "date": "2020-03-23T04:03:29-07:00",
+      "type": "comment",
+      "content": "<p>Thanks a lot. We use this method during two years. but today we see that SSU 03.2020 is not downloaded.<br>\nWe checked that MS link dl.delivery.mp.microsoft.com is not available to access from our SCCM server. Your article saved our time!</p>",
+      "replies": [
+        {
+          "id": 27733,
+          "parent_id": 27711,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-03-23T07:04:54-07:00",
+          "type": "comment",
+          "content": "<p>Interesting &#8211; which OS Version is the SSU you are having the download problems?</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 27852,
+      "parent_id": 0,
+      "author": "System Center Mart 2020 Bülten – Sertaç Topal",
+      "author_url": "http://www.sertactopal.com/system-center-mart-2020-bulten",
+      "date": "2020-03-24T02:17:06-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Forcing Configuration Manager VPN Clients to get patches from Microsoft Update [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 28091,
+      "parent_id": 0,
+      "author": "Eric",
+      "author_url": "",
+      "date": "2020-03-25T09:42:58-07:00",
+      "type": "comment",
+      "content": "<p>Anything to add for clients who are on Direct Access? Gotcha&#8217;s when it comes to ADRs? Boundaries / Groups? Do&#8217;s and Don&#8217;t?</p>",
+      "replies": [
+        {
+          "id": 28971,
+          "parent_id": 28091,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-03-30T20:26:40-07:00",
+          "type": "comment",
+          "content": "<p>Sorry &#8211; it has been ages since I have used Direct Access and I don&#8217;t have an environment to test it.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 28193,
+      "parent_id": 0,
+      "author": "Miroslav",
+      "author_url": "",
+      "date": "2020-03-26T01:33:26-07:00",
+      "type": "comment",
+      "content": "<p>nice, but you have overdone it.<br>\nit is much easier to configure:<br>\n\\Software Library\\Overview\\Windows 10 Servicing\\Windows Update for Business Policies<br>\nand deploy it to VPN device collection</p>",
+      "replies": [
+        {
+          "id": 28972,
+          "parent_id": 28193,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-03-30T20:29:38-07:00",
+          "type": "comment",
+          "content": "<p>This policy that you mention is for Windows Update for Business. Configuration Manager does not use WUfB and you would need to split your managed clients up (I wouldn&#8217;t call this easy, especially for clients that go back and forth between the office and home).</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 28726,
+      "parent_id": 0,
+      "author": "Vern",
+      "author_url": "",
+      "date": "2020-03-29T09:48:15-07:00",
+      "type": "comment",
+      "content": "<p>Mike, Thanks for the info, with this setup &#8211; does this mean I will have to set up 2 deployments for Windows\\Office 365 updates (1 for corp &amp; 1 for VPN)?</p>",
+      "replies": [
+        {
+          "id": 28727,
+          "parent_id": 28726,
+          "author": "Vern",
+          "author_url": "",
+          "date": "2020-03-29T09:52:30-07:00",
+          "type": "comment",
+          "content": "<p>One other thing I was going to mention, I&#8217;m currently using 1E Nomad, v6.3.201 I have set the compatibility flags to allow it to source from MU &#8211; will this work with your set-up. Cant remember if BigBank is still using this. thanks for any light you can shed on this.</p>",
+          "replies": [
+            {
+              "id": 28970,
+              "parent_id": 28727,
+              "author": "materrill",
+              "author_url": "https://materrill.wordpress.com",
+              "date": "2020-03-30T20:25:08-07:00",
+              "type": "comment",
+              "content": "<p>I think they finally fixed this in a later release and also a 6.3 hotfix. I just tested without the compat flags setting and Nomad failed and it fell back to using the default provider (which is able to successfully download from MU).</p>",
+              "replies": []
+            },
+            {
+              "id": 28975,
+              "parent_id": 28727,
+              "author": "Dave Fuller",
+              "author_url": "https://www.1e.com",
+              "date": "2020-03-31T10:43:00-07:00",
+              "type": "comment",
+              "content": "<p>Yes &#8211; Nomad 6.3.201 will download from MU using the configuration Mike has very comprehensively set out in this blog. You need hotfix 20267 (released December 2018) or later and enable download from MU in CompatibilityFlags as you have done.</p>",
+              "replies": [
+                {
+                  "id": 29953,
+                  "parent_id": 28975,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2020-04-05T20:17:36-07:00",
+                  "type": "comment",
+                  "content": "<p>If you don&#8217;t care if CM downloads it, then you don&#8217;t need to worry about the compatflags as Nomad will just fail and then CM will get it.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 28969,
+          "parent_id": 28726,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-03-30T20:23:06-07:00",
+          "type": "comment",
+          "content": "<p>Hi Vern, if everything is defined, meaning that it is either corpnet or vpn, then you can configure the deployment like the screen shot and only have one to cover everything.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 29361,
+      "parent_id": 0,
+      "author": "Jason K",
+      "author_url": "",
+      "date": "2020-04-02T22:29:06-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, Could you suggest what i should use as a VPN DP? is this an existing DP or would i need to create a new one?</p>",
+      "replies": [
+        {
+          "id": 29954,
+          "parent_id": 29361,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-04-05T20:21:03-07:00",
+          "type": "comment",
+          "content": "<p>It depends on your current hierarchy and how many DPs you already have. If you can easily add another DP (or DPs), then that might be the easiest way to go. Otherwise, if you take an existing DP (or DPs), and you want to follow my ease of operational guidance (by only managing one deployment), then you will want to remove all of the MSFT updated from this DP (or DPs).</p>",
+          "replies": [
+            {
+              "id": 29967,
+              "parent_id": 29954,
+              "author": "Jason K",
+              "author_url": "",
+              "date": "2020-04-05T23:04:51-07:00",
+              "type": "comment",
+              "content": "<p>Thanks Mike! </p>\n<p>i will be taking the approach of using an existing DP and just to clarify, the deployment packages need to be removed from the existing DP which will trigger downloading the updates from microsoft updates?</p>",
+              "replies": [
+                {
+                  "id": 34286,
+                  "parent_id": 29967,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2020-04-28T19:20:24-07:00",
+                  "type": "comment",
+                  "content": "<p>Yes, that is correct. You could use the &#8220;Prefer cloud based sources over on-premise sources&#8221; if you don&#8217;t mind that some might come back to the DP. Otherwise, if they are not on the DP, then you do not need to worry that they would ever pull MSFT patches from it since it will never be returned as a content location. 😉</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29924,
+      "parent_id": 0,
+      "author": "Rob",
+      "author_url": "",
+      "date": "2020-04-05T17:27:07-07:00",
+      "type": "comment",
+      "content": "<p>Hi, we don&#8217;t have a separate boundary group for our VPN clients (which is a split tunnel configuration), nor a dedicated distribution point, nor a cloud distribution point, or CMG, as it was originally such a small scope that handled 5 to 10 users a few days a week.<br>\nNow, we have increased that scope to almost 500 (our entire remote workforce, a relatively small organisation), and have 99 percent of our employees working from home with their SCCM management devices.<br>\nMy question is, can we just set our ADRs to not create a distribution group, and set the deployment properties to use Microsoft Update, thereby forcing *all* clients (whether corporate or VPN) to go direct to the internet? We use a cloud based web proxy as well, so only corporate traffic comes through the corporate VPN.<br>\nDo you think this was work? If so, I think this would be a simpler approach during the COVID-19 pandemic to have all clients get updates from the Internet.</p>\n<p>Thanks.</p>",
+      "replies": [
+        {
+          "id": 29955,
+          "parent_id": 29924,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-04-05T20:26:18-07:00",
+          "type": "comment",
+          "content": "<p>This highly depends on how your VPN is configured (and what it is capable of). If the only traffic that comes back through your VPN is corpnet traffic, then things might just work for you by enabling MU. But double check with your VPN team/vendor and also do some network traces (using something like WireShark). This should give you a better idea on the traffic flow.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 30685,
+      "parent_id": 0,
+      "author": "Creating a collection of VPN devices – GivingSomethingBack",
+      "author_url": "https://maikkoster.com/creating-a-collection-of-vpn-devices/",
+      "date": "2020-04-09T14:32:40-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] in detail how to create these VPN related boundaries and boundary groups in his post about &#8220;Forcing Configuration Manager VPN Clients to get patches from Microsoft Update&#8220;. Going forward I&#8217;ll assume this or a similar [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 31204,
+      "parent_id": 0,
+      "author": "rudy",
+      "author_url": "",
+      "date": "2020-04-12T10:19:18-07:00",
+      "type": "comment",
+      "content": "<p>Good sharing . Seems it is not a new feature . We used this feature to for a while .</p>",
+      "replies": [
+        {
+          "id": 32920,
+          "parent_id": 31204,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-04-21T18:13:32-07:00",
+          "type": "comment",
+          "content": "<p>Thanks &#8211; yes, this has been around since the CM 2012 days.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 31986,
+      "parent_id": 0,
+      "author": "Roland",
+      "author_url": "",
+      "date": "2020-04-16T15:31:28-07:00",
+      "type": "comment",
+      "content": "<p>we&#8217;re basically one location (other sites are Gbit connected in the same city), hence one DP for all locations would be sufficient.<br>\nTo implement your method, I would need a DP just for the purpose of VPN?</p>",
+      "replies": [
+        {
+          "id": 32921,
+          "parent_id": 31986,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-04-21T18:18:13-07:00",
+          "type": "comment",
+          "content": "<p>So it really depends on what you are after. If you do not mind that some clients might come back via the VPN to get patches in the event that they cannot get them from MU for some reason, then there is the option to set &#8220;Prefer cloud based sources over on-premise sources&#8221; on the Options tab of the Boundary Group Properties. For the intent of my post, I wanted to always have VPN clients use the cloud sources. Unfortunately there isn&#8217;t an option to &#8216;Only use cloud based sources over on-premise sources&#8217;.</p>",
+          "replies": [
+            {
+              "id": 32954,
+              "parent_id": 32921,
+              "author": "Roland Janus",
+              "author_url": "http://janusroland.wordpress.com",
+              "date": "2020-04-22T00:01:55-07:00",
+              "type": "comment",
+              "content": "<p>from the naming, I actually expect “Prefer cloud based sources over on-premise sources” to do exactly that.<br>\nAssuming everything is set up correctly, it should use MS to download updates. For everything else using the DP over VPN, right?</p>",
+              "replies": [
+                {
+                  "id": 34283,
+                  "parent_id": 32954,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2020-04-28T19:08:54-07:00",
+                  "type": "comment",
+                  "content": "<p>Key word &#8211; assuming. In my case I want to always pull from MSFT.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32663,
+      "parent_id": 0,
+      "author": "Zeeshan",
+      "author_url": "",
+      "date": "2020-04-20T09:14:30-07:00",
+      "type": "comment",
+      "content": "<p>Hi,</p>\n<p>I have this set up and the clients are trying to download from Microsoft. I can see in contenttransfermanager log it&#8217;s downloading from dl.delivery.mp.microsoft.com.</p>\n<p>However, after a while the download gets cancelled and then it falls back to my DP or, if I set it to neverfallback it tries to download again from Microsoft and cancels again. This continues to repeat and happens to all clients and also on different updates.</p>\n<p>It seems to cancel after the download completes because it takes longer to cancel depending on the size of the update and I can find the update file in ccmcache increasing in size.</p>\n<p>I am unsure why it&#8217;s doing this. Can you help?</p>\n<p>Thanks.</p>",
+      "replies": [
+        {
+          "id": 32922,
+          "parent_id": 32663,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-04-21T18:20:36-07:00",
+          "type": "comment",
+          "content": "<p>It is hard to say where the problem is in your situation. Your best bet would be to use Wireshark and other network tools so that you can see not only where it is going but also how it is routing there. If you need outside help, I know that CT Global has been doing a lot of these engagements lately and would be happy to do some consulting.</p>",
+          "replies": [
+            {
+              "id": 32953,
+              "parent_id": 32922,
+              "author": "Zeeshan",
+              "author_url": "",
+              "date": "2020-04-21T23:59:35-07:00",
+              "type": "comment",
+              "content": "<p>Thanks for your reply. After trawling through the log files I&#8217;m getting the below error from Windows Update.</p>\n<p> *FAILED* [80240033] ISusInternal:: GetEulaText</p>\n<p>This only happens when it&#8217;s trying to download the CU from Microsoft. The servicing stack downloads fine.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32888,
+      "parent_id": 0,
+      "author": "Aaron",
+      "author_url": "",
+      "date": "2020-04-21T13:10:23-07:00",
+      "type": "comment",
+      "content": "<p>We have several DPs but we need to isolate our VPN for MS Updates.  However, we may need to push out application updates as well.  If I have this correct, I need to setup an individual VPN DP, as well as setup never fallback on all DPs including the VPN DP itself, is that correct?</p>",
+      "replies": [
+        {
+          "id": 32923,
+          "parent_id": 32888,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-04-21T18:22:02-07:00",
+          "type": "comment",
+          "content": "<p>Yes &#8211; as I mentioned to Roland, it really depends on what you are after. If you do not mind that some clients might come back via the VPN to get patches in the event that they cannot get them from MU for some reason, then there is the option to set “Prefer cloud based sources over on-premise sources” on the Options tab of the Boundary Group Properties.</p>",
+          "replies": [
+            {
+              "id": 33039,
+              "parent_id": 32923,
+              "author": "Aaron",
+              "author_url": "",
+              "date": "2020-04-22T08:53:47-07:00",
+              "type": "comment",
+              "content": "<p>I have that set as well as an IP address range for it.  Even though we do not have fallback on any boundary groups, except explicitly stated for the VPN boundary, is an explicit rule as you mentioned, needed on the other site DPs?</p>\n<p>Just curious why the rule on the additional boundary groups when the VPN boundary group is limited to a specific IP range and no fallback.  I&#8217;d think if a DP were to go down we&#8217;d want the onsite devices able to reach another DP.</p>\n<p>Additionally, are you suggesting separate MU deployments for VPN users?</p>",
+              "replies": [
+                {
+                  "id": 34285,
+                  "parent_id": 33039,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2020-04-28T19:16:19-07:00",
+                  "type": "comment",
+                  "content": "<p>As for other clients falling back to another DP, that is completely possible and will depend on your CM design (and DP capacity).</p>\n<p>The way that I have the deployments configured in the blog is that you do not need a separate MU deployment for VPN users &#8211; &#8220;The other goal of this is to keep the operational aspect as simple as possible. Meaning, don’t expect the Software Update person to now configure a bunch of different software update deployments just to allow the VPN clients to get their updates from MU.&#8221;</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 33785,
+      "parent_id": 0,
+      "author": "JN",
+      "author_url": "",
+      "date": "2020-04-26T02:47:53-07:00",
+      "type": "comment",
+      "content": "<p>Hi Materrill, Thanks for the good post. I have already followed above.but failed to achive the desired output. I wanted to ask few questions.<br>\n1. Do we need to allow the urls above from client computers side(As we have allowed from SUP server side).<br>\n2.when connected VPN I am able to ping the primary site from client. but not able to ping the client from Primary site.<br>\n3.Network team perspective VPN Split tunnelling already enabled.<br>\n4. we have a DP without April patch content.still clients are not going to WU to get patches</p>\n<p>Looking forward for hear answers from you.</p>",
+      "replies": [
+        {
+          "id": 34284,
+          "parent_id": 33785,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-04-28T19:10:38-07:00",
+          "type": "comment",
+          "content": "<p>It is hard to say where the problem is in your situation. Your best bet would be to use Wireshark and other network tools so that you can see not only where it is going but also how it is routing there. If you need outside help, I know that CT Global has been doing a lot of these engagements lately and would be happy to do some consulting.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 34438,
+      "parent_id": 0,
+      "author": "JP",
+      "author_url": "",
+      "date": "2020-04-29T12:44:02-07:00",
+      "type": "comment",
+      "content": "<p>Hi Materril, The last time our company check boxed &#8220;download content from Microsoft Updates&#8221; in the ADR, some of our machines received the feature update, which upgraded the operating system from WIN10 1809 to 1903. Any suggestions on how to stop this?</p>",
+      "replies": [
+        {
+          "id": 37885,
+          "parent_id": 34438,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-05-16T13:49:02-07:00",
+          "type": "comment",
+          "content": "<p>I would double check the ADR to make sure you aren&#8217;t allowing the feature updates.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 35784,
+      "parent_id": 0,
+      "author": "LockDown Diary - How I used DJOIN to Build Test Machines over VPN - A Square Dozen",
+      "author_url": "https://www.asquaredozen.com/2020/05/05/lockdown-diary-how-i-used-djoin-to-build-test-machines-over-vpn/",
+      "date": "2020-05-05T22:24:52-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] <a href=\"https://miketerrill.net/2020/03/18/forcing-configuration-manager-vpn-clients-to-get-patches-from-mic&amp;#8230\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2020/03/18/forcing-configuration-manager-vpn-clients-to-get-patches-from-mic&#038;#8230</a>; [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 37082,
+      "parent_id": 0,
+      "author": "Don",
+      "author_url": "",
+      "date": "2020-05-12T18:39:56-07:00",
+      "type": "comment",
+      "content": "<p>We&#8217;re seeing the initial communication to officecdn.microsoft.com being split tunneled, however, the actual download of the Office 365 patch is being handed off to one of the many xxx.deploy.static.akamaitechnologies.com CDNs.  As a result, the download is traversing the VPN tunnel.  We can look at adding xxx.deploy.static.akamaitechnologies.com to the list of domains being split tunneled, however, I&#8217;m curious if anyone else seeing this behavior?</p>",
+      "replies": [
+        {
+          "id": 37887,
+          "parent_id": 37082,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-05-16T13:52:45-07:00",
+          "type": "comment",
+          "content": "<p>Sounds like the issue is with the VPN configuration. Unfortunately, I don&#8217;t believe you will ever be able to list all of the CDNs to deny them from hitting the VPN if that is the approach.</p>",
+          "replies": [
+            {
+              "id": 37900,
+              "parent_id": 37887,
+              "author": "Don",
+              "author_url": "",
+              "date": "2020-05-16T16:25:07-07:00",
+              "type": "comment",
+              "content": "<p>We also noticed that the Windows updates are being downloaded from a range of IP addresses owned by Microsoft, however, the IP addresses aren&#8217;t resolvable to any domain names.  We opened a ticket with Microsoft earlier this week and asked if they could provide the URLs and IP ranges needed for split-tunneling the download of both Windows and Office 365 updates, however, I suspect they will be hesitant to commit to an answer as the CDN networks could change over time.  Another concern is that the CDNs are most likely  Geo-based and could be a factor here.  I agree, the issue is with the VPN configuration.   The bigger question is has anyone else successfully split tunneled Windows / Office 365 updates and if so, how did they accomplish it?   You mentioned you don&#8217;t believe that I&#8217;ll ever be able to list all of the CDNs if that&#8217;s my approach, however, what approach should I be attempting here?</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38373,
+      "parent_id": 0,
+      "author": "All My Devices Left Me. I’m Scared. What Do I Do Now? – Dam Good Admin",
+      "author_url": "https://damgoodadmin.com/2020/05/19/all-my-devices-left-me-im-scared-what-do-i-do-now/",
+      "date": "2020-05-19T06:01:04-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Note: I&#8217;ve seen this not work as intended. The concept here is that when presented with an option between on-prem DPs and Microsoft Update that the clients will prefer/prioritize Microsoft Update locations. If you&#8217;re not seeing that happen you may need to take slightly more drastic steps. First, contact Premier if you can to &#8216;fix the problem&#8217; but if you&#8217;re desperate there&#8217;s another option. Spin up a new DP exclusively for your VPN clients, make sure that DP doesn&#8217;t have update content distributed to it, and make sure the deployments do no allow the clients to failover to neighbor or default boundary groups. Mike Terrill goes over this in detail here: Forcing Configuration Manager VPN Clients to get patches from Microsoft Update. [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 42921,
+      "parent_id": 0,
+      "author": "DL",
+      "author_url": "",
+      "date": "2020-06-11T05:56:04-07:00",
+      "type": "comment",
+      "content": "<p>Thank you, we have recently deployed this internally as well, with great success!!!<br>\nWe have recently noticed that while the content is downloading directly from MS, the VPN connection must persist for the entire download duration. </p>\n<p>Is this something we can change?</p>",
+      "replies": [
+        {
+          "id": 50867,
+          "parent_id": 42921,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-07-19T17:07:04-07:00",
+          "type": "comment",
+          "content": "<p>Not sure but something doesn&#8217;t sound quite right. I would review network traces to make sure the traffic is indeed going from the local host to MSFT. I would think that even if the VPN connection was broken during a download, the CM Client would still continue to download the content it is pulling.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 50015,
+      "parent_id": 0,
+      "author": "How to convert the CMG cloud service from PKI to Public cert | How to redeploy the CMG service | All about Microsoft Endpoint Manager",
+      "author_url": "http://eskonr.com/2020/07/how-to-convert-the-cmg-cloud-service-from-pki-to-public-cert-how-to-redeploy-the-cmg-service/",
+      "date": "2020-07-16T06:28:15-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Forcing Configuration Manager VPN Clients to get patches from Microsoft Update [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 57342,
+      "parent_id": 0,
+      "author": "Dave",
+      "author_url": "",
+      "date": "2020-08-17T13:36:42-07:00",
+      "type": "comment",
+      "content": "<p>We only have one single, standalone, dp/main site; how would I go about forcing VPN clients to pull updates from MU; we already have a split-tunnel VPN and only provide routes for our corpnet so no other traffic will come through it.  We have enough bandwidth to support office machines pulling updates direct from MU, but I don&#8217;t see how we can configure things the way you describe without creating a new DP just for VPN and then just not deploying updates to it.  Thoughts?</p>",
+      "replies": [
+        {
+          "id": 63555,
+          "parent_id": 57342,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-09-20T19:47:35-07:00",
+          "type": "comment",
+          "content": "<p>It is all going to depend on how the traffic is routed. You do have the option to use the &#8220;Prefer cloud based sources over on-premise sources&#8221;. Or just not even download the patches to begin with and let everything pull from MU. Also, in MEMCM 2006 there is a new VPN boundary type &#8211; <a href=\"https://docs.microsoft.com/en-us/mem/configmgr/core/plan-design/changes/whats-new-in-version-2006#vpn-boundary-type\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://docs.microsoft.com/en-us/mem/configmgr/core/plan-design/changes/whats-new-in-version-2006#vpn-boundary-type</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 62038,
+      "parent_id": 0,
+      "author": "Johnny",
+      "author_url": "",
+      "date": "2020-09-11T04:42:32-07:00",
+      "type": "comment",
+      "content": "<p>Ok&#8230;our windows uppdates is working fine&#8230;but NOT our Office-patches =( Ideas?</p>",
+      "replies": [
+        {
+          "id": 63558,
+          "parent_id": 62038,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-09-20T19:59:25-07:00",
+          "type": "comment",
+          "content": "<p>You probably need to make sure the Office CDNs are defined for your split tunnel traffic.</p>",
+          "replies": [
+            {
+              "id": 63574,
+              "parent_id": 63558,
+              "author": "Johnny Ericsson",
+              "author_url": "",
+              "date": "2020-09-20T22:23:59-07:00",
+              "type": "comment",
+              "content": "<p>We have no split tunnelin&#8230;we can download the updates to sccm-server&#8230;but our clients do not download them&#8230;.windows updates works but not office =(</p>",
+              "replies": [
+                {
+                  "id": 63692,
+                  "parent_id": 63574,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2020-09-21T08:06:34-07:00",
+                  "type": "comment",
+                  "content": "<p>It slipped my mind that Office is a bit strange in the way it handles updates. You might need to have a look at how you configured it. When creating your config.xml (see config.office.com), you have the option to select Office Content Delivery Network (CDN), Local source, or Microsoft Endpoint Configuration Manager. It only allows the selection of one and yours is likely set to MEMCM.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 67746,
+      "parent_id": 0,
+      "author": "Hasan Ozer",
+      "author_url": "",
+      "date": "2020-10-09T08:19:26-07:00",
+      "type": "comment",
+      "content": "<p>Hi materrill, thanks for great article. But if you say &#8220;do not install update&#8221; options for both. then internal clients are getting data from MU too.</p>",
+      "replies": [
+        {
+          "id": 71051,
+          "parent_id": 67746,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-10-25T17:16:37-07:00",
+          "type": "comment",
+          "content": "<p>Yes &#8211; good catch! That top option on the Download Settings tab should be &#8220;Download software updates from distribution point and install&#8221;. I will get that screen shot corrected &#8211; thanks!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 76537,
+      "parent_id": 0,
+      "author": "tim",
+      "author_url": "",
+      "date": "2020-11-18T20:09:47-07:00",
+      "type": "comment",
+      "content": "<p>Hi &#8211;<br>\nfantastic article, one that ive been trying to implement currently.<br>\nOur VPN has all traffic coming back into the corpnet.<br>\nMSUpdates is blocked by firewall (except for WSUS/CM)<br>\nIve split my ADRs to deploy patches on Laptops as above, forcing them all to essentially go out to MU for patches. This is to stop them from consuming the VPN traffic.<br>\nI had &#8220;do not install for both options&#8221;, but in my testing found that they were coming back through the VPN and going out to MSUpdates (same issue the last person commented)</p>\n<p>I guess my question is, if split tunnel is not an option, will this scenario work? (laptops get MSupdates when off the VPN)<br>\nWhat would be a better solution if changing the &#8220;Download software updates from distribution point and install”.&#8221;  doesnt resolve my current dilemma.</p>\n<p>hopefully that makes sense&#8230;</p>",
+      "replies": [
+        {
+          "id": 76995,
+          "parent_id": 76537,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-11-23T16:19:56-07:00",
+          "type": "comment",
+          "content": "<p>Hi Tim, I think it is going to depend on how your local firewall is configured to behave when it detects not being on the VPN and not on the corpnet (assuming this is where your firewall is blocking the traffic) and if it can resolve the address (meaning it is able to use a non-corp dns when not VPN&#8217;ed in). If so, then this might work for the time when not on VPN. Hope this helps.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 90822,
+      "parent_id": 0,
+      "author": "MayNat",
+      "author_url": "http://stolkzn.wordpress.com",
+      "date": "2021-02-16T00:07:14-07:00",
+      "type": "comment",
+      "content": "<p>Hello. Deployed the scheme Primary site &#8211; management point, distribution point, and additional distribution point with System update point. Configured the boundaries for the VPN client (test client). the test client is looking at an additional distribution point. When trying to trigger an update, the logs are empty. can you tell me which way to look?</p>",
+      "replies": [
+        {
+          "id": 94891,
+          "parent_id": 90822,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2021-08-28T16:35:48-07:00",
+          "type": "comment",
+          "content": "<p>I would double check your boundaries and boundary groups.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

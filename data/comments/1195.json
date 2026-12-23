@@ -1,0 +1,16 @@
+{
+  "post_id": 1195,
+  "count": 1,
+  "comments": [
+    {
+      "id": 19468,
+      "parent_id": 0,
+      "author": "BITS Download – from HTTP (DP) – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/bits-download-from-http-dp",
+      "date": "2020-01-14T22:53:54-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] it&#039;s wonderful. To see some tests and more info, check out this post from Mike Terrill. This post is a bit of an overview of BranchCache, then a script I&#039;m using to trigger downloads of [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

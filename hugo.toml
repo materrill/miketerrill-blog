@@ -1,0 +1,116 @@
+baseURL = "https://miketerrill.net/"
+locale = "en-us"
+title = "Mike's Tech Blog"
+theme = "PaperMod"
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[permalinks.term]
+  categories = "/category/:slug/"
+  tags = "/tag/:slug/"
+
+[permalinks.taxonomy]
+  categories = "/categories/"
+  tags = "/tags/"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+
+[params]
+  env = "production"
+  title = "Mike's Tech Blog"
+  description = "Configuration Manager and OSD with a side of PowerShell"
+  author = "Mike Terrill"
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  comments = true
+  defaultTheme = "auto"
+  disableThemeToggle = false
+  DateFormat = "January 2, 2006"
+  mainSections = ["posts"]
+
+  [params.homeInfoParams]
+    Title = "Mike's Tech Blog"
+    Content = "Configuration Manager and OSD with a side of PowerShell"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/materrill/miketerrill.net"
+
+  [[params.socialIcons]]
+    name = "x"
+    url = "https://x.com/miketerrill"
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.4
+    minMatchCharLength = 0
+    limit = 15
+    keys = ["title", "permalink", "summary", "content"]
+
+  # Giscus comments for new posts/discussions.
+  # Enable GitHub Discussions on your repo, install the Giscus app, and fill in the IDs from https://giscus.app/
+  [params.giscus]
+    enabled = true
+    repo = "materrill/miketerrill-blog"
+    repoId = "R_kgDOWePO5A"
+    category = "Announcements"
+    categoryId = "DIC_kwDOWePO5M4DOJnY"
+    mapping = "pathname"
+    strict = "0"
+    reactionsEnabled = "1"
+    emitMetadata = "0"
+    inputPosition = "top"
+    theme = "preferred_color_scheme"
+    lang = "en"
+
+[menu]
+  [[menu.main]]
+    identifier = "archives"
+    name = "Archives"
+    url = "/archives/"
+    weight = 10
+  [[menu.main]]
+    identifier = "categories"
+    name = "Categories"
+    url = "/categories/"
+    weight = 20
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    url = "/tags/"
+    weight = 30
+  [[menu.main]]
+    identifier = "search"
+    name = "Search"
+    url = "/search/"
+    weight = 40
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 50

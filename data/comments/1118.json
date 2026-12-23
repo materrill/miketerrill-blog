@@ -1,0 +1,16 @@
+{
+  "post_id": 1118,
+  "count": 1,
+  "comments": [
+    {
+      "id": 5364,
+      "parent_id": 0,
+      "author": "Nomad – Delete Package LsZ Files from List of DPs – PowerShell – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/nomad-delete-package-lsz-files-from-list-of-dps-powershell",
+      "date": "2019-06-19T09:35:02-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Another great post to reference similar issues: <a href=\"https://miketerrill.net/2019/01/07/nomad-software-update-lsz-file-purge-aka-whack-a-mole/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2019/01/07/nomad-software-update-lsz-file-purge-aka-whack-a-mole/</a> [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

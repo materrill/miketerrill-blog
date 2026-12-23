@@ -1,0 +1,171 @@
+{
+  "post_id": 160,
+  "count": 16,
+  "comments": [
+    {
+      "id": 1229,
+      "parent_id": 0,
+      "author": "Alessandro",
+      "author_url": "",
+      "date": "2016-04-13T08:03:38-07:00",
+      "type": "comment",
+      "content": "<p>Thanks Man, your Registry Keys are the only ones that actually resolve this problem.<br>\nReally appreciate</p>",
+      "replies": [
+        {
+          "id": 1231,
+          "parent_id": 1229,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-04-13T13:18:52-07:00",
+          "type": "comment",
+          "content": "<p>Hi Alessandro, I am glad it worked for you. Thanks for your kind words!<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1391,
+      "parent_id": 0,
+      "author": "frank Tighe",
+      "author_url": "http://grumpy.tech",
+      "date": "2016-08-11T06:03:44-07:00",
+      "type": "comment",
+      "content": "<p>HI Alessandro,</p>\n<p>I am getting the 3848 error as you describe but the solutions you suggested doesn&#8217;t seem to work. Do you have any other suggestions?</p>\n<p>Frank</p>",
+      "replies": []
+    },
+    {
+      "id": 1446,
+      "parent_id": 0,
+      "author": "Peter Clark",
+      "author_url": "",
+      "date": "2016-09-21T08:09:58-07:00",
+      "type": "comment",
+      "content": "<p>Thanks Mike, you are a legend! I am now able to connect to my local VM&#8217;s in one place.</p>",
+      "replies": []
+    },
+    {
+      "id": 1751,
+      "parent_id": 0,
+      "author": "Noel-Romain",
+      "author_url": "",
+      "date": "2017-04-13T01:16:34-07:00",
+      "type": "comment",
+      "content": "<p>Thanks a lot. Work perfectly on my desktop for my labs.</p>",
+      "replies": []
+    },
+    {
+      "id": 2181,
+      "parent_id": 0,
+      "author": "Tobie Fysh",
+      "author_url": "http://www.tobiefysh.com",
+      "date": "2017-07-10T08:47:47-07:00",
+      "type": "comment",
+      "content": "<p>Thanks for this &#8211; work perfectly for me.</p>",
+      "replies": []
+    },
+    {
+      "id": 3809,
+      "parent_id": 0,
+      "author": "D Venkata Ramana",
+      "author_url": "",
+      "date": "2018-12-17T10:40:52-07:00",
+      "type": "comment",
+      "content": "<p>could you please tell me what is the reason for this.</p>\n<p>Unknown disconnection reason 3335.</p>",
+      "replies": [
+        {
+          "id": 4013,
+          "parent_id": 3809,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-12-31T16:08:59-07:00",
+          "type": "comment",
+          "content": "<p>Sorry &#8211; not sure.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4393,
+      "parent_id": 0,
+      "author": "Jereck",
+      "author_url": "",
+      "date": "2019-02-05T08:04:02-07:00",
+      "type": "comment",
+      "content": "<p>Quick question : the registry entries are required on the client or on the server side ?</p>",
+      "replies": [
+        {
+          "id": 4431,
+          "parent_id": 4393,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-02-12T18:35:56-07:00",
+          "type": "comment",
+          "content": "<p>Client side.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 28086,
+      "parent_id": 0,
+      "author": "RDC Manager on reset Surface Pro 4 disconnection reason 3848 when connecting to Hyper-V virtual machine - Windows Overflow",
+      "author_url": "https://winoverflow.info/networking/rdc-manager-on-reset-surface-pro-4-disconnection-reason-3848-when-connecting-to-hyper-v-virtual-machine/13033/",
+      "date": "2020-03-25T08:56:03-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] RDCMan v2.7 Unknown disconnection reason&nbsp;3848 [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 51704,
+      "parent_id": 0,
+      "author": "Mohammed Alhalal",
+      "author_url": "",
+      "date": "2020-07-23T06:55:35-07:00",
+      "type": "comment",
+      "content": "<p>After I did the registry now I am getting code 3079, Do you know how to fix this code?</p>",
+      "replies": [
+        {
+          "id": 51836,
+          "parent_id": 51704,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-07-23T20:23:22-07:00",
+          "type": "comment",
+          "content": "<p>Sorry &#8211; no clue on that one. However, if you do figure it out, post a comment back and let me know.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 109959,
+      "parent_id": 0,
+      "author": "skatterbrainzz",
+      "author_url": "http://gravatar.com/skatterbrainz",
+      "date": "2022-09-17T22:59:26-07:00",
+      "type": "comment",
+      "content": "<p>weird, but probably just my weird setup. I followed these steps and it works for one of the guest VM&#8217;s running Windows 10. But the other VM guests, running Windows 10, 11, and Windows Server 2022 it just keeps prompting for the username/password and saying it&#8217;s invalid. The guests are all in the same AD domain, and the same creds work from the Hyper-V console. Not sure why it works on some and not others.</p>",
+      "replies": []
+    },
+    {
+      "id": 112514,
+      "parent_id": 0,
+      "author": "Tim",
+      "author_url": "",
+      "date": "2023-03-10T16:34:16-07:00",
+      "type": "comment",
+      "content": "<p>In my scenario I was able to narrow it down to just these two keys:</p>\n<p>AllowFreshCredentials<br>\nAllowFreshCredentialsWhenNTLMOnly</p>",
+      "replies": [
+        {
+          "id": 115884,
+          "parent_id": 112514,
+          "author": "grimson73",
+          "author_url": "http://grimson73.wordpress.com",
+          "date": "2026-02-23T02:38:46-07:00",
+          "type": "comment",
+          "content": "<p>Thanks Tim,As of today this still works on Windows 11 25H2.</p>\n<p>Tried the first line and could connect but when authenticating:&#8217;Your system administrator does not allow you to connect to this remote computer. For assistance, contact your system administrator or technical support.&#8217;</p>\n<p>Then rdcman showed error 5895.</p>\n<p>Adding both lines did the trick. No reboot, just try to connect again with RDCman.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

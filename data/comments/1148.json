@@ -1,0 +1,16 @@
+{
+  "post_id": 1148,
+  "count": 1,
+  "comments": [
+    {
+      "id": 99966,
+      "parent_id": 0,
+      "author": "Pieter L",
+      "author_url": "",
+      "date": "2022-01-14T12:37:51-07:00",
+      "type": "comment",
+      "content": "<p>Did the same but instead of hard link in file system used a registry entry, seems easier since Windows natively supports application registration via registry key, dod here:<br>\n<a href=\"https://docs.microsoft.com/en-us/windows/win32/shell/app-registration#using-the-app-paths-subkey\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://docs.microsoft.com/en-us/windows/win32/shell/app-registration#using-the-app-paths-subkey</a></p>\n<p>Used a Configuration baseline with 2 CI&#8217;s:</p>\n<p>1) Check reg key [HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\cmtrace.exe] and remediate if needed</p>\n<p>    Hive Name = HKLM (or HKCU)<br>\n    Key Name = SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\cmtrace.exe<br>\n    Value = </p>\n<p>and the rule is &#8211;&gt; Equals<br>\n    For the following values = &#8220;C:\\Windows\\CCM\\CMTrace.exe&#8221;</p>\n<p>2) If exist delete C:\\Windows\\System32\\CMTrace<br>\n= delete previously copied files C:\\Windows\\System32\\CMTrace</p>",
+      "replies": []
+    }
+  ]
+}

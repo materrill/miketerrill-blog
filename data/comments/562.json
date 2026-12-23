@@ -1,0 +1,48 @@
+{
+  "post_id": 562,
+  "count": 4,
+  "comments": [
+    {
+      "id": 1281,
+      "parent_id": 0,
+      "author": "Qais Aria",
+      "author_url": "",
+      "date": "2016-05-24T12:02:40-07:00",
+      "type": "comment",
+      "content": "<p>your BIOS automation is amazing, I tried to download the task sequence from link below and seem like it has been removed. Is there anyways I can get it in my email or another link to download it.</p>\n<p>Thanks</p>\n<p>You can also download an export of the Task Sequence (updated for CM 1511) here: Dell BIOS-UEFI Configuration for Windows 10 x64.zip</p>",
+      "replies": [
+        {
+          "id": 1284,
+          "parent_id": 1281,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-05-25T20:58:30-07:00",
+          "type": "comment",
+          "content": "<p>Thanks for your comment and bringing it to my attention. Try this link and I will get that updated in the other blog post.<br>\nThanks, Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1288,
+      "parent_id": 0,
+      "author": "Qaiss Aria",
+      "author_url": "",
+      "date": "2016-05-26T09:53:06-07:00",
+      "type": "comment",
+      "content": "<p>Hello Mike,<br>\nI believe you forgot to add the link under &#8220;try this link&#8221;. and the original link is still broken.</p>\n<p>Thanks for the help</p>",
+      "replies": [
+        {
+          "id": 1296,
+          "parent_id": 1288,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-06-02T15:20:00-07:00",
+          "type": "comment",
+          "content": "<p>I double checked the link in the blog post and it is working. It looks like it didn&#8217;t make it in the comment section though. So here is the full link if the one in the article still doesn&#8217;t work for you: <a href=\"https://onedrive.live.com/redir?resid=2563481D97B29297!85583&amp;authkey=!AJM_d7Xo5mokoPM&amp;ithint=file%2cpptx\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://onedrive.live.com/redir?resid=2563481D97B29297!85583&#038;authkey=!AJM_d7Xo5mokoPM&#038;ithint=file%2cpptx</a></p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

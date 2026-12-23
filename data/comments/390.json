@@ -1,0 +1,132 @@
+{
+  "post_id": 390,
+  "count": 12,
+  "comments": [
+    {
+      "id": 1149,
+      "parent_id": 0,
+      "author": "Kristopher J. Turner",
+      "author_url": "http://www.kristopherjturner.com",
+      "date": "2016-01-11T09:07:49-07:00",
+      "type": "comment",
+      "content": "<p>Another good blog Mike.</p>",
+      "replies": []
+    },
+    {
+      "id": 1152,
+      "parent_id": 0,
+      "author": "Quinn",
+      "author_url": "",
+      "date": "2016-01-13T10:12:12-07:00",
+      "type": "comment",
+      "content": "<p>How do you determine what branch of Windows 10 you&#8217;re running?  We have an Enterprise license but when you go to System &#8211;&gt; Windows Version LTSB does follow &#8220;Windows 10 Enterprise&#8221;.  Is this just a matter of downloading that version from Microsoft?</p>",
+      "replies": [
+        {
+          "id": 1156,
+          "parent_id": 1152,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-01-14T14:31:42-07:00",
+          "type": "comment",
+          "content": "<p>msinfo32 will give you the build number if you are on the machine. Otherwise, you can use System Center Configuration Manager for the build number.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1338,
+      "parent_id": 0,
+      "author": "Gaurav Banga",
+      "author_url": "",
+      "date": "2016-06-28T23:31:32-07:00",
+      "type": "comment",
+      "content": "<p>Mike, I tried to upgrade Windows 10 N LTSB to Windows 10 Enterprise and build versions were same as mentioned in video. But I don&#8217;t get the option to keep personal files and apps .. Is that okay with N LTSB version?</p>",
+      "replies": [
+        {
+          "id": 1342,
+          "parent_id": 1338,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-07-03T14:34:42-07:00",
+          "type": "comment",
+          "content": "<p>I haven&#8217;t tried with &#8216;N&#8217; version of LTSB, but I would imagine that you need to go &#8216;N&#8217; LTSB to &#8216;N&#8217; Enterprise (and keep in mind the base language needs to be the same). What is supported is 1507 LTSB to 1511+ CB/B (even though I tested 1507 LTSB to 1507 CB).</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1717,
+      "parent_id": 0,
+      "author": "Thibaut",
+      "author_url": "",
+      "date": "2017-03-22T06:06:53-07:00",
+      "type": "comment",
+      "content": "<p>Hello, I try to perform update as you explain but I can&#8217;t found the correct version of enterprise on the MSDN Library. For the best option that I have it&#8217;s to keep all files but not the application, and the worst is nothing keep. Can you help me to found the correct build of enterprise which will avoid me to lost App, setting and files. I have the issue on 1 windows 10 LTSB 2015 French and 1 English. Thanks in advance for your help.</p>",
+      "replies": [
+        {
+          "id": 1720,
+          "parent_id": 1717,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-03-26T08:08:41-07:00",
+          "type": "comment",
+          "content": "<p>Without knowing more information, I am not really sure what version you need. However, the base OS language version needs to be the same (en-us to en-us), as well as the architecture (x64 to x64).</p>",
+          "replies": [
+            {
+              "id": 1722,
+              "parent_id": 1720,
+              "author": "Thibaut",
+              "author_url": "",
+              "date": "2017-03-28T02:19:52-07:00",
+              "type": "comment",
+              "content": "<p>Hi, thanks for your feed back. Finally I was able to found the correct iso file on MSDN Library. Issue wasn&#8217;t coming from language version or architecture but from build version. As you know on MSDN site, the version of build is not indicate on msdn website, you just know that it&#8217;s a windows 10 with only additional version if it&#8217;s K or KN, date of publication and if it&#8217;s a multi version or not. But after different downloaded version I found the correct 1 to allow me to keep all application and settings.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2991,
+      "parent_id": 0,
+      "author": "Roman",
+      "author_url": "",
+      "date": "2018-05-02T01:34:21-07:00",
+      "type": "comment",
+      "content": "<p>Does the previous LTSB license stay valid after the migration to CBB or I shall have a valid CBB key?<br>\nThank you for detailed explanation, Mike!</p>",
+      "replies": [
+        {
+          "id": 3034,
+          "parent_id": 2991,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-05-26T16:30:16-07:00",
+          "type": "comment",
+          "content": "<p>You would need a current license for whatever OS is installed.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 40573,
+      "parent_id": 0,
+      "author": "satish",
+      "author_url": "",
+      "date": "2020-05-29T21:12:20-07:00",
+      "type": "comment",
+      "content": "<p>Hi, where i can download J_CENA_X64FREV_EN-US_DV5</p>",
+      "replies": [
+        {
+          "id": 50870,
+          "parent_id": 40573,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-07-19T17:09:53-07:00",
+          "type": "comment",
+          "content": "<p>Unsure &#8211; maybe MSDN or VLSC. Otherwise check with your MSFT rep or software reseller.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "post_id": 1397,
+  "count": 8,
+  "comments": [
+    {
+      "id": 50862,
+      "parent_id": 0,
+      "author": "My Tesla Journey Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/05/25/my-tesla-journey-part-2/",
+      "date": "2020-07-19T16:56:47-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] See my current results: My Tesla Solar Performance 2020 [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 89629,
+      "parent_id": 0,
+      "author": "My Tesla Solar Performance 2020 ROI Analysis | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2021/01/24/my-tesla-solar-performance-2020-roi-analysis/",
+      "date": "2021-01-24T16:49:40-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] 21,018 kWh. My actual production was 20,880 kWh, which is only off by 138 kWh &#8211; not bad! See My Tesla Solar Performance 2020 for details on my system&#8217;s [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 109403,
+      "parent_id": 0,
+      "author": "Chris",
+      "author_url": "",
+      "date": "2022-09-02T09:51:31-07:00",
+      "type": "comment",
+      "content": "<p>can you explain those numbers?  what does total KWH sold mean?  sold by who and purchased by who?  if you produced more than you needed why did any get sold?  looking at January&#8230;.  and then purchased. if you produced more, then why did some get purchased.  I don&#8217;t think I understand the give and take with the power company which is why I don&#8217;t understand all these numbers and credits&#8230;..so at the end of the year, you had to pay $462.98?  then why a credit?</p>",
+      "replies": [
+        {
+          "id": 109737,
+          "parent_id": 109403,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2022-09-12T15:29:55-07:00",
+          "type": "comment",
+          "content": "<p>what does total KWH sold mean? kWh exported back to the electric company (APS in my case)<br>\nsold by who and purchased by who? over production goes to the electric company<br>\nif you produced more than you needed why did any get sold? it has to go somewhere and since I do not have a battery, it goes back to the grid<br>\nso at the end of the year, you had to pay $462.98? then why a credit? If what I owe exceeds the credit, then I need to pay. However, at the end of the year if there is a credit, then it will roll to next month.<br>\nI hope this helps to answer some of your questions.</p>",
+          "replies": [
+            {
+              "id": 109740,
+              "parent_id": 109737,
+              "author": "chris",
+              "author_url": "",
+              "date": "2022-09-12T15:40:55-07:00",
+              "type": "comment",
+              "content": "<p>I see.  so even in a single month that you produced more, you still had to purchase because at any single time of the day, you&#8217;re producing more than using(have to sell back), while also producing less at any given time of the day(have to buy).  so with the current drop to 8.5 cents I think to sell?  is it still worth it?  the off peak of 10.789 is higher than 8.5.  so even off peak there will be a loss between buying and selling</p>",
+              "replies": [
+                {
+                  "id": 109741,
+                  "parent_id": 109740,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2022-09-12T15:53:32-07:00",
+                  "type": "comment",
+                  "content": "<p>It is pretty instant, meaning, if you use less than what you are producing, that electricity will go back to the grid. The rider that I got in on with APS, I export at 11.61 cents per kWh. Under the new Time-of-Use with Demand Charge plan, Summer rates are 5.276 cents off-peak and 12.414 cents on-peak with a $16.875 per kW demand charge.<br>\nHaving solar has been a benefit for me and I have already seen an ROI the first full year. With the APS plan changes, I should do another analysis, but I think I will be even better off now with only 3 hours of peak time now that I am able to &#8216;super cool&#8217; my home and make sure the AC doesn&#8217;t turn on at all during the peak time.</p>",
+                  "replies": [
+                    {
+                      "id": 109742,
+                      "parent_id": 109741,
+                      "author": "Chris",
+                      "author_url": "",
+                      "date": "2022-09-12T15:59:38-07:00",
+                      "type": "comment",
+                      "content": "<p>the solar companies I&#8217;m talking to are all saying not to do the demand charge.  say that&#8217;s a loss that can&#8217;t be compensated.  I wonder if they haven&#8217;t updated their analysis for a lowering APS buyback?</p>",
+                      "replies": [
+                        {
+                          "id": 109744,
+                          "parent_id": 109742,
+                          "author": "materrill",
+                          "author_url": "https://materrill.wordpress.com",
+                          "date": "2022-09-12T16:10:54-07:00",
+                          "type": "comment",
+                          "content": "<p>If you aren&#8217;t careful, it can be the largest line item on the bill. But if you understand how it works and how to minimize it, the lower off-peak and on-peak rates can be beneficial. My bill for August was only $134 and I have 3 electric cars. If I calculate my usage against one of the non-demand charge bills, my bill would have been much higher.</p>\n<p>Also, the riders from APS have step downs each year, so someone getting solar this year will not get the same export rate that I got in 2019.</p>",
+                          "replies": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
