@@ -1,0 +1,658 @@
+{
+  "post_id": 347,
+  "count": 62,
+  "comments": [
+    {
+      "id": 1011,
+      "parent_id": 0,
+      "author": "Kristopher J. Turner",
+      "author_url": "http://www.kristopherjturner.com",
+      "date": "2015-08-31T14:53:53-07:00",
+      "type": "comment",
+      "content": "<p>Great blog Mike.</p>",
+      "replies": []
+    },
+    {
+      "id": 1025,
+      "parent_id": 0,
+      "author": "Configuring Dell, Windows 10, and UEFI | Firmware Security",
+      "author_url": "http://firmwaresecurity.com/2015/09/08/configuring-dell-windows-10-and-uefi/",
+      "date": "2015-09-08T07:37:00-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] <a href=\"http://miketerrill.net/2015/08/31/automating-dell-bios-uefi-standards-for-windows-10/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">http://miketerrill.net/2015/08/31/automating-dell-bios-uefi-standards-for-windows-10/</a> [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1191,
+      "parent_id": 0,
+      "author": "Mihai Grecioiu (@MihaiGrecioiu)",
+      "author_url": "http://twitter.com/MihaiGrecioiu",
+      "date": "2016-02-17T03:38:31-07:00",
+      "type": "comment",
+      "content": "<p>Great post. Just wanted to note on some BIOS versions I have seen the command cctk.cmd &#8211;secureboot failing with error 257. Just disabling this step works fine. Also I wanted to ask how can you set the UEFI boot order with this TS ?</p>",
+      "replies": [
+        {
+          "id": 1194,
+          "parent_id": 1191,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-02-21T20:20:02-07:00",
+          "type": "comment",
+          "content": "<p>Thanks Mihai! I would recommend updating the BIOS to the latest version and then try running the TS with Secure Boot step enabled (or test running it manually). Often times there are a ton of UEFI fixes in the recent BIOS/UEFI versions. In fact this was happening on a ThinkCentre and as soon as they flashed it to the latest version, it worked fine. As for the UEFI boot order, you can use this command: cctk bootorder &#8211;bootlisttype=uefi to get and set the UEFI boot order.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1224,
+      "parent_id": 0,
+      "author": "ASEBBAHI",
+      "author_url": "",
+      "date": "2016-04-04T07:30:20-07:00",
+      "type": "comment",
+      "content": "<p>Hello,</p>\n<p>Thanks a lot for sharing this. Does anyone already have tried the following? </p>\n<p>Working on a migration project from W7 to W10.</p>\n<p>I would like also to include the BIOS update in the same task sequence. For this, Dell Command Update can be helpful.<br>\nDCU will be installed on the existing Windows 7 OS and will update the Bios to the latest Version. Then the task sequence will restart the computer several times and finally continue with your task sequence steps.(See below the details)</p>\n<p>1. First I would like to install silently Dell Command Update on W7:<br>\nMan_Application_xxxxx_WN_y.y.y_A00.exe /s (see user guide) (msi +-80MB)</p>\n<p>2. Import a policy file predefined in the gui console, with only bios selected. (see the xml below):<br>\ndcu-cli.exe /import MySettings.xml</p>\n<p>3. Run silently DCU to (inventory, download and update the machine Bios automatically)<br>\ndcu-cli.exe /s /log C\\logs<br>\n(REQUIREMENT MACHINE NEED INTERNET CONNEXION)</p>\n<p>Already Tried step 2 and 3 from comand line, it works, the system has DL and installed the bios package silently with an exit code 1=reboot required. </p>\n<p>3b. restart and run dcu-cli.exe /s /log C\\logs<br>\nagain (Bios somethimes needs to be update to a lower version before applying the last version)</p>\n<p>3c. restart and run dcu-cli.exe /s /log C\\logs again (last one)</p>\n<p>3b and 3c need to be tested. No sure how dcu will handle this. </p>\n<p>4. Begin your task sequence steps to Configue Bios with UEFI/SecureBott etc&#8230;.</p>\n<p>MySettings.xml</p>\n<p>\tScanNotify<br>\n\tTrue<br>\n\tOn<br>\n\tFalse<br>\n\t1000<br>\n\tMonthly<br>\n\t5<br>\n\tFalse<br>\n\tTRUE<br>\n\t0<br>\n\tFalse<br>\n\tTrue<br>\n\t600<br>\n\tShowOnlyForSystemConfig<br>\n\tFalse<br>\n\tNormal<br>\n\tFalse<br>\n\tFalse<br>\n\tFalse<br>\n\t15<br>\n\tFalse</p>\n<p>Thanks<br>\nASEBBAHI</p>",
+      "replies": [
+        {
+          "id": 1230,
+          "parent_id": 1224,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-04-13T13:17:56-07:00",
+          "type": "comment",
+          "content": "<p>Hi Asebbahi, Thanks for your response. I agree that the BIOS/UEFI version should be upgraded prior to going to Windows 10. Right now, Dell can only do BIOS upgrades in a full OS or WinPE x86 (they are working on a WinPE x64 solution). Instead of using DCU, I prefer the total control method and creating BIOS packages for the models in your environment that you plan on supporting Windows 10. This way you can define a standard baseline for your environment (plus it doesn&#8217;t require an internet connection). Also, don&#8217;t forget to suspend BitLocker if running it.<br>\nThanks,<br>\nMike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1243,
+      "parent_id": 0,
+      "author": "Carl",
+      "author_url": "",
+      "date": "2016-05-02T18:05:31-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, we are migrating from Win7 x86 with legacy bios to Win10 x64 with UEFI. All of our machines are Dell models.</p>\n<p>I have a task sequence based on your article above which upgrades a Win7 machines BIOS to the latest version and then converts it to UEFI (Uefi networking enabled) using cctk and forces a pxe boot at next start-up and then restarts. The machines should then pick up the assigned Win10 task sequence and carry on the build.</p>\n<p>While this sequence works and the machine performs a UEFI pxe boot, the Dell machines (9030 AIO etc.) wont connect to the SCCM pxe distribution point &#8211; I see nothing in smspxe.log and performing a network trace, the machines don&#8217;t issue any dhcp traffic.</p>\n<p>If I swap the machine back to legacy BIOS and perform a pxe boot, the machines successfully pxe boot. If I then switch the machine to UEFI it then pxe boots successfully.</p>\n<p>Hence we cant automate the process of converting the machines to UEFI and building them as Win10 due to this initial UEFI pxe failing (powering off/on makes no difference)</p>\n<p>Have you seen this issue with Dell machines?</p>\n<p>Thanks<br>\nCarl</p>",
+      "replies": [
+        {
+          "id": 1244,
+          "parent_id": 1243,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-05-02T21:02:57-07:00",
+          "type": "comment",
+          "content": "<p>Hi Carl,</p>\n<p>What BIOS version are you running on the 9030 AIO? Is that the only model having issues?</p>\n<p>-Mike</p>",
+          "replies": [
+            {
+              "id": 1245,
+              "parent_id": 1244,
+              "author": "Carl",
+              "author_url": "",
+              "date": "2016-05-02T22:14:46-07:00",
+              "type": "comment",
+              "content": "<p>Hi Mike, I was testing with A08. However I&#8217;ve upgraded to A11 today but the issue persists. I have tried other models 9010 and 9020 AIO but still get the same issue.</p>",
+              "replies": [
+                {
+                  "id": 1247,
+                  "parent_id": 1245,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2016-05-04T08:13:39-07:00",
+                  "type": "comment",
+                  "content": "<p>One possibility is to disable the legacy PXE boot. Unfortunately I don&#8217;t have one of those models to test with but maybe I can check with some of my contacts. On a side note, we (1E.com) have developed technology that makes zero touch BIOS to UEFI possible in a single Task Sequence without a PXE boot. We have not announced it yet, but will be in two weeks at the Midwest Management Summit (mmsmoa.com).</p>",
+                  "replies": [
+                    {
+                      "id": 1248,
+                      "parent_id": 1247,
+                      "author": "Carl",
+                      "author_url": "",
+                      "date": "2016-05-04T19:31:22-07:00",
+                      "type": "comment",
+                      "content": "<p>Thanks Mike that would be appreciated. I&#8217;m retesting some other Optiplex models but it definitely occurs on 9030 AIO. I&#8217;ve tried with legacy roms enabled and disabled but it makes no difference. I&#8217;ll keep an eye out for the new 1E tech.</p>",
+                      "replies": [
+                        {
+                          "id": 1250,
+                          "parent_id": 1248,
+                          "author": "materrill",
+                          "author_url": "https://materrill.wordpress.com",
+                          "date": "2016-05-05T20:36:31-07:00",
+                          "type": "comment",
+                          "content": "<p>The other thing that I can think of is to try and change the device boot order and remove everything except UEFI PXE. Then change it back after the reboot (this is what you have to do for the other vendors when doing the two task sequence approach with a pxe boot in between). A command like this might point you in the right direction: Cctk bootorder &#8211;bootlisttype=uefi &#8211;sequence=uefi.1 &#8211;enabledevice=uefi.1 &#8211;disabledevice=hdd</p>",
+                          "replies": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 1314,
+          "parent_id": 1243,
+          "author": "Les",
+          "author_url": "",
+          "date": "2016-06-13T13:59:57-07:00",
+          "type": "comment",
+          "content": "<p>Hi Carl,<br>\nOur org is beginning to deploy systems with SCCM.  I&#8217;d be curious about how you structured your task sequences for doing the handoff from one task sequence to the other.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1265,
+      "parent_id": 0,
+      "author": "Andrew",
+      "author_url": "",
+      "date": "2016-05-19T01:44:44-07:00",
+      "type": "comment",
+      "content": "<p>No matter how I try I can&#8217;t get the forcepxeonnextboot to work. I&#8217;ve tried with Dell OptiPlex 3020 and Latitude 5450 both with the lastest BIOS version. According to the log file the value &#8211;forcepxeonnextboot=enable is set succesfully. But when I reboot the computer it just boots up to Windows. IT doesn&#8217;t even try to perform a network/PXE boot.</p>",
+      "replies": [
+        {
+          "id": 1274,
+          "parent_id": 1265,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-05-21T21:25:16-07:00",
+          "type": "comment",
+          "content": "<p>I have seen the order of the settings make a difference. So, for example, you want to make the switch from Legacy to UEFI first, disable Legacy Option ROMs, enable UEFI PXE and then force PXE on next reboot. If you are flipping the settings in the order, then maybe try to actually change the device boot order by only having PXE in the list. This means you will need to switch it back to hdd after the first PXE boot so that it will boot off the hard drive first on subsequent reboots. In addition, possibly log a support case with Dell.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1266,
+      "parent_id": 0,
+      "author": "Carl",
+      "author_url": "",
+      "date": "2016-05-19T01:59:45-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, do you have any details around 1E&#8217;s technology for converting BIOS to UEFI in a single task sequence? Is this standalone software of do you have to buy a suite etc? The 9030 AIO uefi pxe issue I have is apparently fixed inan upcoming bios release. However my testing of UEFI pxe seems to be pretty flakey in general so far.</p>",
+      "replies": [
+        {
+          "id": 1275,
+          "parent_id": 1266,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-05-21T21:47:23-07:00",
+          "type": "comment",
+          "content": "<p>Hi Carl, we announced our 1E OSD Solution Accelerator last Monday at the Midwest Management Summit. We are planning for a Q3 release and it will include a couple of Task Sequence custom actions &#8211; one the does the OEM settings and the other one that enables the process to be done in a single Task Sequence. The OEM step can be seen here: <a href=\"https://twitter.com/BMooreatDell/status/732308450638766080/photo/1\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://twitter.com/BMooreatDell/status/732308450638766080/photo/1</a> . We (1E) do have a Windows 10 suite bundle that includes Shopping, AppClarity and Nomad (which includes PXE Everywhere). This suite enables app-mapping, peer based user state backup, P2P content transfer, P2P PXE booting and enables users to shop for OS upgrades. It will also include the OSD Solution Accelerator as well once it is released. We received a lot of interest and feedback this week at the conference and are using that information to determine if we also want to make it available as a standalone product. Keep an eye on <a href=\"http://www.1e.com\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">http://www.1e.com</a> for new information and follow us on twitter (@miketerrill and @1E_Global) for the latest.<br>\nThanks,<br>\nMike</p>",
+          "replies": [
+            {
+              "id": 1276,
+              "parent_id": 1275,
+              "author": "Carl",
+              "author_url": "",
+              "date": "2016-05-22T01:19:27-07:00",
+              "type": "comment",
+              "content": "<p>Thanks Mike, I think a standalone product would attract a lot of interest. It would make the transition to UEFI far simpler and I&#8217;d imagine much more reliable than the UEFI pxe boot option. I&#8217;ll keep an eye out for updates. Thanks once again.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1282,
+      "parent_id": 0,
+      "author": "Qais Aria",
+      "author_url": "",
+      "date": "2016-05-24T12:06:03-07:00",
+      "type": "comment",
+      "content": "<p>Awesome post, I was trying to download the OSD.zip but seems like it has been removed. Can you email me your task sequence or a link to download it.<br>\nThanks</p>\n<p>You can also download an export of the Task Sequence (updated for CM 1511) here: Dell BIOS-UEFI Configuration for Windows 10 x64.zip</p>",
+      "replies": [
+        {
+          "id": 1285,
+          "parent_id": 1282,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-05-25T20:59:30-07:00",
+          "type": "comment",
+          "content": "<p>Blog posted updated with the new link. Thanks again and let me know if there are still issues.<br>\nThanks, Mike</p>",
+          "replies": [
+            {
+              "id": 1289,
+              "parent_id": 1285,
+              "author": "Qaiss Aria",
+              "author_url": "",
+              "date": "2016-05-26T10:03:17-07:00",
+              "type": "comment",
+              "content": "<p>Thank you Mike, very much appreciated. The Task sequence didn&#8217;t get exported with all its dependencies. would it be possible to do another export with dependencies (packages included), It will make my life a lot easier so I don&#8217;t have to re-invent the wheel.</p>\n<p>Thanks</p>",
+              "replies": [
+                {
+                  "id": 1295,
+                  "parent_id": 1289,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2016-06-02T15:13:23-07:00",
+                  "type": "comment",
+                  "content": "<p>Sorry Qaiss &#8211; I don&#8217;t have redistribute rights for the vendor software, so I am unable to provide an export with the reference packages.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1294,
+      "parent_id": 0,
+      "author": "Change boot from BIOS to UEFI semi automatic |",
+      "author_url": "http://www.rolig.dk/2016/06/01/change-boot-from-bios-to-uefi-semi-automatic/",
+      "date": "2016-06-01T03:22:56-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] should have an Task sequence Available and not required for your Windows 10 deployment. Thanks to Mike Terrill blog post for the [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1325,
+      "parent_id": 0,
+      "author": "David",
+      "author_url": "",
+      "date": "2016-06-21T12:48:24-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike &#8211; can you provide some pointers about performing these steps on bare disks? We have techs perform a diskpart/clean prior to each image, due to our encryption software.</p>",
+      "replies": [
+        {
+          "id": 1328,
+          "parent_id": 1325,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-06-23T06:55:18-07:00",
+          "type": "comment",
+          "content": "<p>As long as you are booting from media or PXE, you should be able to format and partition an encrypted disk. What encryption software are you using?</p>",
+          "replies": [
+            {
+              "id": 1331,
+              "parent_id": 1328,
+              "author": "David",
+              "author_url": "",
+              "date": "2016-06-23T10:50:39-07:00",
+              "type": "comment",
+              "content": "<p>We use Symantec Endpoint Encryption and McAfee, depending on the environment &#8211; It&#8217;s not a consistent error, but we&#8217;ll occasionally see 0x80070032 right when starting the task sequence (from PXE). The diskpart clean resolves the issue, so we ask the techs to do that manually prior to starting an image.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1326,
+      "parent_id": 0,
+      "author": "David",
+      "author_url": "",
+      "date": "2016-06-22T09:31:52-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike &#8211; can you comment about handling bare disks? Due to various encryption software, we always dispart/clean our disks prior to reimaging. I tried adding a basic format disk step, but no joy &#8211; it dies on the first HAPI driver install.</p>",
+      "replies": [
+        {
+          "id": 1327,
+          "parent_id": 1326,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-06-23T06:53:56-07:00",
+          "type": "comment",
+          "content": "<p>Hi David,<br>\nI have format steps at the start, since CM requires a disk to write to during the TS. If it boots BIOS, then it needs to be formatted accordingly and same goes for UEFI. What is in the smsts.log for the step that fails?<br>\n-Mike</p>",
+          "replies": [
+            {
+              "id": 1332,
+              "parent_id": 1327,
+              "author": "David",
+              "author_url": "",
+              "date": "2016-06-23T11:10:08-07:00",
+              "type": "comment",
+              "content": "<p>Hi Mike &#8211; I&#8217;m using a standard Format and Partition Disk step just before the HAPI driver step. Standard MBR, NTFS quick, checked the option to make it the boot disk. SMSTS shows: The step (Install Dell HAPI Drivers) must be running in full OS and Failed to run the action: Install Dell HAPI Drivers. The request is not supported. (Error: 80070032; Source: Windows). I&#8217;m also seeing this error in the log &#8211; Failed to save environment to  (80070057). Failed to save the current environment block. This is usually caused by a problem with the program. Please check the Microsoft Knowledge Base to determine if this is a known issue or contact Microsoft Support Services for further assistance.<br>\nThe parameter is incorrect. (Error: 80070057; Source: Windows)</p>",
+              "replies": [
+                {
+                  "id": 1334,
+                  "parent_id": 1332,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2016-06-26T14:06:57-07:00",
+                  "type": "comment",
+                  "content": "<p>I would check to see that the disk is partitioned and formatted correctly. I ran into a similar TS error one time and it turned out the disk was not setup correctly. If this is the case, then the TS Engine is going to have a difficult time writing to the disk (which is needed for the package). Search the smsts.log for &#8220;unsupported file system&#8221; and see if you get any hits. </p>\n<p>If that is not it, then also be sure that you are running the correct platform architecture (x86 or x64) of the HAPI driver install.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1494,
+      "parent_id": 0,
+      "author": "Brucey",
+      "author_url": "",
+      "date": "2016-10-03T13:20:29-07:00",
+      "type": "comment",
+      "content": "<p>Hello Mike. Have got the task sequence for any new machine working exactly how we want. However we are struggling with the TPM and enabling bitlocker on a machine that has come back in for a reimage. As technically the device is already configured with everything but have to disable and clear the TPM chip but as the machine is already in UEFI the cctk does not download in winpe</p>",
+      "replies": [
+        {
+          "id": 1495,
+          "parent_id": 1494,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-10-03T20:05:37-07:00",
+          "type": "comment",
+          "content": "<p>Hi, it depends on how your step is configured. In order to run under WinPE, you need to have a few things &#8211; it should be a Run Command Line step that references the CCTK package. Also, double check to make sure you don&#8217;t have any conditions on the step (or groups that contain the step) that would prevent it from running.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1503,
+      "parent_id": 0,
+      "author": "Configure Dell Bios during OSD |",
+      "author_url": "http://www.rolig.dk/2016/10/12/configure-dell-bios-during-osd/",
+      "date": "2016-10-12T02:32:33-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] show you how to configure Dell bios. This post contains info from this blog post&nbsp; and this blog post from Mike [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1572,
+      "parent_id": 0,
+      "author": "ersatyle",
+      "author_url": "http://",
+      "date": "2016-11-23T08:01:33-07:00",
+      "type": "comment",
+      "content": "<p>very awesome post post thanks for sharing!<br>\nany chance you know where I could find  which commands works for wich models? for ex.  &#8220;disable legacy ROM&#8221; won&#8217;t work on a latitude e5420 (latest bios revision) and will kill the task sequence (except if I tick &#8220;continue on error&#8221; of course) and I would really hate having to test each one of our model&#8230;<br>\nThanks!</p>",
+      "replies": [
+        {
+          "id": 1593,
+          "parent_id": 1572,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-12-19T06:38:38-07:00",
+          "type": "comment",
+          "content": "<p>I would refresh any Dell model that is xx20. AFAIK, those models are not capable of running Secure Boot and I know that Dell does not support running Windows 10 on those devices.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1592,
+      "parent_id": 0,
+      "author": "David Wiley",
+      "author_url": "",
+      "date": "2016-12-16T15:45:20-07:00",
+      "type": "comment",
+      "content": "<p>Hello Mike &#8211; Thanks for the great post.  I&#8217;ve experimented with this with winPE bootable usb media, and was wondering if Dell Command | Configure has the ability to automatically change the boot mode settings on a machine (in the WinPE command line) to/from UEFI to Legacy.  I didn&#8217;t see it in the list of arguments under the cctk menu and was wondering if I&#8217;m chasing a dead end.<br>\nCheers,<br>\nDavid</p>",
+      "replies": [
+        {
+          "id": 1594,
+          "parent_id": 1592,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-12-19T06:47:16-07:00",
+          "type": "comment",
+          "content": "<p>Hi David,<br>\nThe (sub)option that controls the boot mode (UEFI or Legacy) is <strong>&#8211;activebootlist</strong>. This is used with the option <strong>bootorder</strong> (no dashes in front of this one). So the command to set UEFI would be:<br>\ncctk.exe bootorder &#8211;activebootlist=uefi</p>\n<p>-Mike</p>",
+          "replies": [
+            {
+              "id": 1597,
+              "parent_id": 1594,
+              "author": "David Wiley",
+              "author_url": "",
+              "date": "2016-12-21T12:33:03-07:00",
+              "type": "comment",
+              "content": "<p>Thanks!  This is great info and is going to save me loads of time.  Can CCTK.exe enable/disable computrace in the BIOS as well?  How do you usually handle that (if at all) in an SCCM or WinPE environment?</p>",
+              "replies": [
+                {
+                  "id": 1600,
+                  "parent_id": 1597,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2016-12-24T15:21:09-07:00",
+                  "type": "comment",
+                  "content": "<p>Not sure &#8211; I don&#8217;t think CCTK has support for Computrace (that I know of). It might be worth posting to the Dell Tech Forums if you haven&#8217;t already.<br>\n-Mike</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1626,
+      "parent_id": 0,
+      "author": "BIOS to UEFI made easier with Windows 10 Creators Update | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/01/15/bios-to-uefi-made-easier-with-windows-10-creators-update/",
+      "date": "2017-01-15T15:41:09-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] matter and settings can vary among models from the same vendor. I have previously blogged about (Automating Dell BIOS-UEFI Standards for Windows 10) how to do this for Dell (they have the most consistent BIOS settings out of everyone). We also [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1650,
+      "parent_id": 0,
+      "author": "Milton J. Frog",
+      "author_url": "",
+      "date": "2017-01-19T08:26:00-07:00",
+      "type": "comment",
+      "content": "<p>Can you do this in the initial task sequence on a first image instead of a reformat?  Would this be first or do I have to go into WinPE, apply, then reboot?</p>",
+      "replies": [
+        {
+          "id": 1653,
+          "parent_id": 1650,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-01-19T09:32:05-07:00",
+          "type": "comment",
+          "content": "<p>You can definitely do this in WinPE for the baremetal scenario (if that is what you are asking). But keep in mind, once you switch to UEFI mode, the disk layout needs to be configured correctly in order to boot the system.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1674,
+      "parent_id": 0,
+      "author": "Sam Nguyen-Kwok",
+      "author_url": "",
+      "date": "2017-02-03T16:58:28-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike,<br>\nApparently I&#8217;m late to the party, but am just beginning looking at automating Windows 10 OSD using SCCM (using MDT task sequence in SCCM), with a need to automate switching from BIOS to UEFI. This would initially be for imaging machines right out of the box, but we do want to possibly do in-place upgrades from Win7 [BIOS] to Win10 [UEFI]. </p>\n<p>I&#8217;m still trying to get a bearing around this in the big-picture, and I&#8217;m confused about Dell CCTK (now called Dell Command | Configure). I also have been looking at your brand new blog posts about MBR2GPT and 1E BIOS to UEFI. Does the latter supersede this older blog post about Dell Command | Configure? We exclusively use Dells, so I&#8217;m open to either method &#8211; whichever is easier and more robust. Thanks!</p>",
+      "replies": [
+        {
+          "id": 1677,
+          "parent_id": 1674,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-02-03T19:59:20-07:00",
+          "type": "comment",
+          "content": "<p>Hi Sam,<br>\n1E BIOS to UEFI is a utility that we created at 1E to abstract all of the various commands that need to be called (in the correct order) in order to change the settings required to move to UEFI. So in other words, it is the frontend and it uses vendor tools and methods to make the changes. At the present time it is available to 1E customers that own the Windows 10 Suite and Nomad only customers. Without this tool, you can create a package that contains the Dell Command Configure and use a script (or Run Command Line steps) to call the right commands.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2034,
+      "parent_id": 0,
+      "author": "Stiringly Stiring",
+      "author_url": "",
+      "date": "2017-06-02T08:19:57-07:00",
+      "type": "comment",
+      "content": "<p>Good Morning Mike,</p>\n<p>I am attempting to do a BIOS-to-UEFI conversion using only MDT 2013 8443.  I do have Dell Command | Configure and copied the CCTK folders to multiple paths in my DeploymentShare, and following your posts, have worked on configuring this to do the conversion (excluding the ConfigMgr parts).</p>\n<p>Now, I set everything up for what looks like to be correct, however it is giving me one of two errors which I have outlined below. I have placed the folders and files in both DeploymentShare$\\Scripts(\\Dell\\Command-Configure-WinPE\\) and DeploymentShare$\\Extra Files\\Deploy\\(Dell\\Command-Configure-WinPE\\). I get the errors listed below associated with the Task Sequence.</p>\n<p>Command line: cmd /c  &#8220;%DEPLOYROOT%\\Extra Files\\Deploy\\Dell\\Command-Configure-WinPE\\cctk.cmd bootorder &#8211;activebootlist&#8221;<br>\nResponse: Incorrect function (Error: 00000001; Source: Windows)</p>\n<p>Command line: cmd /c  &#8220;C:\\Deploy\\Dell\\Command-Configure-WinPE\\cctk.cmd bootorder &#8211;activebootlist&#8221;<br>\nResponse: Incorrect function (Error: 00000001; Source: Windows)</p>\n<p>Command line: cctk.cmd bootorder &#8211;activebootlist (taken directly from the website above &#8211; assumed to be for ConfigMgr)<br>\nStart in: &#8220;%DEPLOYROOT%\\Extra Files\\Deploy\\Dell\\Command-Configure-WinPE&#8221;<br>\nResponse: The system cannot find the specified file</p>\n<p>Command line: cctk.cmd bootorder &#8211;activebootlist<br>\nStart in: SCRIPTROOT%\\Dell\\Command-Configure-WinPE<br>\nResponse: The system cannot find the specified file</p>\n<p>Command line: cmd /c  &#8220;X:\\Deploy\\Dell\\Command-Configure-WinPE\\cctk.cmd bootorder &#8211;activebootlist&#8221;<br>\nResponse: The system cannot find the specified file</p>\n<p>I&#8217;ve tried multiple different variations but it always comes back to the same two results.</p>\n<p>Now, after the OSD (Operating system deployment did not complete successfully) message and it opens Command Prompt, if I browse to X:\\Deploy\\, I Do see the folder structure I put in place. And if I run cmd /c &#8220;X:\\Deploy\\Dell\\Command-Configure-WinPE\\cctk.cmd bootorder &#8211;activebootlist&#8221; from the Command Prompt it opens, it will work.</p>\n<p>Any idea on getting this to work through the task sequence? I want to convert BIOS-to-UEFI before the OS is installed, so I&#8217;m doing this during the Pre-Installation phase.</p>\n<p>Thank you!</p>",
+      "replies": [
+        {
+          "id": 2035,
+          "parent_id": 2034,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-06-02T08:27:59-07:00",
+          "type": "comment",
+          "content": "<p>Make sure you are using the latest CCTK and the latest BIOS version on the system. There have been some issues with BIOS versions and CCTK versions but they should be all fixed in the latest releases. Also, with MDT only, you will need to use MBR2GPT. AFAIK, MDT does not have the same ConfigMgr TS engine that lets you use the TSUEFIDrive variable.</p>",
+          "replies": [
+            {
+              "id": 2037,
+              "parent_id": 2035,
+              "author": "Stiringly Stiring",
+              "author_url": "",
+              "date": "2017-06-02T09:04:05-07:00",
+              "type": "comment",
+              "content": "<p>Thank you sir. I will attempt to update the BIOS to the latest, along with creating a task sequence piece to update the BIOS similar to other posts I&#8217;ve seen. I&#8217;ll see if this helps with it. It&#8217;s just weird that it works if I run the command from command prompt, but incorrect function otherwise.</p>\n<p>The MBR2GPT, do you mean use that when converting the drive? It is a new install, so it will format the drive for GPT after it configures the BIOS.</p>\n<p>Hopefully a newer BIOS helps. Thank you!</p>",
+              "replies": [
+                {
+                  "id": 2038,
+                  "parent_id": 2037,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2017-06-02T09:07:08-07:00",
+                  "type": "comment",
+                  "content": "<p>MBR2GPT will convert the disk. If it is successful, then flip the firmware to UEFI (and Secure Boot). Recommendation is to run it from within WinPE 1703. I have some blogs coming on it, but just a bit behind at the moment.</p>",
+                  "replies": []
+                }
+              ]
+            },
+            {
+              "id": 2039,
+              "parent_id": 2035,
+              "author": "Stiringly Stiring",
+              "author_url": "",
+              "date": "2017-06-02T09:19:28-07:00",
+              "type": "comment",
+              "content": "<p>Understood. As mentioned, it is a new install of W10 almost all the time, instead of an in-place upgrade. In essence, I am using what MDT automatically creates, which is if it detects UEFI, it will format the disk for GPT. If it doesn&#8217;t detect UEFI, it will format for MBR.</p>\n<p>The issue I&#8217;m having is the actual conversion from BIOS to UEFI using CCTK, is all. Which I am working on your suggestion in updating BIOS. I am going to attempt to do it before it attempts the commands.</p>",
+              "replies": []
+            },
+            {
+              "id": 2040,
+              "parent_id": 2035,
+              "author": "Stiringly Stiring",
+              "author_url": "",
+              "date": "2017-06-02T12:38:06-07:00",
+              "type": "comment",
+              "content": "<p>I fixed the issue with CCTK not working and got it to run now, except it doesn&#8217;t run the cctk.exe -uefinwstack=enable command as it says the system isn&#8217;t compatible. Though I didn&#8217;t get the BIOS update part working yet. Not sure what the nwstack is used for though.</p>\n<p>Only thing I&#8217;m trying to figure out now is how to do the CCTK BIOS-to-UEFI conversion, and then reboot back into WinPE and resume the same task sequence to install everything appropriately. Kind of like what Sysprep does except WinPE to WinPE, not Windows to WinPE. Unfortunately even if I set it to convert to UEFI, hard-format the drive to GPT, and then install the OS all without restarting, it will always attempt to boot to PXE after reboot and not recognize the Windows Boot Partition for UEFI.</p>\n<p>So much more fun.</p>",
+              "replies": []
+            },
+            {
+              "id": 3368,
+              "parent_id": 2035,
+              "author": "ewnk",
+              "author_url": "",
+              "date": "2018-08-02T08:30:03-07:00",
+              "type": "comment",
+              "content": "<p>Thanks, i am facing same issue, using MDT only, as the MDT will not pic the TSUEFIDrive , you suggest to use MBR2GPT, but where we need to use it in TS</p>",
+              "replies": [
+                {
+                  "id": 3385,
+                  "parent_id": 3368,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2018-08-04T13:25:23-07:00",
+                  "type": "comment",
+                  "content": "<p>MDT LiteTouch isn&#8217;t capable of baremetal BIOS to UEFI. Michael Niehaus has a blog on using MBR2GPT with MDT LiteTouch: <a href=\"https://blogs.technet.microsoft.com/mniehaus/2017/04/14/moving-from-bios-to-uefi-with-mdt-8443/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://blogs.technet.microsoft.com/mniehaus/2017/04/14/moving-from-bios-to-uefi-with-mdt-8443/</a></p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2476,
+      "parent_id": 0,
+      "author": "Windows 10 BIOS to UEFI In-place Upgrade Task Sequence using MBR2GPT | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/09/06/windows-10-bios-to-uefi-in-place-upgrade-task-sequence-using-mbr2gpt/",
+      "date": "2017-09-06T21:02:02-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] and tools can run in a full OS or WinPE. If you use Dell systems, please see my previous blog post Automating Dell BIOS-UEFI Standards for Windows 10 for the commands (and order) of switching the UEFI settings using the Dell CCTK (aka Command [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2877,
+      "parent_id": 0,
+      "author": "Hunter",
+      "author_url": "",
+      "date": "2018-02-14T14:39:07-07:00",
+      "type": "comment",
+      "content": "<p>Worked perfectly in my existing OSD task sequence. Thanks.</p>",
+      "replies": []
+    },
+    {
+      "id": 2928,
+      "parent_id": 0,
+      "author": "K",
+      "author_url": "",
+      "date": "2018-03-24T05:50:39-07:00",
+      "type": "comment",
+      "content": "<p>We&#8217;re looking to turn on and activate TPM, and enable BitLocker at the end of an SCCM win 10 image deployment. Can your scripts run during the post OS install phase?  Can your cctk.cmd handle multiple arguments? For example:</p>\n<p>HAPIInstall.cmd<br>\ncctk.cmd &#8211;setuppwd=12345<br>\ncctk.cmd &#8211;tpm=on &#8211;valsetuppwd=12345<br>\ncctk.cmd &#8211;tpmactivation=activate &#8211;valsetuppwd=12345</p>",
+      "replies": [
+        {
+          "id": 2975,
+          "parent_id": 2928,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-04-22T16:27:33-07:00",
+          "type": "comment",
+          "content": "<p>I haven&#8217;t tested it, but you could try and run multiple in one step or create a bat file that does it. It will just make it a little more difficult to troubleshoot when something goes wrong unless you account for error handling. But keeping them on separate TS steps, you get return code/status for each step.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2935,
+      "parent_id": 0,
+      "author": "K",
+      "author_url": "",
+      "date": "2018-03-24T09:52:46-07:00",
+      "type": "comment",
+      "content": "<p>if &#8220;cctk.cmd &#8211;svctag&#8221; displays the Dell service tag, does anyone know how to set a TS variable to this so the newly deployed machine can be renamed to this value?</p>",
+      "replies": [
+        {
+          "id": 2976,
+          "parent_id": 2935,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-04-22T16:39:28-07:00",
+          "type": "comment",
+          "content": "<p>The Set Dynamic Variable step also sets a bunch of TS variables that can be used. _SMSTSSerialNumber is one of those variables which could be used instead. See <a href=\"https://docs.microsoft.com/en-us/sccm/osd/understand/task-sequence-steps#BKMK_SetDynamicVariables\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://docs.microsoft.com/en-us/sccm/osd/understand/task-sequence-steps#BKMK_SetDynamicVariables</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3083,
+      "parent_id": 0,
+      "author": "User79net",
+      "author_url": "",
+      "date": "2018-06-05T16:23:57-07:00",
+      "type": "comment",
+      "content": "<p>Hi there,</p>\n<p>I am having a bit of issue with clearing the TPM after going from Win7 to Win10.<br>\nI have a PowerShell script which clears the TPM but get a prompt to press F12, this is not good for a zero touch build.<br>\nThe issue is when going in to TPM Administration after the build has completed i get 0x900 errors, BitLocker is on and working.</p>\n<p>Any thoughts how to fix this?</p>",
+      "replies": []
+    },
+    {
+      "id": 51683,
+      "parent_id": 0,
+      "author": "remco",
+      "author_url": "",
+      "date": "2020-07-23T05:21:37-07:00",
+      "type": "comment",
+      "content": "<p>How do we disable secure boot automaticaly. Windows feature updates do not work with secure boot enabled.</p>",
+      "replies": [
+        {
+          "id": 51835,
+          "parent_id": 51683,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-07-23T20:22:53-07:00",
+          "type": "comment",
+          "content": "<p>You can&#8217;t by design. Secure Boot can only be disabled manually. However, it sounds like you have a hardware/firmware/bios problem. Have you tried updating the bios on the systems with issues? You shouldn&#8217;t need to disable Secure Boot in order to do a Windows Feature update.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 54722,
+      "parent_id": 0,
+      "author": "Все, что необходимо знать для развертывания образа Windows — Links for IT folks",
+      "author_url": "https://wp.ipnets.ru/vse-chto-neobhodimo-znat-dlja-razvertyvanija-obraza-windows/",
+      "date": "2020-08-06T06:39:04-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Automating Dell BIOS-UEFI Standards for Windows 10 [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

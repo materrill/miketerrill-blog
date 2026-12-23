@@ -1,0 +1,27 @@
+{
+  "post_id": 35,
+  "count": 2,
+  "comments": [
+    {
+      "id": 977,
+      "parent_id": 0,
+      "author": "Vinod",
+      "author_url": "",
+      "date": "2015-07-27T00:41:06-07:00",
+      "type": "comment",
+      "content": "<p>Hi,</p>\n<p>If i use the New-cmschedule with days of week and create a AD system discovery , it fails:</p>\n<p>$sched= New-CMSchedule -Start &#8220;02/11/2015 04:00 AM&#8221; -DayOfWeek Sunday -RecurCount 1 </p>\n<p>Set-CMDiscoveryMethod -ActiveDirectorySystemDiscovery -SiteCode $Site.SiteCode -Enabled $True -PollingSchedule $sched</p>\n<p>Is this not supported?</p>\n<p>Regards,<br>\nVinod</p>",
+      "replies": [
+        {
+          "id": 978,
+          "parent_id": 977,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2015-07-28T15:44:50-07:00",
+          "type": "comment",
+          "content": "<p>Hi Vinod,</p>\n<p>I haven&#8217;t used it with AD System Discovery.  Have you tried the latest CM cmdlets?: <a href=\"http://www.microsoft.com/en-us/download/details.aspx?id=46681\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">http://www.microsoft.com/en-us/download/details.aspx?id=46681</a></p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

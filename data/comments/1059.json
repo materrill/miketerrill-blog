@@ -1,0 +1,122 @@
+{
+  "post_id": 1059,
+  "count": 11,
+  "comments": [
+    {
+      "id": 4040,
+      "parent_id": 0,
+      "author": "Windows as a Service in the Enterprise Table of Contents | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2019/01/01/windows-as-a-service-in-the-enterprise-table-of-contents/",
+      "date": "2019-01-01T15:44:18-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Windows as a Service in the Enterprise Overview Part 2 [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 4060,
+      "parent_id": 0,
+      "author": "martin",
+      "author_url": "",
+      "date": "2019-01-02T09:46:37-07:00",
+      "type": "comment",
+      "content": "<p>What a wonderful reading to start a New Year with 🙂 Thank you, really appreciated! 🙂</p>",
+      "replies": [
+        {
+          "id": 4067,
+          "parent_id": 4060,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-01-02T16:21:42-07:00",
+          "type": "comment",
+          "content": "<p>Thanks! It is a bit long, but I hope you enjoy it and get some value out of it.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 5432,
+      "parent_id": 0,
+      "author": "Alexandr",
+      "author_url": "",
+      "date": "2019-06-25T13:50:36-07:00",
+      "type": "comment",
+      "content": "<p>Hi, this is amazing stuff! Did you share collection queries? I see, I am not alone! Thanks for your work!</p>",
+      "replies": [
+        {
+          "id": 5516,
+          "parent_id": 5432,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-07-03T19:23:34-07:00",
+          "type": "comment",
+          "content": "<p>Thanks &#8211; we are slowly working on sharing more information as time allows, but first we need to complete everything we need to get done for our upcoming Win10 1809 roll out. So stay tuned&#8230;</p>",
+          "replies": [
+            {
+              "id": 92087,
+              "parent_id": 5516,
+              "author": "Jodey Chambers",
+              "author_url": "",
+              "date": "2021-04-26T08:44:45-07:00",
+              "type": "comment",
+              "content": "<p>Did you ever publish the automated Collection Queries?  I have a roll out and I would love to have the movements automated.</p>",
+              "replies": [
+                {
+                  "id": 94889,
+                  "parent_id": 92087,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2021-08-28T16:32:42-07:00",
+                  "type": "comment",
+                  "content": "<p>No, at work we do something a bit different for collection movement. What would be really nice is if Microsoft would come up with a supported method to delete custom DDR properties. I originally wanted to use a custom DDR property so that it could be updated either client side or server side. But since there isn&#8217;t a way to clean them up, we don&#8217;t use those. Our automation keys off of a few things and then removes the direct membership rule from one collection and then adds it to the next collection.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18078,
+      "parent_id": 0,
+      "author": "Joel Guevara",
+      "author_url": "",
+      "date": "2019-12-31T08:51:35-07:00",
+      "type": "comment",
+      "content": "<p>2019 has been a interesting year for me, thanks for the information you have shared I have used this + Garytown to successfully put in place IPU for W10v1903 in my environment. Found it fitting to comment on the last day of 2019, look forward to all the new innovations you all create.</p>",
+      "replies": [
+        {
+          "id": 18764,
+          "parent_id": 18078,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-01-08T18:39:09-07:00",
+          "type": "comment",
+          "content": "<p>Thanks! Hopefully we can churn out more in 2020 around our upcoming WaaS 1909 updates and additions.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 41638,
+      "parent_id": 0,
+      "author": "Mike Murray",
+      "author_url": "",
+      "date": "2020-06-04T09:57:56-07:00",
+      "type": "comment",
+      "content": "<p>Thanks for this series &#8211; I&#8217;ve been tasked with moving upgrades/patching from WSUS to Configuration Manager, so this is a major help! Did you ever convince your automation guys to blog about their part of the process?</p>",
+      "replies": [
+        {
+          "id": 50868,
+          "parent_id": 41638,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-07-19T17:09:02-07:00",
+          "type": "comment",
+          "content": "<p>Nope &#8211; unfortunately they don&#8217;t blog much. However, Gary and I were thinking about recreating what we do with Microsoft Flow in all of our free time (which isn&#8217;t much so not to get your hopes up).</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

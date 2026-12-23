@@ -1,0 +1,50 @@
+{{- $wpId := printf "%v" (.Params.wp_id | default "") -}}
+{{- $archived := index hugo.Data.comments $wpId -}}
+
+<section class="comments-section" id="comments">
+  {{- if and $archived (gt $archived.count 0) }}
+  <div class="archived-comments">
+    <h2 class="archived-comments-heading">
+      Archived Comments <span class="comment-count">({{ $archived.count }})</span>
+    </h2>
+    <p class="archived-comments-note">
+      Historical comments migrated from WordPress.com. New comments can be posted below.
+    </p>
+    <ol class="archived-comment-list">
+      {{- range $archived.comments }}
+        {{- partial "archived_comment_item.html" (dict "comment" . "depth" 0) }}
+      {{- end }}
+    </ol>
+  </div>
+  {{- end }}
+
+  {{- $giscus := site.Params.giscus -}}
+  {{- if and $giscus $giscus.enabled }}
+  <div class="giscus-comments">
+    <h2 class="giscus-heading">Comments</h2>
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ $giscus.repo }}"
+      data-repo-id="{{ $giscus.repoId }}"
+      data-category="{{ $giscus.category }}"
+      data-category-id="{{ $giscus.categoryId }}"
+      data-mapping="{{ $giscus.mapping | default "pathname" }}"
+      data-strict="{{ $giscus.strict | default "0" }}"
+      data-reactions-enabled="{{ $giscus.reactionsEnabled | default "1" }}"
+      data-emit-metadata="{{ $giscus.emitMetadata | default "0" }}"
+      data-input-position="{{ $giscus.inputPosition | default "top" }}"
+      data-theme="{{ $giscus.theme | default "preferred_color_scheme" }}"
+      data-lang="{{ $giscus.lang | default "en" }}"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+  {{- else }}
+  <div class="giscus-placeholder">
+    <h2 class="giscus-heading">New Comments</h2>
+    <p class="archived-comments-note">
+      GitHub Discussions (Giscus) comments will appear here once configured in <code>hugo.toml</code>.
+    </p>
+  </div>
+  {{- end }}
+</section>

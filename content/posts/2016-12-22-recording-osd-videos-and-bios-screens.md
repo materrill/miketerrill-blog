@@ -1,0 +1,27 @@
+---
+title: "Recording OSD Videos and BIOS Screens"
+date: "2016-12-22T19:38:17-07:00"
+lastmod: "2016-12-22T19:38:17-07:00"
+url: "/2016/12/22/recording-osd-videos-and-bios-screens/"
+slug: "recording-osd-videos-and-bios-screens"
+wp_id: 678
+categories: ["ConfigMgr", "OSD", "Windows 10"]
+tags: ["BIOS", "Camtasia", "ConfigMgr", "Epiphan", "OSD", "SCCM", "Snagit", "UEFI", "Win10", "Windows 10"]
+description: "I have recorded some end-to-end OSD videos that show a zero touch BIOS to UEFI OS deployment (from a single task sequence without PXE) in order to show that this could be done. I have also captured screen shots from..."
+comments: true
+---
+
+<p>I have recorded some end-to-end OSD videos that show a zero touch BIOS to UEFI OS deployment (from a single task sequence without PXE) in order to show that this could be done. I have also captured screen shots from Dell, Lenovo and HP BIOS screens to have when presenting on the BIOS/UEFI topic &#8211; it is an easy way to show the settings in the UI. Many of you are probably wondering how I am able to capture these videos and screen shots as it can be tricky to do even with the right equipment.</p>
+<p>For the capture device, my good friend <a href="https://twitter.com/jarwidmark" target="_blank">Johan Arwidmark </a>(who has expensive tastes in gadgets) talked me in to getting the <a href="https://www.epiphan.com/products/dvi2usb-3-0/" target="_blank">Epiphan DVI2USB 3.0 USB video frame grabber</a>. It is not cheap, but will get the job done and works much better than the other, cheaper solutions. It captures DVI, HDMI and VGA. It also comes with software that allows you to do video recording or screen shot captures. I do use this from time to time, but you really need to get a different codec otherwise your video file sizes will be huge. There is one called FFdshow that you can down load from Epiphan<a href="https://www.epiphan.com/solutions/record-video-using-epiphan-capture-tool-windows-8-os/" target="_blank"> here</a>. The other thing that I don&#8217;t like is that the software will stop recording when the device loses a signal (like a reboot on the device you are capturing). You can configure it to continue recording and it will start recording to another file. Not a show stopper, but a little annoying to me.</p>
+<p>I ended up using Camtasia 8 for recording videos. It treats the device as a webcam and it continues to record even if the device loses a signal during a reboot. I recently upgraded to <a href="https://www.techsmith.com/camtasia.html" target="_blank">Camtasia 9</a> (which looks much better on high-res displays like my Surface Book), but they dropped the ability to record only from a webcam. In other words, you need to record part of the screen and the webcam and then delete the screen recording after the fact &#8211; almost annoying as the split files. Not happy with this, I started looking for another option.</p>
+<p>I use <a href="https://www.techsmith.com/snagit.html" target="_blank">Snagit</a> almost daily for taking screen shots and I remembered that they added the ability to also do screen recordings a few versions back. I figured I would see if it could record the webcam and sure enough it did! Now for the real test, could it do what I wanted it to do &#8211; record uninterrupted in a single (reasonable size) file even across reboots?</p>
+<p>With the Snagit Capture utility open, click on the Video tab:</p>
+<p><a href="/wp-content/uploads/2016/12/snagit-001.jpg"><img loading="lazy" data-attachment-id="680" data-orig-size="1330,411" class="alignnone size-medium wp-image-680" src="/wp-content/uploads/2016/12/snagit-001.jpg" alt="snagit-001" width="300" height="93" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></p>
+<p>Then simply turn the Webcam on and select the capture device:</p>
+<p><a href="/wp-content/uploads/2016/12/snagit-002.png"><img loading="lazy" data-attachment-id="681" data-orig-size="1582,412" class="alignnone size-medium wp-image-681" src="/wp-content/uploads/2016/12/snagit-002.png" alt="snagit-002" width="300" height="78" sizes="auto, (max-width: 300px) 100vw, 300px" /></a></p>
+<p>Click on the Capture button and this will bring up the following menu where you can adjust the screen resolution to the desired size. The following is running on my Surface Book at 3000 x 2000. The device I am capturing at 1920 x 1080 is a Dell Latitude E6430 (getting ready to do a Zero Touch Windows 7 BIOS with 3rd party disk encryption to Windows 10 UEFI with BitLocker recording):</p>
+<p><a href="/wp-content/uploads/2016/12/surface-book-screen-shot.jpg"><img loading="lazy" data-attachment-id="682" data-orig-size="3000,2000" class="alignnone size-large wp-image-682" src="/wp-content/uploads/2016/12/surface-book-screen-shot.jpg" alt="surface-book-screen-shot" width="630" height="420" sizes="auto, (max-width: 630px) 100vw, 630px" /></a></p>
+<p>Click record when ready and edit the result in Snagit or Camtasia.</p>
+<p>P.S. Snagit also makes animated GIFs. And yes, when going into the BIOS UI it sometimes shows a split screen, but it corrects the image shortly after as you can see below.</p>
+<p><a href="/wp-content/uploads/2016/12/reboot.gif"><img loading="lazy" data-attachment-id="683" data-orig-size="1280,720" class="alignnone  wp-image-683" src="/wp-content/uploads/2016/12/reboot.gif" alt="reboot" width="363" height="204" sizes="auto, (max-width: 363px) 100vw, 363px" /></a></p>
+<p>Originally posted on <a href="/">https://miketerrill.net/</a></p>

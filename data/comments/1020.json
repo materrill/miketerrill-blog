@@ -1,0 +1,143 @@
+{
+  "post_id": 1020,
+  "count": 13,
+  "comments": [
+    {
+      "id": 3075,
+      "parent_id": 0,
+      "author": "Patrick",
+      "author_url": "",
+      "date": "2018-06-04T16:13:00-07:00",
+      "type": "comment",
+      "content": "<p>Mike &#8211; may I ask which version of McAfee Disk Encryption you tested with?  I am seeing issues with getting their driver to work with WinPE on &#8220;v7.2.x&#8221; for Wipe-and-Load scenarios.  Thanks.</p>",
+      "replies": [
+        {
+          "id": 3077,
+          "parent_id": 3075,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-06-05T06:43:15-07:00",
+          "type": "comment",
+          "content": "<p>I think it was on 7.0 or 7.1. I haven&#8217;t used it on 7.2.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3346,
+      "parent_id": 0,
+      "author": "Zero Touch – McAfee to Bitlocker (Wipe and Load) – Michael Handley's IT Blog",
+      "author_url": "https://michaelphandley.wordpress.com/2018/07/14/zero-touch-mcafee-to-bitlocker-wipe-and-load/",
+      "date": "2018-07-14T11:42:04-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] I found a great article and process from Mike Terrill, Unloading a Disk Filter Driver in WinPE, which described a process that I would allow me to remove McAfee encryption inside of WinPE, which [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 3351,
+      "parent_id": 0,
+      "author": "Trey Greer",
+      "author_url": "https://www.facebook.com/app_scoped_user_id/YXNpZADpBWEhCcFJOZAWxQeUVJbHduTFBzN2ZAyWUtDXzFBamt2UHRtNTFGN0dscU9ZAMEVId3JWVjhZAU3F0cU1kUW12SkVEbzRXVkplSEFLZAXd4MG1hZAG05Qlp6YlR5MFJVcHZASbXhHUVBK/",
+      "date": "2018-07-17T12:54:05-07:00",
+      "type": "comment",
+      "content": "<p>Followed all steps but Apply OS step is failing because disk is not bootable. smstslogs show error &#8220;Marking partitions active is only supported on MBR disks. Im using tsenv2 tool to set the _SMSTSBootUEFI read only variable to true. Is there something else im missing?</p>",
+      "replies": [
+        {
+          "id": 3382,
+          "parent_id": 3351,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-08-04T12:59:56-07:00",
+          "type": "comment",
+          "content": "<p>There shouldn&#8217;t be any reason to change the read-only variable. Here is how I do it:<br>\n1. Flip BIOS settings<br>\n2. Remove filter driver<br>\n3. Partition the disk for UEFI (with TSUEFIDrive variable)</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4428,
+      "parent_id": 0,
+      "author": "David Link",
+      "author_url": "",
+      "date": "2019-02-12T17:22:59-07:00",
+      "type": "comment",
+      "content": "<p>I am working moving Windows 7 systems which have McAfee encrypted drives to Windows 10.  I have implemented the process using <a href=\"https://michaelphandley.wordpress.com/2018/07/14/zero-touch-mcafee-to-bitlocker-wipe-and-load/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://michaelphandley.wordpress.com/2018/07/14/zero-touch-mcafee-to-bitlocker-wipe-and-load/</a> and the information provided on your page and I have a issue that maybe you could possible answer. All steps in Michaels and your page are within our SCCM TS and boot image and all steps  except when we get to the step to run devcon restart ide\\* which occurs while in WinPE. When we run this step we get a BSOD of death, any idea&#8217;s of why this may occur. All previous steps that you have outlined that are required to be performed prior to devcon restart ide\\* step are in place.  Thanks.</p>",
+      "replies": [
+        {
+          "id": 4430,
+          "parent_id": 4428,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-02-12T18:35:25-07:00",
+          "type": "comment",
+          "content": "<p>I have not seen that but I would check the WinPE version of your boot image. If running a newer version, then maybe something has changed in WinPE that is causing this&#8230;just a thought.</p>",
+          "replies": [
+            {
+              "id": 4436,
+              "parent_id": 4430,
+              "author": "David link",
+              "author_url": "",
+              "date": "2019-02-12T18:57:34-07:00",
+              "type": "comment",
+              "content": "<p>Do you recall what version of WinPE that you were running? We are running. We are running ADK version 1809.</p>",
+              "replies": [
+                {
+                  "id": 4438,
+                  "parent_id": 4436,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2019-02-12T18:59:57-07:00",
+                  "type": "comment",
+                  "content": "<p>It would have been 1803 or 1709 possibly. I haven&#8217;t tried it with 1809 yet.</p>",
+                  "replies": [
+                    {
+                      "id": 4439,
+                      "parent_id": 4438,
+                      "author": "DAVID LINK",
+                      "author_url": "",
+                      "date": "2019-02-12T19:04:48-07:00",
+                      "type": "comment",
+                      "content": "<p>Yes maybe something did change with 1809. I appreciate your response. Hopefully a solution will surface at some point. Thanks</p>",
+                      "replies": [
+                        {
+                          "id": 4440,
+                          "parent_id": 4439,
+                          "author": "materrill",
+                          "author_url": "https://materrill.wordpress.com",
+                          "date": "2019-02-12T19:07:18-07:00",
+                          "type": "comment",
+                          "content": "<p>Good luck and post back if you figure it out.</p>",
+                          "replies": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 4471,
+          "parent_id": 4428,
+          "author": "Jim Bezdan",
+          "author_url": "http://jimbezdan.wordpress.com",
+          "date": "2019-02-18T20:36:04-07:00",
+          "type": "comment",
+          "content": "<p>I am seeing the same thing with a Win 7 Hyper-V VM I was doing some testing with that has an IDE controller.  So far none of the actual physical machines I have encountered that will be switched from McAfee to BitLocker have IDE disks or controllers present as indicated when running the devcon restart ide\\*.  David, what model(s) are you seeing this on?</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 9930,
+      "parent_id": 0,
+      "author": "Marc A Graham",
+      "author_url": "",
+      "date": "2019-10-03T14:41:19-07:00",
+      "type": "comment",
+      "content": "<p>Has anyone had success with this against the nasty ass Sophos SafeGuard???</p>",
+      "replies": []
+    }
+  ]
+}

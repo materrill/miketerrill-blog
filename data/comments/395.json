@@ -1,0 +1,16 @@
+{
+  "post_id": 395,
+  "count": 1,
+  "comments": [
+    {
+      "id": 1645,
+      "parent_id": 0,
+      "author": "Teppo Salminen",
+      "author_url": "",
+      "date": "2017-01-18T23:17:45-07:00",
+      "type": "comment",
+      "content": "<p>Can you show the SQL query? I have hard times trying to solve that correct query of v_GS_UEFI_SecureBootState0</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "post_id": 1034,
+  "count": 13,
+  "comments": [
+    {
+      "id": 3519,
+      "parent_id": 0,
+      "author": "Mark Mijnders",
+      "author_url": "",
+      "date": "2018-10-04T05:58:15-07:00",
+      "type": "comment",
+      "content": "<p>Great writeup. Is this at any moment going to lead to some sort of upgrade guide so others can implement part of this solution into their own workplace? I have a hard time translating the tips to actual upgrade  task sequence steps.</p>",
+      "replies": [
+        {
+          "id": 3527,
+          "parent_id": 3519,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-10-07T14:51:02-07:00",
+          "type": "comment",
+          "content": "<p>Yes &#8211; I have plans to create a blog that serves as a table of contents for our blogs on specific topics of the process. Gary has already posted a few on his blog here: <a href=\"https://garytown.com/waas\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://garytown.com/waas</a>.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3543,
+      "parent_id": 0,
+      "author": "Matt Bradley",
+      "author_url": "",
+      "date": "2018-10-09T05:36:19-07:00",
+      "type": "comment",
+      "content": "<p>Great stuff, really incredible.  I&#8217;m trying to implement all of this, between you and Gary&#8217;s site.  I&#8217;m not good at WQL queries, and am stuck at trying to create a collection that will capture the value at HKLM\\Software\\WaaS\\1709\\CS_SetupEngineReturn (my hardware class is already extended), so I can target the successful ones for upgrade.  Could I get you to share your collection query on that?  Thank you.</p>",
+      "replies": [
+        {
+          "id": 3547,
+          "parent_id": 3543,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-10-09T20:57:55-07:00",
+          "type": "comment",
+          "content": "<p>Hi Matt, our internal WaaS process uses all direct membership rules in which we have WaaS automation jobs that move machines through the process based on success of the current phase. This way we can have complete control over a system and move it back in (or out of) the process without having to update a registry key on the machine, run hardware inventory and then wait for colleval to run. However, I think Gary did start doing something like that in his lab but he is OOO right now. Also, Chris Buck (@SCCMF12TWICE) has a blog on how to do IPU collections based on WQL queries that you can find here: <a href=\"https://sccmf12twice.com/2018/09/how-to-ipu-collections/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://sccmf12twice.com/2018/09/how-to-ipu-collections/</a>. Hopefully our automation gurus that wrote the WaaS jobs from the design spec will start blogging about them as well. I hope this helps and if you still need some assistance, ping me on Twitter.<br>\nThanks,<br>\nMike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3591,
+      "parent_id": 0,
+      "author": "Paul Andrews",
+      "author_url": "",
+      "date": "2018-10-22T15:42:01-07:00",
+      "type": "comment",
+      "content": "<p>Mike,</p>\n<p>Thank for the write-up. Your presentation at MMS along with Gary and Keith was the one I have based a lot of our own WaaS process on. My question is related to the &#8220;SMA Automation&#8221; you mentioned above. Do you have any examples or articles to follow on how to setup this for an environment. This is one of the pieces we are missing and I really don&#8217;t want to be creating collections for each of the items we check for.</p>\n<p>Also how to you let the users know their systems don&#8217;t pass pre-assessment, are you sending out email notifications or are you being more proactive and just flagging the systems for replacement.</p>",
+      "replies": [
+        {
+          "id": 3617,
+          "parent_id": 3591,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-10-29T20:34:19-07:00",
+          "type": "comment",
+          "content": "<p>We currently are not creating collections for the individual pre-assessment checks. Devices do go into a pre-assessment collection and stay in that collection until all checks pass or the device is pulled from the process. We did not implement any auto remediation of apps in our first release, however we did think about it and this would require a collection for each software title to be remediated (patched, upgraded or removed) unless we did something super dynamic.</p>\n<p>As for the ones that don&#8217;t pass, the users are not aware &#8211; the software distribution team works the down level devices to get them updated so they can pass pre-assessment. As for SMA, I am hoping some of our SMA and PowerShell experts will start writing and posting some blogs.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4035,
+      "parent_id": 0,
+      "author": "Windows as a Service in the Enterprise Table of Contents | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2019/01/01/windows-as-a-service-in-the-enterprise-table-of-contents/",
+      "date": "2019-01-01T15:24:55-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Windows as a Service in the Enterprise Overview Part 1 [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 5100,
+      "parent_id": 0,
+      "author": "WaaS PreAssessment & PreFlight using Config Items – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/waas-preassessment-preflight-using-config-items",
+      "date": "2019-05-10T22:04:19-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Why CIs?  Because they are easy to maintain, allow us to use them for both PreAssessment &amp; PreFlight.  If you’re asking what those are, please stop and go here: <a href=\"https://miketerrill.net/2019/01/01/windows-as-a-service-in-the-enterprise-table-of-contents/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2019/01/01/windows-as-a-service-in-the-enterprise-table-of-contents/</a>, then read the blog post: Windows as a Service in the Enterprise Overview Part 1. [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 19684,
+      "parent_id": 0,
+      "author": "Juliet Jagiella",
+      "author_url": "",
+      "date": "2020-01-17T14:22:00-07:00",
+      "type": "comment",
+      "content": "<p>I am very new to all of this.    My boss recently implemented your TS into our environment for 1909 Inplace upgrade.  My machine was luck enough to fail.  I looked at registry, logs and saw the return code was for incompatible apps/drivers with return code  -1047526904.  How would I go about resolving what is causing the issue?  My boss would like me to create a document for techs to follow for issues during upgrades.  Kind of hard when you don&#8217;t have a great understanding of the process.</p>",
+      "replies": [
+        {
+          "id": 27736,
+          "parent_id": 19684,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-03-23T07:08:43-07:00",
+          "type": "comment",
+          "content": "<p>Log files are your friend &#8211; dig in and you will likely find the issue. If you are new to this, then I highly recommend taking a OSD class from TrueSec and learn from the best in the industry. If you find that you are still struggling then there are some top notch consulting companies like TrueSec and CT Global (follow their MVPs on Twitter) that can come in and help you get going.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 77140,
+      "parent_id": 0,
+      "author": "Windows as a Service | WaaS | Feature Upgrades – CommunityHelper",
+      "author_url": "http://ourcommunityhelper.com/2020/11/24/windows-as-a-service-waas-feature-upgrades/",
+      "date": "2020-11-24T14:23:24-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Read the full article at <a href=\"https://miketerrill.net/2018/10/01/windows-as-a-service-in-the-enterprise-overview-part-1/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2018/10/01/windows-as-a-service-in-the-enterprise-overview-part-1/</a> [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 100214,
+      "parent_id": 0,
+      "author": "Upgrading to Windows 11 with Tanium – Out of Office Hours",
+      "author_url": "http://oofhours.com/2022/01/24/upgrading-to-windows-11-with-tanium/",
+      "date": "2022-01-24T21:52:53-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] this general process was discussed at MMSMOA back in 2018 by Mike Terrill and Keith Garner, with the details posted to Mike&#8217;s blog. The Tanium implementation (which was initially put together by Keith) is a bit simpler than what [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 100224,
+      "parent_id": 0,
+      "author": "Upgrading to Windows 11 with Tanium | TechEvangs",
+      "author_url": "http://techevangs.com/upgrading-to-windows-11-with-tanium/",
+      "date": "2022-01-25T05:47:25-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] this general process was discussed at MMSMOA back in 2018 by Mike Terrill and Keith Garner, with the details posted to Mike’s blog. The Tanium implementation (which was initially put together by Keith) is a bit simpler than what [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

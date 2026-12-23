@@ -1,0 +1,87 @@
+{
+  "post_id": 808,
+  "count": 8,
+  "comments": [
+    {
+      "id": 2491,
+      "parent_id": 0,
+      "author": "Brachus",
+      "author_url": "",
+      "date": "2017-09-11T10:25:13-07:00",
+      "type": "comment",
+      "content": "<p>Mike &#8211; do you offer exports of your task sequences and scripts?</p>",
+      "replies": [
+        {
+          "id": 2493,
+          "parent_id": 2491,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-09-11T10:28:44-07:00",
+          "type": "comment",
+          "content": "<p>I will be making both of my Task Sequences downloadable in Part 2 of my Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control blog post.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2499,
+      "parent_id": 0,
+      "author": "Tom Erik",
+      "author_url": "",
+      "date": "2017-09-12T11:36:59-07:00",
+      "type": "comment",
+      "content": "<p>Way to go, Mike! Can&#8217;t wait until part 2.</p>",
+      "replies": []
+    },
+    {
+      "id": 2526,
+      "parent_id": 0,
+      "author": "Configuration Manager Dynamic Drivers & BIOS Management with Total Control Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/09/17/configuration-manager-dynamic-drivers-bios-management-with-total-control-part-2/",
+      "date": "2017-09-17T18:00:10-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control Part 1, I talked about the requirements for the various scenarios when coming up with a solution for [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2796,
+      "parent_id": 0,
+      "author": "Q&A from the We Speak Geek webinar – CTGlobal",
+      "author_url": "http://blog.ctglobalservices.com/configuration-manager-sccm/kea/qa-from-the-we-speak-geek-webinar/",
+      "date": "2017-12-22T02:09:02-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Take a look at these blog posts from Mike Terrill <a href=\"https://miketerrill.net/2017/09/10/configuration-manager-dynamic-drivers-bios-management-with-total-&amp;#8230\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2017/09/10/configuration-manager-dynamic-drivers-bios-management-with-total-&#038;#8230</a>; [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 3707,
+      "parent_id": 0,
+      "author": "Use PowerShell to Discover New Dell BIOS/Driver Updates Faster | CCMCache",
+      "author_url": "https://ccmcache.wordpress.com/2018/11/28/use-powershell-to-discover-new-dell-bios-driver-updates-faster/",
+      "date": "2018-11-27T23:44:48-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] <a href=\"https://miketerrill.net/2017/09/10/configuration-manager-dynamic-drivers-bios-management-with-total-&amp;#8230\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2017/09/10/configuration-manager-dynamic-drivers-bios-management-with-total-&#038;#8230</a>; [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 5114,
+      "parent_id": 0,
+      "author": "Driver Pack Mapping and Pre-Cache – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/driver-pack-mapping-and-pre-cache",
+      "date": "2019-05-12T20:37:06-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] two Blog Posts: Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control PART 1 &amp; PART [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 21585,
+      "parent_id": 0,
+      "author": "To Trust Or Not To Trust (UNSIGNED DRIVERS): That Is The Question - Systems Management Squad",
+      "author_url": "https://sysmansquad.com/2020/02/04/to-trust-or-not-to-trust-unsigned-drivers-that-is-the-question/",
+      "date": "2020-02-03T23:48:48-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] like standard packages as Chris Buck mentions and we see examples of that in Mike Terrill&#8216;s Dynamic Drivers and BIOS Management solution and then there is Maurice Daly and Nickolaj Andersen&#8216;s Modern Driver Management [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

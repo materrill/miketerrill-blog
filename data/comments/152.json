@@ -1,0 +1,38 @@
+{
+  "post_id": 152,
+  "count": 3,
+  "comments": [
+    {
+      "id": 115822,
+      "parent_id": 0,
+      "author": "Joe Bowers",
+      "author_url": "",
+      "date": "2024-02-01T07:11:37-07:00",
+      "type": "comment",
+      "content": "<p>where do you run this code?</p>",
+      "replies": [
+        {
+          "id": 115823,
+          "parent_id": 115822,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2024-02-02T07:22:07-07:00",
+          "type": "comment",
+          "content": "<p>You would pre-create the bcd file on any system that can run PowerShell. However, I am much more of a fan now of iPXE Anywhere: <a href=\"https://2pintsoftware.com/products/deploymenttools#ipxeAnywhere\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://2pintsoftware.com/products/deploymenttools#ipxeAnywhere</a></p>",
+          "replies": [
+            {
+              "id": 115824,
+              "parent_id": 115823,
+              "author": "Joe Bowers",
+              "author_url": "",
+              "date": "2024-02-05T02:20:39-07:00",
+              "type": "comment",
+              "content": "<p>Interesting, thanks for the tips. I&#8217;m used to autopilot myself, stepping back into MDT world I&#8217;ve got a lot of questions haha.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

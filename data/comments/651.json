@@ -1,0 +1,68 @@
+{
+  "post_id": 651,
+  "count": 6,
+  "comments": [
+    {
+      "id": 1536,
+      "parent_id": 0,
+      "author": "Brian",
+      "author_url": "",
+      "date": "2016-10-26T16:04:30-07:00",
+      "type": "comment",
+      "content": "<p>Hey, I followed your instructions, and have triple checked all my syntax and I cannot get it to install, I receive The software change returned error code 0xFFFD0000 (-196608).  The machine I am deploying it to has windows 10 1607, not sure what is causing it to fail.</p>",
+      "replies": [
+        {
+          "id": 1537,
+          "parent_id": 1536,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-10-26T18:00:14-07:00",
+          "type": "comment",
+          "content": "<p>Are the files getting copied to the modules directory? Can you manually import the module? Is it a supported device and running the minimum supported BIOS version?:<a href=\"http://en.community.dell.com/techcenter/enterprise-client/w/wiki/11653.supported-platformsbios-reference-list-for-dell-command-powershell-provider\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">http://en.community.dell.com/techcenter/enterprise-client/w/wiki/11653.supported-platformsbios-reference-list-for-dell-command-powershell-provider</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2859,
+      "parent_id": 0,
+      "author": "Brachus",
+      "author_url": "",
+      "date": "2018-02-05T11:54:54-07:00",
+      "type": "comment",
+      "content": "<p>Since Dell has upgraded this to version 2.0 and theyre distributing it from the PowerShell Gallery, could you post a revised version of this please?</p>",
+      "replies": [
+        {
+          "id": 2864,
+          "parent_id": 2859,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-02-06T20:08:06-07:00",
+          "type": "comment",
+          "content": "<p>You can download the latest from the PowerShell Gallery and follow the same instructions in the blog. That&#8217;s how I created the source for the Application originally. 😉</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 9245,
+      "parent_id": 0,
+      "author": "Configuring Dell BIOS Settings using Intune Win32App and PowerShell – CCMEXEC.COM – Enterprise Mobility",
+      "author_url": "https://ccmexec.com/2019/09/configuring-dell-bios-settings-using-intune-win32app-and-powershell/",
+      "date": "2019-09-24T12:58:14-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Mike Terrill posted a great article about using Dell’s PowerShell Provider with ConfigMgr which you can find here: <a href=\"https://miketerrill.net/2016/10/23/how-to-deploy-dell-command-powershell-provider-with-configmgr/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2016/10/23/how-to-deploy-dell-command-powershell-provider-with-configmgr/</a> [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 9768,
+      "parent_id": 0,
+      "author": "Deploy PowerShell Modules with ConfigMgr Task Sequences | Skatterbrainz Blog",
+      "author_url": "https://skatterbrainz.wordpress.com/2019/10/01/deploy-powershell-modules-with-configmgr-task-sequences/",
+      "date": "2019-10-01T17:45:20-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] I&#8217;d like to give a special &#8220;thanks!&#8221; to Mike Terrell and Donna Ryan for holding my (virtual) hands in the (virtual) darkness, leading up to this. The example Mike sent me is at <a href=\"https://miketerrill.net/2016/10/23/how-to-deploy-dell-command-powershell-provider-with-configmgr/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2016/10/23/how-to-deploy-dell-command-powershell-provider-with-configmgr/</a> [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "post_id": 1277,
+  "count": 4,
+  "comments": [
+    {
+      "id": 33096,
+      "parent_id": 0,
+      "author": "Configuring WoL with Configuration Manager – Part 1 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/04/21/configuring-wol-with-configuration-manager-part-1/",
+      "date": "2020-04-22T15:41:27-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Forcing Configuration Manager VPN Clients to get patches from Microsoft Update Configuring WoL with CM for HP Desktops &#8211; Part 2 &rarr;       [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 34278,
+      "parent_id": 0,
+      "author": "Configuring WoL with CM for Dell Desktops – Part 3 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/04/28/configuring-wol-with-cm-for-dell-desktops-part-3/",
+      "date": "2020-04-28T18:58:52-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] settings that are required to enable Wake-On-LAN that are not hardware manufacturer specific. In Part 2 I cover the BIOS (UEFI) specific settings for current HP desktops and in Part 3, I am going to go [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 94047,
+      "parent_id": 0,
+      "author": "Obi",
+      "author_url": "",
+      "date": "2021-07-27T07:21:21-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, this is absolutely brilliant and saved me so much time. Thank you very much for documenting this.</p>",
+      "replies": []
+    },
+    {
+      "id": 112453,
+      "parent_id": 0,
+      "author": "HP WiFi BIOS Profiles – Auto Populate via ConfigMgr or Intune – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/hp-wifi-bios-profiles-auto-populate-via-configmgr-or-intune",
+      "date": "2023-03-02T08:46:03-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] My solution to set HP BIOS Settings is borrowed from Mike Terrill&#039;s Blog, I&#039;d recommend looking over this post to get a deeper understanding of setting BIOS config with PowerShell: Configuring WoL with CM for HP Desktops – Part 2 | Mike&#039;s Tech Blog (miketerrill.net) [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

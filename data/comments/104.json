@@ -1,0 +1,119 @@
+{
+  "post_id": 104,
+  "count": 11,
+  "comments": [
+    {
+      "id": 419,
+      "parent_id": 0,
+      "author": "ConfigMgr 2012 OSD: Automatically Open SMSTS log | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2014/09/26/configmgr-2012-osd-automatically-open-smsts-log/",
+      "date": "2014-09-26T09:13:01-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &larr; ConfigMgr 2012: Always including certain files in your Boot&nbsp;Images [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 456,
+      "parent_id": 0,
+      "author": "ConfigMgr 2012 OSD: Automatically Open SMSTS log | 1E Blogs - Insight and debate on IT Efficiency",
+      "author_url": "http://blogs.1e.com/2014/10/03/configmgr-2012-osd-automatically-open-smsts-log/",
+      "date": "2014-10-03T09:17:41-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] CMTrace is included in the boot image, however, it is not in the path (see my other post called ConfigMgr 2012: Always including certain files in your Boot Images for a little trick to put CMTrace in the System32 directory so that it is in the path and can be [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 489,
+      "parent_id": 0,
+      "author": "IT-DevConnections Session Links | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2014/10/09/it-devconnections-session-links/",
+      "date": "2014-10-09T21:04:47-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] ConfigMgr 2012: Always including certain files in your Boot Images [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 539,
+      "parent_id": 0,
+      "author": "10 #1 best practices for OS Deployment with ConfigMgr 2012 R2 | Greg's Systems Management Blog",
+      "author_url": "http://gregramsey.net/2014/10/31/10-1-best-practices-for-os-deployment-with-configmgr-2012-r2/",
+      "date": "2014-10-31T03:00:22-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] “Add CMTrace in the path statement for WinPE, and essential files to your boot.wim.” – Mike Terrill [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 790,
+      "parent_id": 0,
+      "author": "Robin Herbert",
+      "author_url": "",
+      "date": "2015-03-09T10:02:40-07:00",
+      "type": "comment",
+      "content": "<p>Found a typo (well, whole line missing) from the above;</p>\n<p>Windows<br>\nfalse<br>\nsms\\bin\\i386</p>\n<p>should be</p>\n<p>Windows<br>\nfalse<br>\nbin\\i386<br>\nsms\\bin\\i386</p>\n<p>Without correction, can&#8217;t update or distribute boot images. DISM.LOG wasn&#8217;t much help, was SMSProv.log where I found the issue.</p>\n<p>However, very useful advice none the less, thanks!</p>",
+      "replies": [
+        {
+          "id": 800,
+          "parent_id": 790,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2015-03-18T13:51:53-07:00",
+          "type": "comment",
+          "content": "<p>Hi Robin,<br>\nI have double and triple check my syntax and it absolutely works fine for me &#8211; is it possible the code snips aren&#8217;t rendering correctly in your browser?  You should only need to define the following fields: File name, LocaleNeeded, Source, and Destination.  sms\\bin\\i386 is already in the osdinjection.xml &#8211; this is where CM puts CMTrace (which is not in the path).  I simply add another location by placing it into Windows\\System32 so that it is always in the path.  It is possible that your xml file got corrupted or was missing a section, as I have seen this cause issues.</p>",
+          "replies": [
+            {
+              "id": 802,
+              "parent_id": 800,
+              "author": "HERBERT, Robin",
+              "author_url": "",
+              "date": "2015-03-19T02:33:52-07:00",
+              "type": "comment",
+              "content": "<p>My original comment lost some of its text due to being in XML.<br>\n It’s the 4th code clip (“smsts.ini”) that I had a problem with, and which I tried to add to the comment, but everything within angle brackets got removed.<br>\n Re-reading it now, I see the Destination field is there, just not in the usual order (i.e., it’s second, not last). Must be that I overlooked this when adding in the lines.</p>\n<p> Robin Herbert<br>\n Parliamentary ICT<br>\n P Please consider the environment before printing</p>",
+              "replies": [
+                {
+                  "id": 804,
+                  "parent_id": 802,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2015-03-19T15:37:33-07:00",
+                  "type": "comment",
+                  "content": "<p>Glad you got it working and found the blog to be useful!</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 982,
+      "parent_id": 0,
+      "author": "“Permanently” inject files into your boot images « deploymentbits",
+      "author_url": "https://deploymentbits.wordpress.com/2015/07/31/permanently-inject-files-into-your-boot-images/",
+      "date": "2015-07-31T03:33:44-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] the way &#8211; Mike Terril already wrote a great post on this one, which inspired to most of the content [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 991,
+      "parent_id": 0,
+      "author": "“Permanently” inject files into your boot images « deploymentparts",
+      "author_url": "https://deploymentparts.wordpress.com/2015/08/14/permanently-inject-files-into-your-boot-images/",
+      "date": "2015-08-14T02:32:45-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] the way &#8211; Mike Terrill already wrote a great post on this one, which inspired to most of the content [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 3050,
+      "parent_id": 0,
+      "author": "Unloading a Disk Filter Driver in WinPE | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2018/05/28/unloading-a-disk-filter-driver-in-winpe/",
+      "date": "2018-05-28T20:30:09-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] link for more information and download links). You can include this in your boot image (see my post ConfigMgr 2012: Always including certain files in your Boot Images) or use a reference package and copy it to WinPE in x:windowssystem32 before you start (cause we [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "post_id": 1649,
+  "count": 6,
+  "comments": [
+    {
+      "id": 115826,
+      "parent_id": 0,
+      "author": "Son Nguyen",
+      "author_url": "",
+      "date": "2024-03-28T01:48:13-07:00",
+      "type": "comment",
+      "content": "<p>Thank you, Mike.</p>\n<p>What is your thought of SCCM life cycle? Is it going stay or Intune going to replace it?</p>\n<p>Thanks Sonny</p>",
+      "replies": [
+        {
+          "id": 115828,
+          "parent_id": 115826,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2024-03-30T13:40:29-07:00",
+          "type": "comment",
+          "content": "<p>I don&#8217;t have any insights to Configuration Manager&#8217;s life cycle. As of now, it is still a fully supported product. As far as Intune replacing it, that is a good question. It is hard to say if MSFT will ever create the same feature parity in Intune. Although, they are creating several of these much wanted/needed features and putting them in the Intune Suite.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 115834,
+      "parent_id": 0,
+      "author": "Pin",
+      "author_url": "",
+      "date": "2024-07-15T23:54:24-07:00",
+      "type": "comment",
+      "content": "<p>just tried this method, I found one of my bluetooth mouse disconnected, but another working fine, there seems compatible issues with this policy</p>",
+      "replies": [
+        {
+          "id": 115836,
+          "parent_id": 115834,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2024-07-16T15:59:12-07:00",
+          "type": "comment",
+          "content": "<p>I would suggest opening up a support case with the hardware manufacturer of the bluetooth mouse. They might be able to provide you with GUID that you can included that will allow the device to still function. This is what we did with Polycom when we ran into issues with a model that we used. If you get one, let us know the device make/model and the GUID and I will update the post.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 115885,
+      "parent_id": 0,
+      "author": "Adriana Aparecida de Lima",
+      "author_url": "",
+      "date": "2026-04-07T13:07:11-07:00",
+      "type": "comment",
+      "content": "<p>We&#8217;re attempting to configure this policy through Attack Surface Reduction &gt;Device Control, but isn&#8217;t working. Do we need to allow all those UUIDs?</p>",
+      "replies": [
+        {
+          "id": 115886,
+          "parent_id": 115885,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2026-04-15T17:20:15-07:00",
+          "type": "comment",
+          "content": "<p>Likely so. I haven&#8217;t tried configuring it via ASR.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

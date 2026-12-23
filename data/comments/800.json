@@ -1,0 +1,36 @@
+{
+  "post_id": 800,
+  "count": 3,
+  "comments": [
+    {
+      "id": 2475,
+      "parent_id": 0,
+      "author": "Windows 10 BIOS to UEFI In-place Upgrade Task Sequence using MBR2GPT | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/09/06/windows-10-bios-to-uefi-in-place-upgrade-task-sequence-using-mbr2gpt/",
+      "date": "2017-09-06T21:02:00-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] MBR2GPT is not able to convert the disk for some reason (like too many MBR partitions, see my blog Configuration Manager OSD, Recovery Partitions and MBR2GPT), then the machine will require a desk side visit to reset the BIOS settings and manually disable [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 3844,
+      "parent_id": 0,
+      "author": "OSD Partition Setup, Mike Terrill Edition (The Optimized Way). – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/osd-partition-setup-mike-terrill-edition-the-optimized-way",
+      "date": "2018-12-21T12:26:08-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] explains how to do it in this blog post: <a href=\"https://miketerrill.net/2017/07/12/configuration-manager-osd-recovery-partitions-and-mbr2gpt/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2017/07/12/configuration-manager-osd-recovery-partitions-and-mbr2gpt/</a> However, he explains how to do it for the older MBR (BIOS) formatting, and now the GPT (UEFI) [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 82768,
+      "parent_id": 0,
+      "author": "MEMCM OSD | Disk Partitioning to Correctly Include Recovery Tools Partition | Conway's IT Blog",
+      "author_url": "https://jonconwayuk.wordpress.com/2020/12/22/memcm-osd-disk-partitioning-to-correctly-include-recovery-tools-partition/",
+      "date": "2020-12-23T10:02:16-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] miketerrill.net [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "post_id": 971,
+  "count": 6,
+  "comments": [
+    {
+      "id": 2622,
+      "parent_id": 0,
+      "author": "Andreas",
+      "author_url": "http://2pintsoftware.com",
+      "date": "2017-10-22T23:07:17-07:00",
+      "type": "comment",
+      "content": "<p>Or maybe just use BranchCache on its own? 😉</p>",
+      "replies": [
+        {
+          "id": 2627,
+          "parent_id": 2622,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-10-23T12:41:34-07:00",
+          "type": "comment",
+          "content": "<p>For some reason, I knew you were going to say that.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2723,
+      "parent_id": 0,
+      "author": "simon Burbidge",
+      "author_url": "http://www.1e.com",
+      "date": "2017-11-08T08:44:31-07:00",
+      "type": "comment",
+      "content": "<p>This only effects downloads from the DP, Nomad peer copy performance is unaffected. 1E plan on releasing a fix soon. In the meantime, the solution is to disable BC on your DP </p>\n<p>Simon Burbidge</p>",
+      "replies": [
+        {
+          "id": 2735,
+          "parent_id": 2723,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-11-15T09:42:11-07:00",
+          "type": "comment",
+          "content": "<p>Not a good work around if you have non-Nomad clients using BranchCache that pull from the same DP.</p>",
+          "replies": [
+            {
+              "id": 2744,
+              "parent_id": 2735,
+              "author": "Simon Burbidge",
+              "author_url": "http://www.1e.com",
+              "date": "2017-11-17T08:15:53-07:00",
+              "type": "comment",
+              "content": "<p>Agreed. As I say, we&#8217;re currently creating a fix that can be applied to the Nomad agent to resolve it. Having said that, the vast majority of our customers will not be relying on branchcache on their DPs, but for the few that do, the fix will be provided. What&#8217;s happening, after the Nomad election, http headers invoking Branchcache are being added to the HTTP Get request made by Nomad to the DP. Branchcache then goes about broadcasting for the content on the subnet before downloading from the DP causing the delay. We can modify the header to ensure the download from the DP happens without delay.</p>\n<p>Simon Burbidge</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2745,
+      "parent_id": 0,
+      "author": "Simon Burbidge",
+      "author_url": "http://www.1e.com",
+      "date": "2017-11-17T08:57:40-07:00",
+      "type": "comment",
+      "content": "<p>It&#8217;s also important to mention that in the current release of Nomad (6.3) with it&#8217;s Dynamic Block Size feature, the download delay with branchcache diminishes massively. Since the delay is caused per block request. 6.3 is able increase the block size up to 16MB &#8211;  depending on bandwidth available of course.</p>",
+      "replies": []
+    }
+  ]
+}

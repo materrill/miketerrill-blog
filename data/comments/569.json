@@ -1,0 +1,38 @@
+{
+  "post_id": 569,
+  "count": 3,
+  "comments": [
+    {
+      "id": 1644,
+      "parent_id": 0,
+      "author": "Teppo Salminen",
+      "author_url": "",
+      "date": "2017-01-18T23:09:59-07:00",
+      "type": "comment",
+      "content": "<p>How did you resolve the SQL query?</p>\n<p>join v_GS_UEFI_SecureBootState0 XX on S.ResourceID = XX. ResourceID</p>\n<p>What is the value of the XX?</p>\n<p>I&#8217;ve tried to look from the database views and other places and of course I&#8217;ve tried to google it, but cannot find the right values for that and cannot get the query working.</p>",
+      "replies": [
+        {
+          "id": 1647,
+          "parent_id": 1644,
+          "author": "Teppo Salminen",
+          "author_url": "",
+          "date": "2017-01-18T23:34:11-07:00",
+          "type": "comment",
+          "content": "<p>I had an comma mistake on my SQL query. This is my modified query and It&#8217;s working now.</p>\n<p>SELECT<br>\n    S.ResourceID,<br>\n    S.Name0 as Name,<br>\n    S.Client_Version0 as Version,<br>\n    OS.Caption0 as [Operating System],<br>\n    CS.Manufacturer0 as Manufacturer,<br>\n    CS.Model0 as Model,<br>\n    PB.SMBIOSBIOSVersion0 as BIOS,<br>\n    PR.Name0 as CPU,<br>\n    SUM(PM.Capacity0) as Memory,<br>\n    SUM(LD.Size0) as [Disc Size],<br>\n    SUM(LD.FreeSpace0) as [Disc Free],<br>\n    SB.UEFISecureBootEnabled0 as UEFI<br>\nFROM<br>\n    v_R_System S<br>\n    join v_GS_OPERATING_SYSTEM OS on S.ResourceID = OS.ResourceID<br>\n    join v_GS_PHYSICAL_MEMORY PM on S.ResourceID = PM.ResourceID<br>\n    join v_GS_COMPUTER_SYSTEM CS on S.ResourceID = CS.ResourceID<br>\n    join v_GS_LOGICAL_DISK LD on S.ResourceID = LD.ResourceID<br>\n    join v_GS_PC_BIOS PB on S.ResourceID = PB.ResourceID<br>\n    join v_GS_PROCESSOR PR on S.ResourceID = PR.ResourceID<br>\n    join v_GS_UEFI_SecureBootState0 SB on S.ResourceID = SB.ResourceID</p>\n<p>WHERE LD.DeviceID0 = &#8216;C:&#8217;<br>\nGROUP<br>\nBY S.ResourceID, S.Name0, S.Client_Version0, OS.Caption0, CS.Manufacturer0, CS.Model0, PB.SMBIOSBIOSVersion0, PR.Name0, SB.UEFISecureBootEnabled0</p>",
+          "replies": [
+            {
+              "id": 1652,
+              "parent_id": 1647,
+              "author": "materrill",
+              "author_url": "https://materrill.wordpress.com",
+              "date": "2017-01-19T09:29:22-07:00",
+              "type": "comment",
+              "content": "<p>Hi Teppo &#8211; glad you got it sorted and thanks for sharing. I typically don&#8217;t do any SQL in my Power BI reports &#8211; that is the beauty of it. If it can determine the relationship between the data sets, then it works out all of the joins for you.<br>\n-Mike</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

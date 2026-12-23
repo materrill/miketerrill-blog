@@ -1,0 +1,37 @@
+{
+  "post_id": 47,
+  "count": 3,
+  "comments": [
+    {
+      "id": 1,
+      "parent_id": 0,
+      "author": "Rich",
+      "author_url": "",
+      "date": "2013-10-21T06:22:40-07:00",
+      "type": "comment",
+      "content": "<p>This is great but, (there is always a but!) now how do you automatically create a collection based on a text list of computer names?</p>",
+      "replies": [
+        {
+          "id": 2,
+          "parent_id": 1,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2013-10-22T07:06:34-07:00",
+          "type": "comment",
+          "content": "<p>Great question Rich &#8211; you gave me an idea for my next post, so stay tuned!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "parent_id": 0,
+      "author": "How to add computers listed in a text file to a device collection1E Blogs – Insight and debate on IT Efficiency",
+      "author_url": "http://www.1e.com/blogs/2013/11/28/how-to-add-computers-listed-in-a-text-file-to-a-device-collection/",
+      "date": "2013-11-28T02:00:55-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] use these cmdlets, the collection already needs to be created. In my previous post on my own blog, How to quickly create Collections using New-CMDeviceCollection, I demonstrated one way of creating device collections based off of a for loop and using each [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

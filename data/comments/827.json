@@ -1,0 +1,455 @@
+{
+  "post_id": 827,
+  "count": 43,
+  "comments": [
+    {
+      "id": 2527,
+      "parent_id": 0,
+      "author": "Configuration Manager Dynamic Drivers & BIOS Management with Total Control Part 1 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/09/10/configuration-manager-dynamic-drivers-bios-management-with-total-control-part-1/",
+      "date": "2017-09-17T18:02:30-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] all too good to be true and there has to be a catch. No catch &#8211; it is really this simple. In Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control Part 2, I go into detail on how to set up, configure and use the [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2528,
+      "parent_id": 0,
+      "author": "Mark",
+      "author_url": "",
+      "date": "2017-09-18T00:47:37-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike<br>\nGreat article. I&#8217;ve done something similar for BIOS upgrades in the past, but good to see how the expert does it and get a few extra tips (like allowing time before rebooting after applying the BIOS).</p>\n<p>Is there any benefit of calling the OSDDownloadContent.exe instead of using the Download Package Content step?<br>\nAlso I guess its ok to use any method to delay the TS after applying the BIOS (I normally use this PowerShell command powershell.exe -Command &#8220;&amp; { Start-Sleep -Seconds 60 }&#8221;)?</p>\n<p>Regards<br>\nMark</p>",
+      "replies": [
+        {
+          "id": 2580,
+          "parent_id": 2528,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-10-09T18:59:23-07:00",
+          "type": "comment",
+          "content": "<p>Hi Mark,<br>\nThe way I have it allows you to dynamically populate what it is going to download. If you call the Download Package Content step directly, then you need to statically set what it will download if that step evaluates to true. My goal is to get away from statically defining things in the TS and make them dynamic as much as possible. This way, they are more flexible and if you reference the same steps in multiple task sequences, then you are only making the change once. Plus, I working in a fairly larger environment (400K+) and task sequences with direct reference packages create tons of policies.</p>\n<p>As for the delay method using powershell, that will absolutely work (provided you have powershell in your boot images).<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2615,
+      "parent_id": 0,
+      "author": "Jeff B.",
+      "author_url": "",
+      "date": "2017-10-19T08:10:06-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, thanks for the article. Does this process work with Nomad? We set this up in our lab (with Nomad) but the package fails to download. The package is at version 5 and it appears that Nomad cannot determine the package version and tries to download version 1, then it fails. The Nomad logs show it trying to contact the MP for the information but it fails to do so. I don&#8217;t know if Nomad is supposed to be able to talk to an MP or not. When we turn off Nomad, it works. </p>\n<p>Thanks!<br>\nJeff</p>",
+      "replies": [
+        {
+          "id": 2619,
+          "parent_id": 2615,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-10-21T19:08:18-07:00",
+          "type": "comment",
+          "content": "<p>Yes and No. If you content is at version 1, then it will work. However, if it is not at version 1, Nomad is unable to figure out what version and the corresponding hash to use. IMO, SMSTSDownloadProgram was kind of half baked, as it doesn&#8217;t provide all of the necessary information in the command line and/or ini file (like hash and version). For statically defined packages, there is a corresponding package hash variable and version variable. SMSTSNomad reads these variables to get the additional information it needs. For this dynamic method, the TS Engine is not populating either of these variables, which causes SMSTSNomad to fail for dynamic packages that have a version greater than 1. SMSTSNomad *should* be able to query the MP to get this information &#8211; I would open a case with 1E if you haven&#8217;t already (and note that I do not work for 1E anymore).<br>\n-Mike</p>",
+          "replies": [
+            {
+              "id": 2623,
+              "parent_id": 2619,
+              "author": "Jeff B.",
+              "author_url": "",
+              "date": "2017-10-23T06:43:50-07:00",
+              "type": "comment",
+              "content": "<p>Thanks Mike, and yes I know you&#8217;ve moved on from 1E. Best of luck to you. We have opened a case with 1E so hopefully we&#8217;ll be able to work this out. I really do like this solution!</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2616,
+      "parent_id": 0,
+      "author": "Parc STM",
+      "author_url": "",
+      "date": "2017-10-20T08:35:53-07:00",
+      "type": "comment",
+      "content": "<p>Hello, I got a question. I have an inplace-upgrade TS like this one but there is a step I don&#8217;t get. You restart the computer after updating the BIOS but before installing the update. This is something I wanted to do but when I do that, I get to the login screen and nothing happen until a user is logged for a certain period of time. How did you solved that?</p>\n<p>Thank you</p>",
+      "replies": [
+        {
+          "id": 2620,
+          "parent_id": 2616,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-10-21T19:11:56-07:00",
+          "type": "comment",
+          "content": "<p>Has nothing to do with a user logging on. The SMS Host Agent service is set to a delayed start. We do two things &#8211; in a TS, we change this to no delayed start and we also set a custom background/logon screen to let the end user know that an upgrade is in progress. Gary has posted some of the tips and tricks we use on his blog at <a href=\"https://garytown.com/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://garytown.com/</a>.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2626,
+      "parent_id": 0,
+      "author": "Windows 10 BIOS to UEFI In-place Upgrade Task Sequence using MBR2GPT | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/09/06/windows-10-bios-to-uefi-in-place-upgrade-task-sequence-using-mbr2gpt/",
+      "date": "2017-10-23T12:33:55-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] See my blog Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control Part 2 for a downloadable Task Sequence Template for the following Task [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2688,
+      "parent_id": 0,
+      "author": "aspiegirl",
+      "author_url": "http://aspiegirls.wordpress.com",
+      "date": "2017-11-02T05:48:14-07:00",
+      "type": "comment",
+      "content": "<p>&#8220;Refresh the views after adding the columns&#8221; can be done with this command: EXECUTE sp_refreshview &#8216;[dbo].[MakeModelSettings]&#8217;</p>",
+      "replies": []
+    },
+    {
+      "id": 2691,
+      "parent_id": 0,
+      "author": "Kubilay",
+      "author_url": "",
+      "date": "2017-11-03T08:20:24-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike,</p>\n<p>I am curious about your MDT DB setup as you&#8217;ve indicated it&#8217;s a pretty large environment and I am assuming it&#8217;s also quite dispersed connected with slow links (I know you are leveraging 1E:). Do you have a single DB or multiples based on geography so not all endpoints would hit a single DB. I am designing something similar with Azure PaaS DB and a webservice for clients to query the MDT DB instead of direct DB connections via standard MDT functionality.</p>\n<p>Thanks</p>",
+      "replies": [
+        {
+          "id": 2736,
+          "parent_id": 2691,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-11-15T09:45:35-07:00",
+          "type": "comment",
+          "content": "<p>Interesting solution using Azure PaaS DB &#8211; I like it. We are still designing things but will likely use a single DB since we aren&#8217;t talking about a lot of data and traffic using a custom webservice. However, I am very curious to hear how yours turns out.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2821,
+      "parent_id": 0,
+      "author": "PaulF",
+      "author_url": "",
+      "date": "2018-01-10T09:51:00-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike,<br>\nThanks for the article, its very informative and gave me some great ideas.</p>\n<p>I am not a real fan of MDT so try to avoid it where possible, so I have used a bit of your task sequence but have completely omitted the MDT part. Instead I have used a &#8220;Set Dynamic Variables&#8221; step at the top of the task sequence with a condition for each of the hardware types we use on site.. eg. </p>\n<p>IF Make = &#8220;Dell Inc.&#8221; and Model = &#8220;Optiplex 7050&#8221; &#8230;.. Set BIOSPackage = TS100003, SET DriverPackage = TS100009, Set ProposedBIOS = &#8220;1.7.7&#8221;</p>\n<p>IF Make = Hewlett-Packard and Model = &#8220;HP EliteBook 840 G2&#8221; &#8230;.. Set BIOSPackage = TS100004, SET DriverPackage = TS100010, Set ProposedBIOS = &#8220;M71 Ver. 01.22&#8221;</p>\n<p>etc etc<br>\nthen on the BIOS upgrade step I just put the WMI query SELECT SMBIOSBIOSVersion from WIN32_BIOS where SMBIOSBIOSVersion &lt; &#039;%ProposedBIOS%&#039; to determine if the upgrade is necessary and have a run command line step that calls a script that is specific to each hardware type</p>",
+      "replies": [
+        {
+          "id": 2824,
+          "parent_id": 2821,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-01-10T21:13:44-07:00",
+          "type": "comment",
+          "content": "<p>Although this works, it defeats the dynamic part of the solution. If you want to add a new model, you have to edit the TS. If you need to change a driver package to a different one, you have to edit the TS. It also makes it more tricky to test pre-production driver packages without editing the TS. MDT is just one way to making it fully dynamic. This could be done with a webservice that queries a db (or even a file on a server).</p>",
+          "replies": [
+            {
+              "id": 2828,
+              "parent_id": 2824,
+              "author": "PaulF",
+              "author_url": "",
+              "date": "2018-01-11T02:42:19-07:00",
+              "type": "comment",
+              "content": "<p>Mike, I have gone down the route of creating a package of drivers for each hardware model, when this is distributed I simply add a new model  variant to the set dynamic variables step. This is no more intrusive than editing the mdt database and a lot less onerous. To separate pre-production drivers I have 2 set dynamic variables steps the second only runs if a variable TESTPC = TRUE</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2822,
+      "parent_id": 0,
+      "author": "Adam Gross",
+      "author_url": "",
+      "date": "2018-01-10T10:34:09-07:00",
+      "type": "comment",
+      "content": "<p>I&#8217;m trying to same thing using SCCM TS, not MDT and running into issues with DISM. Can you confirm whether you&#8217;ve tested successfully in SCCM?</p>",
+      "replies": [
+        {
+          "id": 2825,
+          "parent_id": 2822,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-01-10T21:17:03-07:00",
+          "type": "comment",
+          "content": "<p>This is all based on Configuration Manager, and I test the Task Sequences under different scenarios before I publish them publicly. I also know several companies and consulting companies that use this solution &#8211; so yes, it works!</p>",
+          "replies": []
+        },
+        {
+          "id": 2826,
+          "parent_id": 2822,
+          "author": "PaulF",
+          "author_url": "",
+          "date": "2018-01-11T02:26:11-07:00",
+          "type": "comment",
+          "content": "<p>Adam, I had a few issues with some drivers not installing using the dism method so I have been using the command line DPInst /s /se /sa /sw /sh to install the drivers as I find it more reliable. obviously this means you need dpinst.exe in the root of each of your driver packages. I also include a dpinst.xml file in the root of the package with the text&#8230;&#8230;</p>\n<p>    </p>\n<p>      *</p>",
+          "replies": [
+            {
+              "id": 2827,
+              "parent_id": 2826,
+              "author": "PaulF",
+              "author_url": "",
+              "date": "2018-01-11T02:28:10-07:00",
+              "type": "comment",
+              "content": "<p>Oh and set Continue on Error flag on that step of the task sequence as DPInst generates a different success error code according to how many drivers it installs successfully or skips.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2829,
+      "parent_id": 0,
+      "author": "Parc STM",
+      "author_url": "",
+      "date": "2018-01-11T04:58:08-07:00",
+      "type": "comment",
+      "content": "<p>Continue on error, not a good idea. You will then miss when there&#8217;s a real driver failure. I have driver package that have over 30 drivers and I always end with exit code 0. If you got something else, check your drive package. If some are skip, remove them as it&#8217;s not needed and generate false positive. All my drivers work with dism, there&#8217;s no reason it shouldn&#8217;t. If you got error, check the driver package, something is missing. I&#8217;ve had that problem at first, all my driver where working fine using the good old install driver step, when I switched to DISM, oh now I&#8217;m getting failed. Everytime, it was because there was a missing file somewhere in one of the drivers, although I could install them directly in device manager, dism didn&#8217;t liked them. I manage to find every driver that had missing files, some where even bugged from the vendor itself.</p>",
+      "replies": []
+    },
+    {
+      "id": 2830,
+      "parent_id": 0,
+      "author": "Parc STM",
+      "author_url": "",
+      "date": "2018-01-11T05:00:53-07:00",
+      "type": "comment",
+      "content": "<p>PaulF: Using the variable like you do is not dynamic. Dynamic means you don&#8217;t have to touch the TS. Now you gotta touch it everytime you have new model or bios version, which mean you could simply use the good old install driver step and it would do the samething.</p>\n<p>As for the BIOS, I would recommend using SSM for HP, it will automate the version for you and install the needed version, thus making it 100% dynamic. You can even include everything in a package if you prefer instead of having it on the network like I do (I prefer network since no more update to the package and when I change it, it&#8217;s right now for everyone running the job).</p>",
+      "replies": [
+        {
+          "id": 2831,
+          "parent_id": 2830,
+          "author": "PaulF",
+          "author_url": "",
+          "date": "2018-01-11T06:45:33-07:00",
+          "type": "comment",
+          "content": "<p>Of course its dynamic, The ts picks the correct driver package based on the hardware you are building on. You dont need a package and a step for each model. Yes you have to add a new condition to 1 step but this really isnt a big ask. What Mike&#8217;s method is doing is simply adding another product and another layer of complexity into the TS.</p>",
+          "replies": [
+            {
+              "id": 2832,
+              "parent_id": 2831,
+              "author": "Parc STM",
+              "author_url": "",
+              "date": "2018-01-11T06:51:31-07:00",
+              "type": "comment",
+              "content": "<p>MDT as its perks, but still, your method is moding a TS each time there&#8217;s a new model. It might not be a big deal in your environment, but where I work, each modification must be approve by various team and QA before sending to prod. That mean each new model, not only do I have to make a new TS from the current prod one, but I must check to be sure I didn&#8217;t screw up anything else.</p>\n<p>I&#8217;m not using 100% this method, at first it wasn&#8217;t using MDT. My method use the dynamic package version, which extract an xml with all the driver package in it. All the driver package have the same name as the model the wmi request return. Thus, when looking for the package, I look at model and version (for W7, W10, Test, etc. depending on what&#8217;s in the TS). This way, when I do a new model, the only thing required, if you didn&#8217;t automated it, is to generate a new xml after the creation of the new package. Nothing else change, no touch to a working TS, no approbation of modification, etc&#8230;</p>\n<p>Using MDT simply this in the form that you don&#8217;T need anymore to extract an xml file with all the packages in it, then search through it. You simply create a model in MDT with the right driver package and you attribute it to the computer.</p>",
+              "replies": [
+                {
+                  "id": 2833,
+                  "parent_id": 2832,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2018-01-11T07:28:44-07:00",
+                  "type": "comment",
+                  "content": "<p>Great discussion guys!<br>\nSee my other blog called Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control Part 1 (<a href=\"https://miketerrill.net/2017/09/10/configuration-manager-dynamic-drivers-bios-management-with-total-control-part-1/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2017/09/10/configuration-manager-dynamic-drivers-bios-management-with-total-control-part-1/</a>) where I defined the following requirements of the solution:<br>\n1. Runs in Full OS and WinPE<br>\n2. Same method works across baremetal, refresh and in-place upgrade Task Sequences<br>\n3. Dynamic without the need to edit the TS or scripts<br>\n4. Supports Production and Pre-Production in the same TS<br>\n5. Intuitive and easy to use</p>\n<p>This approach meets these needs. I agree that once a TS is marked for production and you have production deployments happening, you do not modified the TS (extreme case would require an emergency change). I work in a fairly larger environment (400K) and the minute you touch a TS, you stop OSD for the entire company. Depending on the size of the TS and the number of reference packages, simply making a change to one of those packages can cause a massive impact in a decent size environment. Mike Marable has a good explanation at the bottom of his blog <a href=\"https://thesystemsmonkey.wordpress.com/2015/01/19/learn-from-my-mistakes-mass-package-updates-with-1e-nomadbranch/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://thesystemsmonkey.wordpress.com/2015/01/19/learn-from-my-mistakes-mass-package-updates-with-1e-nomadbranch/</a>:<br>\nIt was this vast number of deployments that brought the house down.  It was like a  series of nested FOREACH statements….<br>\nFOREACH package in the task sequence<br>\n  FIND all other task sequences that reference the package<br>\n    FOREACH of those task sequences<br>\n      FIND each deployment for that task sequence<br>\n        FOREACH of those deployments<br>\n          Update policy </p>\n<p>Smaller environments are likely not to experience these kinds of issues as they probably are not constantly using OSD every minute (nor do they have billions of policies) and editing a TS after it has been marked production might be acceptable. As my grandfather used to say &#8216;there are multiple ways to skin a cat&#8217; and the same goes for OSD. It is all about figuring out what works for your environment, business processes and resource level.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2837,
+      "parent_id": 0,
+      "author": "Brachus",
+      "author_url": "",
+      "date": "2018-01-18T09:38:41-07:00",
+      "type": "comment",
+      "content": "<p>So for Dell systems, how do we set up FlashBIOSCMD? Do we put &#8220;Flash64W.exe /b=XPS_9350_112.exe&#8221; in the MDT database for that computer type? And repeat for each model? Or do you actually have a FlashBIOS.cmd script written out?</p>",
+      "replies": []
+    },
+    {
+      "id": 2841,
+      "parent_id": 0,
+      "author": "Brachus",
+      "author_url": "",
+      "date": "2018-01-23T13:18:30-07:00",
+      "type": "comment",
+      "content": "<p>Nothing having much luck getting this to work. In your BIOS.ini, you call tables &#8220;ComputerSettings&#8221; and &#8220;MakeModelSettings&#8221;, but when I actually look in the MDT database, they&#8217;re called &#8220;ComputerIdentity&#8221; and &#8220;Settings&#8221;</p>",
+      "replies": []
+    },
+    {
+      "id": 2893,
+      "parent_id": 0,
+      "author": "Orion",
+      "author_url": "",
+      "date": "2018-02-25T20:10:08-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike,     (MDT 8443)<br>\n   I am trying to extend database but unable to add any column.<br>\nJust for testing, add TARGETBIOSDATE as new column, and make sure Allow Null is true.<br>\nRefresh the view with following (no error)<br>\nEXECUTE sp_refreshview &#8216;[dbo].[ComputerSettings]&#8217;<br>\nEXECUTE sp_refreshview &#8216;[dbo].[LocationSettings]&#8217;<br>\nEXECUTE sp_refreshview &#8216;[dbo].[MakeModelSettings]&#8217;<br>\nEXECUTE sp_refreshview &#8216;[dbo].[RoleSettings]&#8217;</p>\n<p>when i click on Locations in MDT DATASE and View custom under details tab, TARGETBIOSDATE is not listed. any thoughts\\tips?<br>\nthx in advance</p>",
+      "replies": [
+        {
+          "id": 2977,
+          "parent_id": 2893,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-04-22T16:41:01-07:00",
+          "type": "comment",
+          "content": "<p>Not sure &#8211; are you running it with enough SQL rights?</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2922,
+      "parent_id": 0,
+      "author": "hanna",
+      "author_url": "",
+      "date": "2018-03-21T07:55:01-07:00",
+      "type": "comment",
+      "content": "<p>I have the same problem with a device<br>\nHP Compaq Elite 8000 Convertible Minitower PC<br>\n uuid And serial number<br>\nFFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF<br>\nI hope you can solve this problem</p>",
+      "replies": [
+        {
+          "id": 2974,
+          "parent_id": 2922,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-04-22T16:25:00-07:00",
+          "type": "comment",
+          "content": "<p>Contact HP Support &#8211; they might be able to provide you with a utility or method to fix it.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2983,
+      "parent_id": 0,
+      "author": "SIVA",
+      "author_url": "",
+      "date": "2018-04-24T19:40:54-07:00",
+      "type": "comment",
+      "content": "<p>Mike,</p>\n<p>Would it possible for you to share flashbios.cmd that used in MDT/TS for reference ?</p>",
+      "replies": [
+        {
+          "id": 2985,
+          "parent_id": 2983,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-04-25T16:18:55-07:00",
+          "type": "comment",
+          "content": "<p>Sure:</p>\n<p><code><br>\n@if not defined debug echo off</p>\n<p>@Echo :::::::::::::::::::::::::::::::::::::::::<br>\n@Echo :: Dell flash BIOS wrapper<br>\n@Echo :::::::::::::::::::::::::::::::::::::::::</p>\n<p>:: Find the binaries<br>\nif not exist &quot;%~dps0\\Flash64W.exe&quot; (echo Missing Flash64W.exe &amp; exit 2)</p>\n<p>set FlashBin=<br>\nset FlashLog=<br>\nfor %%i in  ( *.exe ) do @if /i not &quot;%%i&quot;==&quot;flash64w.exe&quot; (set FlashBin=%%~fi&amp;set FlashLog=%%~ni.txt)<br>\nif not defined FlashBin exit 1<br>\nif not defined Flashlog exit 1</p>\n<p>:::::::</p>\n<p>echo Run &quot;%~dps0\\Flash64W.exe&quot; /b=&quot;%FLashBin%&quot; /s /f /l=&quot;%_SMSTSLogPath%\\%FlashLog%&quot;</p>\n<p>&quot;%~dps0\\Flash64W.exe&quot; /b=&quot;%FLashBin%&quot; /s /f /l=&quot;%_SMSTSLogPath%\\%FlashLog%&quot;</p>\n<p>:::::::</p>\n<p>echo Finished: %ErrorLevel%</p>\n<p>if errorlevel 3 exit %ErrorLevel%<br>\nif errorlevel 2 exit 0<br>\nif errorlevel 1 exit 1</p>\n<p>exit 0<br>\n</code></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3009,
+      "parent_id": 0,
+      "author": "thesnide",
+      "author_url": "http://thesnide.wordpress.com/",
+      "date": "2018-05-16T13:54:13-07:00",
+      "type": "comment",
+      "content": "<p>This is a great way to manage drivers, Mike. Our team has been using it for about 5 months now. Are there ways to log the installs? I assume not easily.</p>",
+      "replies": [
+        {
+          "id": 3036,
+          "parent_id": 3009,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-05-26T16:32:46-07:00",
+          "type": "comment",
+          "content": "<p>Thanks for the feedback and I am glad it is working out for you. The smsts.log should pick up the output from dism for the new computer scenario. As for the IPU, that would be in the panther logs.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3363,
+      "parent_id": 0,
+      "author": "Cyprian Wyatt",
+      "author_url": "",
+      "date": "2018-07-30T13:34:13-07:00",
+      "type": "comment",
+      "content": "<p>Good stuff, did find one tiny issue though; OSDDownloadContinueDownloadOnError should be set as true/false&#8230; 1/0 didn&#8217;t work for me. I also combined the 3 steps into 1 with a Run Command Line step like: powershell.exe -executionpolicy bypass -nologo -noprofile -noninteractive -command &#8220;&amp; {$tse=New-Object -COMObject Microsoft.SMS.TSEnvironment; ; $tse.Value(&#8216;OSDDownloadContinueDownloadOnError&#8217;)=&#8217;true&#8217;; $tse.Value(&#8216;OSDDownloadDestinationLocationType&#8217;)=&#8217;TSCache&#8217;; $tse.Value(&#8216;OSDDownloadDownloadPackages&#8217;)=&#8217;%DRIVERPackage%&#8217;; iex &#8216;OSDDownloadContent.exe&#8217;; $ec=$LastExitCode; $tse.Value(&#8216;OSDDownloadDestinationLocationType&#8217;)=&#8221;; $tse.Value(&#8216;OSDDownloadDownloadPackages&#8217;)=&#8221;; exit $ec;}&#8221;</p>",
+      "replies": [
+        {
+          "id": 3384,
+          "parent_id": 3363,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-08-04T13:13:28-07:00",
+          "type": "comment",
+          "content": "<p>Strange about the 1/0-True/False. When I dump the variables/values during a running Download Package Content I see the value as 1 or 0. Neat tip for combining 3 steps into 1. How much information do you get in the smsts.log and status message? Is it enough to figure out what went wrong if there is an issue?</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3485,
+      "parent_id": 0,
+      "author": "brianfgonzalez",
+      "author_url": "http://briangun.wordpress.com/",
+      "date": "2018-09-19T21:32:30-07:00",
+      "type": "comment",
+      "content": "<p>What if you want to provide a vendor, Dell, your image?  They will not have access to your MDT DB, so they wouldn&#8217;t be able to use Standalone Task Sequence media.</p>\n<p>/BG</p>",
+      "replies": [
+        {
+          "id": 3511,
+          "parent_id": 3485,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-10-01T21:02:47-07:00",
+          "type": "comment",
+          "content": "<p>You would need to continue to directly reference each driver package (and all packages for that matter).</p>",
+          "replies": []
+        },
+        {
+          "id": 3516,
+          "parent_id": 3485,
+          "author": "MarkG",
+          "author_url": "",
+          "date": "2018-10-02T10:12:10-07:00",
+          "type": "comment",
+          "content": "<p>Dell offer a Connected Config solution which involves adding a DP in their factory. This would allow access to the MDT DB.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3660,
+      "parent_id": 0,
+      "author": "SCCM Information – Computer WorkShop CT",
+      "author_url": "http://ctmcsonline.com/2018/10/31/the-journey-begins/",
+      "date": "2018-11-09T10:01:41-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control Part&nbsp;2 [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 4563,
+      "parent_id": 0,
+      "author": "Peter Clark (@clarkrpeter)",
+      "author_url": "http://twitter.com/clarkrpeter",
+      "date": "2019-03-01T08:09:15-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, is there a OSDDownloadDownloadPackageVersion or something similar for Package version?</p>",
+      "replies": [
+        {
+          "id": 4890,
+          "parent_id": 4563,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-04-05T10:58:09-07:00",
+          "type": "comment",
+          "content": "<p>Nope, but I have a UserVoice item that could use some love: <a href=\"https://configurationmanager.uservoice.com/forums/300492-ideas/suggestions/32759620-download-package-content-dynamic-option\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://configurationmanager.uservoice.com/forums/300492-ideas/suggestions/32759620-download-package-content-dynamic-option</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 8520,
+      "parent_id": 0,
+      "author": "Driver Pack Mapping and Pre-Cache – GARYTOWN ConfigMgr Blog",
+      "author_url": "https://garytown.com/driver-pack-mapping-and-pre-cache",
+      "date": "2019-09-14T20:43:41-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] First off, this is Mike’s baby, he came up with this.  For going a lot deeper than I am here, check out Mikes two Blog Posts: Configuration Manager Dynamic Drivers &amp; BIOS Management with Total Control PART 1 &amp; PART 2 [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

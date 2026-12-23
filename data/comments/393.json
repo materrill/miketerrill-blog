@@ -1,0 +1,150 @@
+{
+  "post_id": 393,
+  "count": 14,
+  "comments": [
+    {
+      "id": 1255,
+      "parent_id": 0,
+      "author": "John Bryntze",
+      "author_url": "",
+      "date": "2016-05-09T12:17:29-07:00",
+      "type": "comment",
+      "content": "<p>Nice, thanks for sharing. I&#8217;m still using old Dell OMCI 7.x and really need to update.</p>",
+      "replies": []
+    },
+    {
+      "id": 1256,
+      "parent_id": 0,
+      "author": "How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2016/05/09/how-to-inventory-dell-bios-and-uefi-settings-with-configmgr-part-2/",
+      "date": "2016-05-09T21:33:23-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &larr; How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part&nbsp;1 [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1290,
+      "parent_id": 0,
+      "author": "Charlie's Tech Ramblings » Blog Archive » Querying Dell Monitor Information in SCCM",
+      "author_url": "http://www.charliemaurice.com/?p=179",
+      "date": "2016-05-26T13:52:58-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Mike Terrill has a most excellent blog post on how to get Dell BIOS/UEFI information into WMI/SCCM. It involves setting up Dell Monitor, and then using SCCM to import a custom hardware class. You can find all the info here: https://miketerrill.net/2016/05/08/how-to-inventory-dell-bios-and-uefi-settings-with-configmgr-part-&#8230; [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1533,
+      "parent_id": 0,
+      "author": "How to Deploy Dell Command | PowerShell Provider with ConfigMgr | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2016/10/23/how-to-deploy-dell-command-powershell-provider-with-configmgr/",
+      "date": "2016-10-23T19:27:34-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] which can be used to inventory Dell specific hardware settings using Configuration Manager (see How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part 1 and How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part 2). I have also showed How to [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1700,
+      "parent_id": 0,
+      "author": "Bo",
+      "author_url": "",
+      "date": "2017-02-28T04:29:56-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike! Thanks for the great post! One question Dell have released 9.2 of the Dell Command | Monitor, do you know if the &#8220;Hyper-V&#8221; fix is still needed?</p>\n<p>regards Bo</p>",
+      "replies": [
+        {
+          "id": 1703,
+          "parent_id": 1700,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-03-01T16:17:51-07:00",
+          "type": "comment",
+          "content": "<p>Hi Bo,<br>\nI am not sure if it is fixed yet or not. I haven&#8217;t had a chance to test that version. If you find out, reply back to this thread.<br>\n-Mike</p>",
+          "replies": []
+        },
+        {
+          "id": 2089,
+          "parent_id": 1700,
+          "author": "Brachus",
+          "author_url": "",
+          "date": "2017-06-12T11:22:02-07:00",
+          "type": "comment",
+          "content": "<p>Looks like the bug is still there for 9.2 and still breaks Hyper-V</p>",
+          "replies": [
+            {
+              "id": 2126,
+              "parent_id": 2089,
+              "author": "materrill",
+              "author_url": "https://materrill.wordpress.com",
+              "date": "2017-06-24T10:23:35-07:00",
+              "type": "comment",
+              "content": "<p>Lovely &#8211; I suggest raising a support case with Dell.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2080,
+      "parent_id": 0,
+      "author": "Brachus",
+      "author_url": "",
+      "date": "2017-06-09T10:36:03-07:00",
+      "type": "comment",
+      "content": "<p>Need to split out the x64 Windows 7 deployment into its own, or add logic to your script. &#8220;Get-WindowsOptionalFeature&#8221; does not exist for Win7</p>",
+      "replies": [
+        {
+          "id": 2125,
+          "parent_id": 2080,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-06-24T10:22:50-07:00",
+          "type": "comment",
+          "content": "<p>Good point &#8211; I wasn&#8217;t dealing with any Win7 at the time.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4627,
+      "parent_id": 0,
+      "author": "A Few WMI Scripts for Getting Temperature or Tag information from your Dell Server – louisOpedia",
+      "author_url": "https://louisopedia.wordpress.com/2019/03/07/a-few-wmi-scripts-for-getting-temperature-or-tag-information-from-your-dell-server/",
+      "date": "2019-03-06T22:28:07-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] How to get Dell Bios settings with Config Mgr. Mikes Blog [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 5350,
+      "parent_id": 0,
+      "author": "HawkMan",
+      "author_url": "",
+      "date": "2019-06-14T09:04:10-07:00",
+      "type": "comment",
+      "content": "<p>Invoke-expression “&amp; amp $MofComp $Path” } Fails<br>\nInvoke-expression “&amp; $MofComp $Path” } Success</p>",
+      "replies": [
+        {
+          "id": 5517,
+          "parent_id": 5350,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-07-03T19:24:54-07:00",
+          "type": "comment",
+          "content": "<p>Yep &#8211; thanks for spotting that. The WordPress formatting messed up the code by throwing in that extra &#8216;amp&#8217;.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 34279,
+      "parent_id": 0,
+      "author": "Configuring WoL with CM for Dell Desktops – Part 3 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2020/04/28/configuring-wol-with-cm-for-dell-desktops-part-3/",
+      "date": "2020-04-28T18:58:56-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] and monitor Dell systems (see my blogs How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part 1 and Part 2), it enables BIOS settings to be modified using WMI. The downside is that it needs to be [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "post_id": 1160,
+  "count": 3,
+  "comments": [
+    {
+      "id": 5140,
+      "parent_id": 0,
+      "author": "Jared Larkins",
+      "author_url": "",
+      "date": "2019-05-16T10:58:58-07:00",
+      "type": "comment",
+      "content": "<p>Thank you for recording this! I had to cancel attending last min. Question: In the part 1 video around 1:17:25 a question was asked about the copy of the TS for Win7 &#8211; Win10 Autopilot. It was mentioned that the link would be put into Teams. Can you provide that link?</p>",
+      "replies": [
+        {
+          "id": 5146,
+          "parent_id": 5140,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-05-17T19:50:18-07:00",
+          "type": "comment",
+          "content": "<p>Sure &#8211; here you go: <a href=\"https://techcommunity.microsoft.com/t5/Windows-IT-Pro-Blog/Upgrade-Windows-7-using-Windows-Autopilot-in-Configuration/ba-p/267747\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://techcommunity.microsoft.com/t5/Windows-IT-Pro-Blog/Upgrade-Windows-7-using-Windows-Autopilot-in-Configuration/ba-p/267747</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 104656,
+      "parent_id": 0,
+      "author": "Katrina",
+      "author_url": "https://www.katrinarobbins.com/",
+      "date": "2022-05-28T05:11:48-07:00",
+      "type": "comment",
+      "content": "<p>Nice blog thanks for pposting</p>",
+      "replies": []
+    }
+  ]
+}

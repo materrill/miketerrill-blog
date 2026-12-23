@@ -1,0 +1,47 @@
+{
+  "post_id": 841,
+  "count": 4,
+  "comments": [
+    {
+      "id": 2086,
+      "parent_id": 0,
+      "author": "Mike on Windows Config Mgr and Secure Boot | Firmware Security",
+      "author_url": "http://firmwaresecurity.com/2017/06/12/mike-on-windows-config-mgr-and-secure-boot/",
+      "date": "2017-06-11T19:29:07-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] <a href=\"https://miketerrill.net/2017/05/30/bios-and-secure-boot-state-detection-during-a-task-sequence-part-&amp;#8230\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2017/05/30/bios-and-secure-boot-state-detection-during-a-task-sequence-part-&#038;#8230</a>; [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2473,
+      "parent_id": 0,
+      "author": "Windows 10 BIOS to UEFI In-place Upgrade Task Sequence using MBR2GPT | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/09/06/windows-10-bios-to-uefi-in-place-upgrade-task-sequence-using-mbr2gpt/",
+      "date": "2017-09-06T21:01:55-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] in the blog posts: BIOS and Secure Boot State Detection during a Task Sequence Part 1 &amp; Part 2, as the goal is to have a single Task Sequence that covers the various scenarios. In addition, this [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2902,
+      "parent_id": 0,
+      "author": "Sebastian",
+      "author_url": "http://gravatar.com/sebdar",
+      "date": "2018-03-09T08:15:37-07:00",
+      "type": "comment",
+      "content": "<p>Is it not safer to use HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Lsa  SecureBoot REG_DWORD 1 I checked theWindows 10 test virtual machine and the UEFISecureBootEnabled REG_DWORD is not present.</p>",
+      "replies": [
+        {
+          "id": 2972,
+          "parent_id": 2902,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-04-22T16:22:49-07:00",
+          "type": "comment",
+          "content": "<p>Yes it is &#8211; if it is not present then that means you are not running on an OS or device that is Secure Boot capable. 😉</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

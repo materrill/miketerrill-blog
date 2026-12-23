@@ -1,0 +1,47 @@
+{
+  "post_id": 572,
+  "count": 4,
+  "comments": [
+    {
+      "id": 1411,
+      "parent_id": 0,
+      "author": "Emil Skibsted Kristensen",
+      "author_url": "",
+      "date": "2016-08-29T00:41:12-07:00",
+      "type": "comment",
+      "content": "<p>Saved me a lot of time! Thanks!!</p>",
+      "replies": []
+    },
+    {
+      "id": 3742,
+      "parent_id": 0,
+      "author": "Shiva Havalagi",
+      "author_url": "",
+      "date": "2018-12-03T04:48:08-07:00",
+      "type": "comment",
+      "content": "<p>Hi, I am facing error while importing a task sequence with content. Error says : System Out of memory. Increased WMI memory to 1GB and handled to 8192. SCCM is running on a 32GB RAM server. Kindly suggest</p>",
+      "replies": [
+        {
+          "id": 3761,
+          "parent_id": 3742,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-12-06T18:56:00-07:00",
+          "type": "comment",
+          "content": "<p>I assume the SMS Provider is on the Primary Site? If so, have you increased the amount of memory for WMI?</p>",
+          "replies": []
+        },
+        {
+          "id": 4018,
+          "parent_id": 3742,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-12-31T16:32:18-07:00",
+          "type": "comment",
+          "content": "<p>I am not sure what that could be &#8211; did you get it figured out? If not, it might be best to open a case with Microsoft.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

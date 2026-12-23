@@ -1,0 +1,58 @@
+{
+  "post_id": 540,
+  "count": 5,
+  "comments": [
+    {
+      "id": 3025,
+      "parent_id": 0,
+      "author": "William",
+      "author_url": "",
+      "date": "2018-05-23T05:59:38-07:00",
+      "type": "comment",
+      "content": "<p>Thanks a bunch for these screenshots, very useful to help a remote colleague to set BIOS parameters when you have no identical computer at hand 😉</p>",
+      "replies": []
+    },
+    {
+      "id": 4218,
+      "parent_id": 0,
+      "author": "J",
+      "author_url": "",
+      "date": "2019-01-10T05:09:32-07:00",
+      "type": "comment",
+      "content": "<p>How you can make Screenshots / Print Screens of the HP BIOS (HP Computer Setup).<br>\nA sample of online HP BIOS is here:<br>\n<a href=\"http://h20464.www2.hp.com/Media/C1499D50-4548-4858-89FC-E713F1258EE9/PARKS_BIOS_MASTER_FRAMESET.html\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">http://h20464.www2.hp.com/Media/C1499D50-4548-4858-89FC-E713F1258EE9/PARKS_BIOS_MASTER_FRAMESET.html</a></p>",
+      "replies": [
+        {
+          "id": 4282,
+          "parent_id": 4218,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-01-14T18:21:39-07:00",
+          "type": "comment",
+          "content": "<p>That&#8217;s pretty slick &#8211; thanks for sharing!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 4226,
+      "parent_id": 0,
+      "author": "Steven Moss",
+      "author_url": "",
+      "date": "2019-01-10T12:56:22-07:00",
+      "type": "comment",
+      "content": "<p>How did you screenshot in BIOS? I can&#8217;t manage to find a way to do it in HP Elitebooks G1 through G5.</p>",
+      "replies": [
+        {
+          "id": 4283,
+          "parent_id": 4226,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-01-14T18:25:09-07:00",
+          "type": "comment",
+          "content": "<p>Here is how I do it: <a href=\"https://miketerrill.net/2016/12/22/recording-osd-videos-and-bios-screens/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2016/12/22/recording-osd-videos-and-bios-screens/</a><br>\nBut also check out the link in the comments from J &#8211; looks like HP has an online BIOS emulation which is pretty cool.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

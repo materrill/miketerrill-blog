@@ -1,0 +1,32 @@
+{{- $c := .comment -}}
+{{- $depth := .depth -}}
+<li class="archived-comment{{ if eq $c.type "pingback" }} archived-comment-pingback{{ end }}" id="comment-{{ $c.id }}">
+  <article class="archived-comment-card">
+    <header class="archived-comment-meta">
+      <span class="archived-comment-author">
+        {{- if $c.author_url -}}
+          <a href="{{ $c.author_url }}" rel="nofollow noopener noreferrer" target="_blank">{{ $c.author }}</a>
+        {{- else -}}
+          {{ $c.author }}
+        {{- end -}}
+      </span>
+      {{- if eq $c.type "pingback" -}}
+        <span class="archived-comment-badge">Pingback</span>
+      {{- end -}}
+      {{- with $c.date -}}
+        {{- $t := time.AsTime . -}}
+        <time class="archived-comment-date" datetime="{{ . }}">{{ $t.Format "January 2, 2006 at 3:04 PM" }}</time>
+      {{- end -}}
+    </header>
+    <div class="archived-comment-body">
+      {{ $c.content | safeHTML }}
+    </div>
+  </article>
+  {{- if and $c.replies (gt (len $c.replies) 0) }}
+  <ol class="archived-comment-replies">
+    {{- range $c.replies }}
+      {{- partial "archived_comment_item.html" (dict "comment" . "depth" (add $depth 1)) }}
+    {{- end }}
+  </ol>
+  {{- end }}
+</li>

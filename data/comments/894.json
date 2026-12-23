@@ -1,0 +1,47 @@
+{
+  "post_id": 894,
+  "count": 4,
+  "comments": [
+    {
+      "id": 2062,
+      "parent_id": 0,
+      "author": "Michael Horton",
+      "author_url": "",
+      "date": "2017-06-06T17:41:10-07:00",
+      "type": "comment",
+      "content": "<p>Looking forward to part 2. I&#8217;ve been testing this on our Dells but the biggest issue I&#8217;ve yet to work out is different passwords. Different area techs use their own password which makes it difficult for me to do the upgrade.</p>",
+      "replies": [
+        {
+          "id": 2063,
+          "parent_id": 2062,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-06-06T21:49:39-07:00",
+          "type": "comment",
+          "content": "<p>This is one of the tricky parts. I give a couple of suggestions on how this can be handled, but nothing out of the box.</p>",
+          "replies": []
+        },
+        {
+          "id": 2066,
+          "parent_id": 2062,
+          "author": "loosus456",
+          "author_url": "http://loosus456.wordpress.com",
+          "date": "2017-06-07T04:26:45-07:00",
+          "type": "comment",
+          "content": "<p>If Dell would allow the BIOS update to silently fail if the password is incorrect, you could basically try all the known passwords.</p>\n<p>But in my experience, the update prompts for password if the password given in the command line is wrong. And this gunks up the works.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2137,
+      "parent_id": 0,
+      "author": "Upgrading the BIOS Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/06/26/upgrading-the-bios-part-2/",
+      "date": "2017-06-26T19:49:25-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Upgrading the BIOS Part 1, I gave some very important reasons why you should be proactive about upgrading the BIOS on [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

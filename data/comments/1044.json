@@ -1,0 +1,245 @@
+{
+  "post_id": 1044,
+  "count": 23,
+  "comments": [
+    {
+      "id": 3157,
+      "parent_id": 0,
+      "author": "Don Zoomik",
+      "author_url": "https://blog.zoomik.pri.ee",
+      "date": "2018-06-23T11:25:59-07:00",
+      "type": "comment",
+      "content": "<p>To do ResetBase, you&#8217;ll need to do several passes as changing component states (and some hotfixes &#8211; mostly W8 era) blocks some offline actions.<br>\n1. Integrate patches<br>\n2. ResetBase<br>\n3. Enable .Net<br>\n4. Reintegrate patches (it&#8217;ll touch only .Net components)<br>\n5. Profit</p>",
+      "replies": [
+        {
+          "id": 3158,
+          "parent_id": 3157,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-06-23T12:34:01-07:00",
+          "type": "comment",
+          "content": "<p>Thanks Don &#8211; I&#8217;ll have to give this a shot.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3160,
+      "parent_id": 0,
+      "author": "Alex",
+      "author_url": "",
+      "date": "2018-06-24T13:35:50-07:00",
+      "type": "comment",
+      "content": "<p>Can this be applied to media that is used for a clean install from MDT?</p>",
+      "replies": [
+        {
+          "id": 3166,
+          "parent_id": 3160,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-06-28T15:08:02-07:00",
+          "type": "comment",
+          "content": "<p>Yes, it should work for MDT as well!</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3171,
+      "parent_id": 0,
+      "author": "Automating Windows 10 Servicing | The Systems Monkey",
+      "author_url": "https://thesystemsmonkey.wordpress.com/2018/06/29/automating-windows-10-servicing/",
+      "date": "2018-06-29T05:20:48-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Optimizing Win10 OS Upgrade WIM Sizes [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 3177,
+      "parent_id": 0,
+      "author": "rykhoek (@rykhoek)",
+      "author_url": "http://twitter.com/rykhoek",
+      "date": "2018-06-29T12:32:01-07:00",
+      "type": "comment",
+      "content": "<p>I get An error occurred trying to open &#8211; E:\\sources\\sxs\\…t-windows-netfx3-ondemand-package.cab Error: 0x80070003 when running this script during the .net framework part. using 1803 media not 1709.  Im servicing on w10 1803 and have adk 1803 installed.  I&#8217;m doing this with pro not enterprise as that&#8217;s what we have to use in our environment, not sure if pro vs enterprise makes a difference, had to modify your script to work for pro</p>",
+      "replies": [
+        {
+          "id": 3379,
+          "parent_id": 3177,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-08-04T12:51:45-07:00",
+          "type": "comment",
+          "content": "<p>Not sure as I haven&#8217;t tried using Pro.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3304,
+      "parent_id": 0,
+      "author": "fbifido",
+      "author_url": "http://fbifido.wordpress.com",
+      "date": "2018-07-07T16:50:22-07:00",
+      "type": "comment",
+      "content": "<p>Do you keep the WIM file small by exporting it after updating it, yes?</p>",
+      "replies": [
+        {
+          "id": 3380,
+          "parent_id": 3304,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-08-04T12:52:12-07:00",
+          "type": "comment",
+          "content": "<p>Yes.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3345,
+      "parent_id": 0,
+      "author": "Michael Briggs",
+      "author_url": "",
+      "date": "2018-07-12T11:42:03-07:00",
+      "type": "comment",
+      "content": "<p>Ok, so I have 3 Windows 10 Enterprise Indexes now.  Is this normal?  Which one is the newest?</p>",
+      "replies": [
+        {
+          "id": 3381,
+          "parent_id": 3345,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2018-08-04T12:53:07-07:00",
+          "type": "comment",
+          "content": "<p>Not sure how you ended up with 3, but sounds like something was done incorrectly.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 3405,
+      "parent_id": 0,
+      "author": "Adding Dynamic Updates to Windows 10 In-Place Upgrade Media During Offline Servicing - A Square Dozen",
+      "author_url": "http://www.asquaredozen.com/2018/08/20/adding-dynamic-updates-to-windows-10-in-place-upgrade-media-during-offline-servicing/",
+      "date": "2018-08-19T23:14:17-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Terrill &#8211; <a href=\"https://miketerrill.net/2018/06/23/optimizing-win10-os-upgrade-wim-sizes/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2018/06/23/optimizing-win10-os-upgrade-wim-sizes/</a> Johan Arwidmark &#8211; [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 3659,
+      "parent_id": 0,
+      "author": "SCCM Information – Computer WorkShop CT",
+      "author_url": "http://ctmcsonline.com/2018/10/31/the-journey-begins/",
+      "date": "2018-11-09T09:59:57-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Optimizing Win10 OS Upgrade WIM&nbsp;Sizes [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 4036,
+      "parent_id": 0,
+      "author": "Windows as a Service in the Enterprise Table of Contents | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2019/01/01/windows-as-a-service-in-the-enterprise-table-of-contents/",
+      "date": "2019-01-01T15:25:12-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Optimizing Win10 OS Upgrade WIM Sizes [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 4039,
+      "parent_id": 0,
+      "author": "Windows as a Service in the Enterprise Overview Part 2 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2019/01/01/windows-as-a-service-in-the-enterprise-overview-part-2/",
+      "date": "2019-01-01T15:28:32-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] want them to be upgraded and then have to sit through another 30-60 minute cumulative update (see Optimizing Win10 OS Upgrade WIM Sizes for more information on how we accomplish [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 4320,
+      "parent_id": 0,
+      "author": "Saulius",
+      "author_url": "",
+      "date": "2019-01-21T01:24:29-07:00",
+      "type": "comment",
+      "content": "<p>Why aren&#8217;t you applying latest CU for .net ?</p>",
+      "replies": [
+        {
+          "id": 4434,
+          "parent_id": 4320,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-02-12T18:51:35-07:00",
+          "type": "comment",
+          "content": "<p>Unless you are referring to something else, .NET patches are included in the second Tuesday LCUs: &#8220;The same quality improvements are rolled into future second-Tuesday update releases.&#8221; <a href=\"https://blogs.msdn.microsoft.com/dotnet/2019/01/22/net-framework-january-22-2018-cumulative-update-for-windows-10-version-1809-and-windows-server-2019/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://blogs.msdn.microsoft.com/dotnet/2019/01/22/net-framework-january-22-2018-cumulative-update-for-windows-10-version-1809-and-windows-server-2019/</a></p>",
+          "replies": [
+            {
+              "id": 4672,
+              "parent_id": 4434,
+              "author": "Alex",
+              "author_url": "",
+              "date": "2019-03-14T15:14:34-07:00",
+              "type": "comment",
+              "content": "<p><a href=\"https://devblogs.microsoft.com/dotnet/announcing-cumulative-updates-for-net-framework-for-windows-10-october-2018-update/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://devblogs.microsoft.com/dotnet/announcing-cumulative-updates-for-net-framework-for-windows-10-october-2018-update/</a><br>\n.NET Framework updates will be delivered in the following way:<br>\nWindows 10 October 2018 Update (version 1809) and Windows Server 2019 – One Cumulative Update for .NET Framework, alongside the Windows Cumulative Update.<br>\nWindows 10 April 2018 (version 1803) and earlier versions of Windows 10, including Windows Server 2016 – One Windows Cumulative Update (which includes .NET Framework updates), per Windows version.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4729,
+      "parent_id": 0,
+      "author": "Mikael",
+      "author_url": "https://itspirit.fr/",
+      "date": "2019-03-18T09:04:36-07:00",
+      "type": "comment",
+      "content": "<p>Thank you for this post.<br>\nI did tests with a WIM, Windows 10 1809.<br>\nThe CU is correctly installed from the WIM file.<br>\nBut after deploying the system, Windows Update asks me to install the CU previously add to the WIM file.</p>",
+      "replies": [
+        {
+          "id": 4887,
+          "parent_id": 4729,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2019-04-05T10:48:51-07:00",
+          "type": "comment",
+          "content": "<p>Sounds like it was not applied correctly or there were changes after the LCU was applied. I recommend using David Segura&#8217;s OSDBuilder: <a href=\"https://www.osdeploy.com/osdbuilder/home\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://www.osdeploy.com/osdbuilder/home</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 5330,
+      "parent_id": 0,
+      "author": "How To Reduce SCCM OSD Time - sccmf12twice.com",
+      "author_url": "https://sccmf12twice.com/2018/03/reduce-osd-time/",
+      "date": "2019-06-10T06:19:44-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] deploying a wim with multiple unnecessary Indexes. Read this article by my guy MIke Terrill on Putting your Indexes on a diet. Last year (Summer 2018) leveraged this for a customer in the past and saw time savings because of [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 60204,
+      "parent_id": 0,
+      "author": "TSon",
+      "author_url": "",
+      "date": "2020-08-30T23:21:28-07:00",
+      "type": "comment",
+      "content": "<p>Hi All,<br>\nIt is very useful article before version 1902 been released. Microsoft has listened and has made an improvement.<br>\nthe latest ConfigMgr version 1902 Include Optimized image servicing (Service option in Configuration manager), when you create a schedule to update an OS image, select the option to Remove superseded updates after the images is updated.</p>\n<p>And another interesting features called Import a Single index of An OS image, when you import an OS image, select the option to Extract a specific image index from the specified WIM file, so the result you have a smaller image file(just one index).</p>",
+      "replies": [
+        {
+          "id": 63556,
+          "parent_id": 60204,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2020-09-20T19:49:33-07:00",
+          "type": "comment",
+          "content": "<p>I am still not a fan of the in-console servicing and prefer to use #OSDBuilder since I get more control (beyond just patches). But if it works for you, great!</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

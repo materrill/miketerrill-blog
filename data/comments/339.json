@@ -1,0 +1,88 @@
+{
+  "post_id": 339,
+  "count": 8,
+  "comments": [
+    {
+      "id": 1007,
+      "parent_id": 0,
+      "author": "Automating Dell BIOS-UEFI Standards for Windows 10 | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2015/08/31/automating-dell-bios-uefi-standards-for-windows-10/",
+      "date": "2015-08-31T00:30:20-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &larr; How to create a Dell Command-Configure Package in&nbsp;ConfigMgr [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1283,
+      "parent_id": 0,
+      "author": "Nathan Blasac",
+      "author_url": "",
+      "date": "2016-05-25T10:37:08-07:00",
+      "type": "comment",
+      "content": "<p>Hey there Mike. Question for you. Are there any examples on how to call CTK commands via your wrapper? Thanks in advance.</p>",
+      "replies": [
+        {
+          "id": 1286,
+          "parent_id": 1283,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2016-05-25T21:01:15-07:00",
+          "type": "comment",
+          "content": "<p>Yes, you can find examples here in this blog post: <a href=\"https://miketerrill.net/2015/08/31/automating-dell-bios-uefi-standards-for-windows-10/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://miketerrill.net/2015/08/31/automating-dell-bios-uefi-standards-for-windows-10/</a></p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1502,
+      "parent_id": 0,
+      "author": "Configure Dell Bios during OSD |",
+      "author_url": "http://www.rolig.dk/2016/10/12/configure-dell-bios-during-osd/",
+      "date": "2016-10-12T01:34:28-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] follow this guide. I will show you how to configure Dell bios. This post contains info from this blog post&nbsp; and this blog post from Mike [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1535,
+      "parent_id": 0,
+      "author": "How to Deploy Dell Command | PowerShell Provider with ConfigMgr | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2016/10/23/how-to-deploy-dell-command-powershell-provider-with-configmgr/",
+      "date": "2016-10-23T19:27:39-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] and How to Inventory Dell BIOS and UEFI Settings with ConfigMgr Part 2). I have also showed How to create a Dell Command | Configure Package in ConfigMgr  that can be used in a task sequence to make BIOS/UEFI changes. The Dell Command | Configure [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1719,
+      "parent_id": 0,
+      "author": "Milk E. Cookies",
+      "author_url": "",
+      "date": "2017-03-24T11:44:21-07:00",
+      "type": "comment",
+      "content": "<p>what does this do :  set cmdline=%*</p>",
+      "replies": [
+        {
+          "id": 1721,
+          "parent_id": 1719,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-03-26T08:11:32-07:00",
+          "type": "comment",
+          "content": "<p>It sets the arguments in the command line to the variable cmdline.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 31426,
+      "parent_id": 0,
+      "author": "Convert from BIOS to UEFI on Dell systems with ConfigMgr Current Branch - Part 1 - MSEndpointMgr",
+      "author_url": "https://msendpointmgr.com/2017/02/18/convert-from-bios-to-uefi-on-dell-systems-with-configmgr-current-branch-part-1/",
+      "date": "2020-04-13T13:47:13-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] How to create a Dell Command-Configure Package in&nbsp;ConfigMgr [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}

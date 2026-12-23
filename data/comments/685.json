@@ -1,0 +1,37 @@
+{
+  "post_id": 685,
+  "count": 3,
+  "comments": [
+    {
+      "id": 1627,
+      "parent_id": 0,
+      "author": "BIOS to UEFI made easier with Windows 10 Creators Update | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/01/15/bios-to-uefi-made-easier-with-windows-10-creators-update/",
+      "date": "2017-01-15T15:41:12-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &larr; Getting Started with 1E BIOS to&nbsp;UEFI [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1749,
+      "parent_id": 0,
+      "author": "Dustin W",
+      "author_url": "",
+      "date": "2017-04-11T10:54:30-07:00",
+      "type": "comment",
+      "content": "<p>Mike, one thing I have noticed with Lenovo systems is that, depending upon which BIOS version is running, certain WMI settings aren&#8217;t available to be changed. For one BIOS version, it may be &#8220;Secure Boot&#8221;, for a different model, maybe &#8220;OS Optimized Defaults&#8221; isn&#8217;t available. The result in each situation is to make sure each client is using the most up-to-date BIOS version possible. </p>\n<p>My question is this: does the 1E BIOS to UEFI OEM tool mitigate the need to perform these BIOS updates prior to converting from BIOS to UEFI? (i.e., does the tool work on Lenovos even if your BIOS is out-of-date?)</p>",
+      "replies": [
+        {
+          "id": 1753,
+          "parent_id": 1749,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-16T09:00:58-07:00",
+          "type": "comment",
+          "content": "<p>If the setting isn&#8217;t available via the WMI methods, then there is nothing we can do. It is always a good practice to keep your BIOS versions updated as I have seen settings that were supposed to work only start working once the BIOS was updated. That said, with 1E BIOS to UEFI, we account for the various models and settings per model and use the correct one (if available and working). It would be nice if the vendors had their own standard, but they do not unfortunately (or they don&#8217;t follow them). I have seen 3 or more ways to set UEFI even from the same vendor. This is why I always recommend certifying the process against a test model instead of just blasting it out. Some vendors are better than others, but even the most consistent vendor has their fair share of issues with combinations of BIOS versions and BIOS tool versions.</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

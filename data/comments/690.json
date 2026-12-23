@@ -1,0 +1,111 @@
+{
+  "post_id": 690,
+  "count": 10,
+  "comments": [
+    {
+      "id": 1628,
+      "parent_id": 0,
+      "author": "Getting Started with MBR2GPT | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/01/15/getting-started-with-mbr2gpt/",
+      "date": "2017-01-15T15:47:30-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] &larr; BIOS to UEFI made easier with Windows 10 Creators&nbsp;Update [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1671,
+      "parent_id": 0,
+      "author": "Windows 10 News You Can Use – February 2017 « t3chn1ck",
+      "author_url": "https://t3chn1ck.wordpress.com/2017/02/03/windows-10-news-you-can-use-february-2017/",
+      "date": "2017-02-03T05:03:23-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] below and also this Blog from a [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1727,
+      "parent_id": 0,
+      "author": "Michael",
+      "author_url": "",
+      "date": "2017-03-30T20:36:17-07:00",
+      "type": "comment",
+      "content": "<p>Just tried latest insider build. After running the mbr2gpt tool the bios automatically changed from bios to UEFI?</p>",
+      "replies": [
+        {
+          "id": 1735,
+          "parent_id": 1727,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-05T20:26:00-07:00",
+          "type": "comment",
+          "content": "<p>MBR2GPT only changes the disk layout. You also need to change the correct BIOS settings in order to configure the system to boot UEFI.<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1747,
+      "parent_id": 0,
+      "author": "Boris",
+      "author_url": "",
+      "date": "2017-04-11T01:07:01-07:00",
+      "type": "comment",
+      "content": "<p>i&#8217;ve got:<br>\nC:\\WINDOWS\\system32&gt;MBR2GPT /validate /allowFullOS<br>\nMBR2GPT: Attempting to validate disk 0<br>\nMBR2GPT: Retrieving layout of disk<br>\nMBR2GPT: Validating layout, disk sector size is: 512 bytes<br>\nCannot find OS partition(s) for disk 0</p>\n<p>could you help?</p>",
+      "replies": [
+        {
+          "id": 1752,
+          "parent_id": 1747,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-16T08:54:33-07:00",
+          "type": "comment",
+          "content": "<p>What shows up in setupact.log or setuperr.log?</p>",
+          "replies": [
+            {
+              "id": 1754,
+              "parent_id": 1752,
+              "author": "Boris",
+              "author_url": "",
+              "date": "2017-04-16T09:15:22-07:00",
+              "type": "comment",
+              "content": "<p>I&#8217;ve figured out the following solution,<br>\n(the reason i&#8217;m getting this is because i&#8217;d deleted the recovery partition)</p>\n<p>here is how i repaired:<br>\ncopied install.wim to C:\\Windows\\System32\\Recovery</p>\n<p>REAGENTC /SetOSImage /Path C:\\Windows\\System32\\Recovery\\INSTALL.WIM /Index 1 </p>\n<p>REAGENTC /Enable</p>\n<p>REAGENTC /info </p>\n<p>and ran the mbr2gpt commands &#8211; everything working.</p>\n<p>thank you!</p>",
+              "replies": [
+                {
+                  "id": 1764,
+                  "parent_id": 1754,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2017-04-24T11:22:09-07:00",
+                  "type": "comment",
+                  "content": "<p>Good tip! The earlier version of MBR2GPT had issues with the recovery partition, but that was fixed. I can see where it might be a problem if it thinks one is there but it was deleted &#8211; it would have nothing to remap.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 82656,
+      "parent_id": 0,
+      "author": "Phaladone Keomisy",
+      "author_url": "",
+      "date": "2020-12-22T23:44:42-07:00",
+      "type": "comment",
+      "content": "<p>I am sorry with the step BIOS to UEFI convertor in task sequence. please clear for me. thank you in advance</p>",
+      "replies": [
+        {
+          "id": 89650,
+          "parent_id": 82656,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2021-01-24T18:06:26-07:00",
+          "type": "comment",
+          "content": "<p>Hello, I am not sure exactly what you mean. The 1E BIOS to UEFI OEM is a custom 1E Task Sequence Step that I developed when I worked at 1E. There are native Microsoft Task Sequence steps that perform this function now (minus the required BIOS configuration changes).</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

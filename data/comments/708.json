@@ -1,0 +1,323 @@
+{
+  "post_id": 708,
+  "count": 30,
+  "comments": [
+    {
+      "id": 1632,
+      "parent_id": 0,
+      "author": "Getting Started with MBR2GPT | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/01/15/getting-started-with-mbr2gpt/",
+      "date": "2017-01-15T15:54:01-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] my next blog, Using MBR2GPT with Configuration Manager OSD, I am going to show how we can integrate MBR2GPT into an OSD Task [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1636,
+      "parent_id": 0,
+      "author": "James Geater",
+      "author_url": "",
+      "date": "2017-01-16T11:47:39-07:00",
+      "type": "comment",
+      "content": "<p>How well does MBR2GPT work if the drive is encrypted with bitlocker? Can we just disable bitlocker or would we need to fully decrypt the system before converting?</p>",
+      "replies": [
+        {
+          "id": 1639,
+          "parent_id": 1636,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-01-16T20:56:42-07:00",
+          "type": "comment",
+          "content": "<p>This is on my list to test&#8230;will let you know.</p>",
+          "replies": [
+            {
+              "id": 1640,
+              "parent_id": 1639,
+              "author": "materrill",
+              "author_url": "https://materrill.wordpress.com",
+              "date": "2017-01-17T17:04:18-07:00",
+              "type": "comment",
+              "content": "<p>Using the switches that I published in the blog did not work &#8211; it returns an error: Cannot find room for the EFI system partition. There is a map switch that might come into play later. I would imagine that they are looking at the BitLocker scenario&#8230;</p>",
+              "replies": [
+                {
+                  "id": 1641,
+                  "parent_id": 1640,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2017-01-18T10:00:26-07:00",
+                  "type": "comment",
+                  "content": "<p>So maybe it wasn&#8217;t BitLocker that caused the failure. I was testing it on 1607 and it doesn&#8217;t seem to work with or without BitLocker. Time to install build 15002 and test BitLocker.</p>",
+                  "replies": [
+                    {
+                      "id": 1658,
+                      "parent_id": 1641,
+                      "author": "materrill",
+                      "author_url": "https://materrill.wordpress.com",
+                      "date": "2017-01-20T14:26:26-07:00",
+                      "type": "comment",
+                      "content": "<p>Update: I was able to get it partially working with BitLocker on 15002. I say partially because I needed to do some things with reagentc in order to re-enable BitLocker so this looks really promising. 🙂</p>",
+                      "replies": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1637,
+      "parent_id": 0,
+      "author": "Using MBR2GPT with Configuration Manager OSD | Skatterbrainz Blog",
+      "author_url": "https://skatterbrainz.wordpress.com/2017/01/16/using-mbr2gpt-with-configuration-manager-osd/",
+      "date": "2017-01-16T17:52:25-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Source: Using MBR2GPT with Configuration Manager OSD [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 1660,
+      "parent_id": 0,
+      "author": "Michael",
+      "author_url": "",
+      "date": "2017-01-24T06:36:05-07:00",
+      "type": "comment",
+      "content": "<p>Ok did you suspend Bitlocker like this to get MBR2GPT working?<br>\n<a href=\"http://jackychuasce.blogspot.de/2015/12/how-to-inplace-upgrade-windows-10-for.html\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">http://jackychuasce.blogspot.de/2015/12/how-to-inplace-upgrade-windows-10-for.html</a></p>",
+      "replies": [
+        {
+          "id": 1661,
+          "parent_id": 1660,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-01-24T08:07:18-07:00",
+          "type": "comment",
+          "content": "<p>You can use the PowerShell BitLocker cmdlets, but I just used the built-in Task Sequence steps for BitLocker.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1663,
+      "parent_id": 0,
+      "author": "Michael",
+      "author_url": "",
+      "date": "2017-01-25T06:42:51-07:00",
+      "type": "comment",
+      "content": "<p>Oh now I realized that &#8220;REAgentC&#8221; is a CMD Utility&#8230;;-)<br>\nCan you explain which commands you used and the order together with MBR2GPT?</p>",
+      "replies": [
+        {
+          "id": 1675,
+          "parent_id": 1663,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-02-03T19:50:18-07:00",
+          "type": "comment",
+          "content": "<p>I did a few things, but still need to do some more testing. I am also waiting to see if they address it in a future Windows Insider Build before spending too much time on it.</p>",
+          "replies": [
+            {
+              "id": 2367,
+              "parent_id": 1675,
+              "author": "Yadda",
+              "author_url": "",
+              "date": "2017-08-25T01:54:44-07:00",
+              "type": "comment",
+              "content": "<p>What did you do to get it working?  It fails everytime for me when running the conversion within WIndows 10 1703 and the AllowFullOS switch.  I get the error &#8220;Cannot find room for the EFI system partition&#8221; yet the disk has bitlocker suspended and only the BDEDrive, C: and Recovery partitions on the disk &#8211; in that order on the disk.</p>",
+              "replies": [
+                {
+                  "id": 2450,
+                  "parent_id": 2367,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2017-09-03T14:11:12-07:00",
+                  "type": "comment",
+                  "content": "<p>Try running it in WinPE 1703 &#8211; that&#8217;s the recommended way and the only way I run it now.</p>",
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1685,
+      "parent_id": 0,
+      "author": "Brooks Peppin",
+      "author_url": "",
+      "date": "2017-02-11T11:14:58-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike,</p>\n<p>I got confirmation from MS that this tool works on 1511 and 1607 only when run in WinPE. You have to download the creators update ADK (10.1.150121.1000) and install this ADK on your primary SCCM server. Then you can add the boot image from this ADK (I wasn&#8217;t able to add the boot image from this ADK when I still had the 1511 or 1607 ADK installed) into SCCM. You can then do a restart in winpe at the very end of your upgrade sequence and run the MBR2GT commands:</p>\n<p>MBR2GPT.Exe /silent /logs:%_SMSTSLogPath%</p>\n<p>I&#8217;m doing this at the moment with a run command line step. If you don&#8217;t specify this: /logs:%_SMSTSLogPath% then the logs will get stored by default in %WINDIR%, but since it&#8217;s in WINPE that means it will go to X:\\Windows\\System32 and get deleted on reboot. </p>\n<p>Then I&#8217;m running the Dell BIOS CCTK commands to flip to UEFI (while still in winpe) and then reboot and voila!</p>",
+      "replies": [
+        {
+          "id": 1689,
+          "parent_id": 1685,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-02-13T10:49:44-07:00",
+          "type": "comment",
+          "content": "<p>I hadn&#8217;t heard that yet, so thanks for the info and I will confirm with my sources.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1740,
+      "parent_id": 0,
+      "author": "Michael",
+      "author_url": "",
+      "date": "2017-04-07T08:54:14-07:00",
+      "type": "comment",
+      "content": "<p>In the Official Docs i can read:<br>\n&#8220;You can use MBR2GPT to convert an MBR disk with BitLocker-encrypted volumes as long as protection has been suspended. To resume BitLocker after conversion, you will need to delete the existing protectors and recreate them.&#8221;<br>\n<a href=\"https://technet.microsoft.com/en-us/itpro/windows/deploy/mbr-to-gpt\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://technet.microsoft.com/en-us/itpro/windows/deploy/mbr-to-gpt</a><br>\nBut there is no exampe to that&#8230;Can you give me a hint how to do this?<br>\nThanks.</p>",
+      "replies": []
+    },
+    {
+      "id": 1848,
+      "parent_id": 0,
+      "author": "Tim",
+      "author_url": "",
+      "date": "2017-05-16T11:06:12-07:00",
+      "type": "comment",
+      "content": "<p>After the OS Upgrade, when you&#8217;re restarting the machine prior to running MBR2GPT are you just restarting into WinPE?</p>",
+      "replies": [
+        {
+          "id": 1849,
+          "parent_id": 1848,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-05-16T11:27:30-07:00",
+          "type": "comment",
+          "content": "<p>Yes &#8211; I have plans for an upcoming blog on how to do this. The MSFT recommendation is to run MBR2GPT from WinPE 1703. Typically you don&#8217;t assign a Boot Image to In-Place Upgrade Task Sequence (as the in-place upgrade process doesn&#8217;t use WinPE), but in this case we need to reboot into WinPE for MBR2GPT. Stay tuned&#8230;</p>",
+          "replies": [
+            {
+              "id": 2069,
+              "parent_id": 1849,
+              "author": "Tim",
+              "author_url": "",
+              "date": "2017-06-07T09:35:33-07:00",
+              "type": "comment",
+              "content": "<p>Yeah mine keeps failing when trying to run from WinPE after the upgrade&#8230;. arg&#8230;.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1900,
+      "parent_id": 0,
+      "author": "Adam Hill",
+      "author_url": "",
+      "date": "2017-05-28T18:39:41-07:00",
+      "type": "comment",
+      "content": "<p>My windows home version 1607 does not have MBR2GPT located on it and I&#8217;m actually having a difficult time finding a download from a reliable source.  Should I not be running it on this version?</p>",
+      "replies": [
+        {
+          "id": 1901,
+          "parent_id": 1900,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-05-28T18:44:34-07:00",
+          "type": "comment",
+          "content": "<p>Hi Adam, MBR2GPT is available starting with Windows 10 Creators Update (1703). You can convert earlier supported versions of Windows 10 by booting into WinPE from the ADK 1703 and running it from there (it is recommended to run it from WinPE even for Windows 10 Creators Update to prevent any conflicts with software or filter drivers that may interfere with disk operations). After running MBR2GPT, you will have to flip the system&#8217;s firmware settings so that it can boot UEFI.<br>\nThanks, Mike</p>",
+          "replies": [
+            {
+              "id": 1902,
+              "parent_id": 1901,
+              "author": "Adam Hill",
+              "author_url": "",
+              "date": "2017-05-28T18:47:34-07:00",
+              "type": "comment",
+              "content": "<p>Sorry Mike, I just re-read and figured out that I was behind on the builds.  I misread a part about converting a 1607 from a 1703.  I&#8217;ll probably just update and run it locally.  Thanks for the crazy fast response.</p>",
+              "replies": [
+                {
+                  "id": 1903,
+                  "parent_id": 1902,
+                  "author": "materrill",
+                  "author_url": "https://materrill.wordpress.com",
+                  "date": "2017-05-28T18:51:57-07:00",
+                  "type": "comment",
+                  "content": "<p>No problem, your comment was pretty timely as I am working on a blog post to address MBR2GPT with Recovery partitions and also BitLocker. Just make sure your MBR disk only has 3 partitions, otherwise MBR2GPT will not run. Depending on if you upgraded from an earlier version of Windows, you might now have two Recovery partitions (the new one and the old one). Windows 10 Setup should try to use the existing one, but in my testing, it always creates a new one unless the partition has enough free space.</p>",
+                  "replies": [
+                    {
+                      "id": 1904,
+                      "parent_id": 1903,
+                      "author": "Adam Hill",
+                      "author_url": "",
+                      "date": "2017-05-28T18:55:45-07:00",
+                      "type": "comment",
+                      "content": "<p>I have &#8216;System Reserve&#8217; &#8220;C:&#8221; and &#8220;Healthy Recovery&#8221;</p>",
+                      "replies": [
+                        {
+                          "id": 1905,
+                          "parent_id": 1904,
+                          "author": "materrill",
+                          "author_url": "https://materrill.wordpress.com",
+                          "date": "2017-05-28T19:00:00-07:00",
+                          "type": "comment",
+                          "content": "<p>Sounds like you are good to go!</p>",
+                          "replies": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2061,
+      "parent_id": 0,
+      "author": "MMS 2017 Retrospective – Part 2 – DEPLOY ALL THE THINGS.",
+      "author_url": "http://deployallthethings.com/mms-2017-retrospective-part-2/",
+      "date": "2017-06-06T11:46:37-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] it (Secure Boot, Credential Guard, Application Guard, Device Guard). Mike Terrill has an excellent post on [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2068,
+      "parent_id": 0,
+      "author": "Tim",
+      "author_url": "",
+      "date": "2017-06-07T09:09:12-07:00",
+      "type": "comment",
+      "content": "<p>Not sure if it&#8217;s just me&#8230; but I noticed that after running the Mbr2Gpt it unhides my reserved partition. So I made PS this script post update to hide the partition again:<br>\n$reservedDrive = Get-Volume -FileSystemLabel &#8220;System Reserved&#8221; | Select-Object DriveLetter -ExpandProperty DriveLetter<br>\nSet-Partition -DriveLetter $reservedDrive -IsHidden $true</p>",
+      "replies": []
+    },
+    {
+      "id": 2474,
+      "parent_id": 0,
+      "author": "Windows 10 BIOS to UEFI In-place Upgrade Task Sequence using MBR2GPT | Mike's Tech Blog",
+      "author_url": "http://miketerrill.net/2017/09/06/windows-10-bios-to-uefi-in-place-upgrade-task-sequence-using-mbr2gpt/",
+      "date": "2017-09-06T21:01:57-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] that covers the various scenarios. In addition, this blog also replaces the original blog I wrote, Using MBR2GPT with Configuration Manager OSD, when I first discovered MBR2GPT in one of the Windows Insider [&#8230;]</p>",
+      "replies": []
+    },
+    {
+      "id": 2579,
+      "parent_id": 0,
+      "author": "Johnny B.",
+      "author_url": "",
+      "date": "2017-10-09T12:26:47-07:00",
+      "type": "comment",
+      "content": "<p>Hello there,</p>\n<p>Thank you for the detailed guide. </p>\n<p>I tried the easy/quick way of running MBR2GPT. From within Win10 with the /allowfullos parameter.</p>\n<p>It seems that not everything went smoothly. Quoting results of the conversion process:</p>\n<p>MBR2GPT will now attempt to convert the default book disk.<br>\nIf conversion is successful the disk can only be booted in GPT mode.<br>\nThese changes cannot be undone!</p>\n<p>MBR2GPT: Attempting to convert disk 0<br>\nMBR2GPT: Retrieving layout of disk<br>\nMBR2GPT: Validating layout, disk sector size is: 512 bytes<br>\nMBR2GPT: Trying to shrink the OS partition<br>\nMBR2GPT: Creating the EFI system partition<br>\nMBR2GPT: Installing the new boot files<br>\nMBR2GPT: Performing the layout conversion<br>\nMBR2GPT: Migrating default boot entry<br>\nCannot add new OS boot entry. Please try adding it manually. Error: 0x00000020<br>\nMBR2GPT: Conversion completed. Boot entry needs to be added manually<br>\nMBR2GPT: Before the new system can boot properly you need to switch the firmware to boot to UEFI mode!</p>\n<p>The partitions are created. I can see them in Disk Management. I don&#8217;t want to reboot my computer because if I understood correctly from the error message, my OS will never boot again unless I manually add the boot entry necessary which is something that i tried to do but:</p>\n<p>&#8220;C:\\WINDOWS\\system32&gt;bcdedit<br>\nThe boot configuration data store could not be opened.<br>\nThe requested system device cannot be found.&#8221;<br>\n.<br>\nAnother alarming thing is that under &#8220;System Configuration&#8221; (msconfig) and in the tab &#8220;Boot&#8221; I don&#8217;t see any entry over there&#8230;</p>\n<p>I assigned a drive letter to system partition (500MB) and checked it for errors. Nothing<br>\nI believe that a bootrec /fixboot is inevitable but I would rather not. </p>\n<p>Any ideas before I reboot and, probably, lose the ability to boot into my OS?</p>",
+      "replies": [
+        {
+          "id": 2582,
+          "parent_id": 2579,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-10-09T19:13:19-07:00",
+          "type": "comment",
+          "content": "<p>Blast Hardwired by Metallica, bang your head, cross your fingers and then reboot. Seriously, you probably should have run the validate switch first to make sure everything would work correctly. And secondly, it should have been run from WinPE. Bootrec might not be able to fix it now that it is in flux. If it doesn&#8217;t boot and you aren&#8217;t comfortable editing the bcd, then I guess you could always boot up with a Windows USB/ISO and see if it can repair it for you.<br>\nGood luck!<br>\n-Mike</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

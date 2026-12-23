@@ -1,0 +1,90 @@
+{
+  "post_id": 740,
+  "count": 8,
+  "comments": [
+    {
+      "id": 1724,
+      "parent_id": 0,
+      "author": "Gary Knigge",
+      "author_url": "http://thetechnotables.blogspot.com/",
+      "date": "2017-03-29T07:48:32-07:00",
+      "type": "comment",
+      "content": "<p>Thanks very much. Great tip. Also, this can be done with a group policy registry preference.</p>",
+      "replies": [
+        {
+          "id": 1733,
+          "parent_id": 1724,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-05T20:23:35-07:00",
+          "type": "comment",
+          "content": "<p>Good point, but not all the CM/Windows Admins I know have access to AD. That is usually run by a different team (and they usually don&#8217;t know what they are doing).</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 1757,
+      "parent_id": 0,
+      "author": "Hans Hoskens",
+      "author_url": "",
+      "date": "2017-04-18T04:09:43-07:00",
+      "type": "comment",
+      "content": "<p>Hi, in what version comes the option &#8216;Enable: Create the registry value as a REG_DWORD data type if remediated for noncompliant rules&#8217; in SCCM available? </p>\n<p>If our machines don&#8217;t get the value: HideMCTLink, I get a a non-compliance count. Is it possible to add the registry value without above option?</p>\n<p>thanks in advance.</p>",
+      "replies": [
+        {
+          "id": 1767,
+          "parent_id": 1757,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-25T16:15:23-07:00",
+          "type": "comment",
+          "content": "<p>Looks like it was first added in CB 1602. Check this forum post out for more information and a work around for earlier CM versions: <a href=\"https://social.technet.microsoft.com/Forums/en-US/2237c818-51fc-41a3-8707-768368e5c0cb/issue-with-integer-registry-compliance-settings?forum=configmanagersecurity\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://social.technet.microsoft.com/Forums/en-US/2237c818-51fc-41a3-8707-768368e5c0cb/issue-with-integer-registry-compliance-settings?forum=configmanagersecurity</a></p>",
+          "replies": [
+            {
+              "id": 1772,
+              "parent_id": 1767,
+              "author": "Hans Hoskens",
+              "author_url": "",
+              "date": "2017-04-26T00:01:40-07:00",
+              "type": "comment",
+              "content": "<p>Thanks! Got it to work that way.</p>",
+              "replies": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1765,
+      "parent_id": 0,
+      "author": "Joan Aparicio",
+      "author_url": "",
+      "date": "2017-04-25T02:06:45-07:00",
+      "type": "comment",
+      "content": "<p>Hi Mike, thanks a lot for your article, very helpful.</p>\n<p>In the laptop I used to test the tool , I get 0X00000571 error when trying to convert. It also outputs something about rolling back the changes but then I get a disk read error when I try to boot. My best guess is that has something to do with the windows 10 version which obviously I did not check before doing the conversion. Luckily I previously did a ghost image, so I hope to get it back in minutes 😀</p>\n<p>Any thoughts about this? Have you seen this kind of error before?</p>\n<p>Thanks!!</p>",
+      "replies": [
+        {
+          "id": 1770,
+          "parent_id": 1765,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2017-04-25T16:19:54-07:00",
+          "type": "comment",
+          "content": "<p>Which tool are you getting the error from &#8211; MBR2GPT or something else?</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 2352,
+      "parent_id": 0,
+      "author": "Marcel Moerings",
+      "author_url": "",
+      "date": "2017-08-17T23:33:39-07:00",
+      "type": "comment",
+      "content": "<p>Thanks&#8230; you&#8217;re a lifesaver 🙂</p>",
+      "replies": []
+    }
+  ]
+}

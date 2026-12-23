@@ -1,0 +1,27 @@
+{
+  "post_id": 5,
+  "count": 2,
+  "comments": [
+    {
+      "id": 81246,
+      "parent_id": 0,
+      "author": "susan",
+      "author_url": "",
+      "date": "2020-12-16T09:50:39-07:00",
+      "type": "comment",
+      "content": "<p>Hi, I know this is an old post but I am trying to achieve 2 digit formatting when renaming files using Powershell.  I have the files being renamed correctly except that I need the format to be 123456-01 then 123456-02  With the command below I am achieving 123456 1 and 123456 2  How do I add your {0:D2} into this.  I have tried various places without success.  The second question is how to get it to start at 00 and increment from there.  Any help you can provide is greatly appreciated.</p>\n<p>$rename = Get-ChildItem &#8220;$PSScriptRoot\\rename&#8221;</p>\n<p>$i = 1<br>\nforeach ($file in $rename){<br>\n    $newname = &#8220;123456 $i &#8211; &#8221; + $file<br>\n    Rename-Item $($file.FullName) $newname<br>\n    $i++}</p>",
+      "replies": [
+        {
+          "id": 89649,
+          "parent_id": 81246,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2021-01-24T18:03:24-07:00",
+          "type": "comment",
+          "content": "<p>Hi Susan, does something like the following work for you?:<br>\n$rename = Get-ChildItem &#8220;$PSScriptRoot\\temp\\rename&#8221;</p>\n<p>$i = 1<br>\nforeach ($file in $rename){<br>\n$x = &#8220;{0:D2}&#8221; -f $i<br>\n$newname = &#8220;123456-$x – &#8221; + $file<br>\nRename-Item $($file.FullName) $newname<br>\n$i++}</p>",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

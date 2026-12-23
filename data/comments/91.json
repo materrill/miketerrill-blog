@@ -1,0 +1,68 @@
+{
+  "post_id": 91,
+  "count": 6,
+  "comments": [
+    {
+      "id": 43,
+      "parent_id": 0,
+      "author": "David Rahmn (@DavidRahmn)",
+      "author_url": "http://twitter.com/DavidRahmn",
+      "date": "2014-05-19T12:12:08-07:00",
+      "type": "comment",
+      "content": "<p>Hi!<br>\nI actually thought of doing this but then it hit me, how do I add new computer to the OSD collection? That computer won&#8217;t have any software inventory hence cannot be a member of &#8220;All Workstations&#8221; collection? Right?</p>",
+      "replies": [
+        {
+          "id": 46,
+          "parent_id": 43,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2014-05-19T21:05:27-07:00",
+          "type": "comment",
+          "content": "<p>Typically you would create a separate Collection and Deployment for new computers.  However, if you did want to add them into the All Workstations Collection, there are a couple of things that could make this work.  First, you could simply add an ‘or’ to the query rule and base it off of the System Resource-Agent Name where it is equal to Manual Machine Entry.  But if you also provision servers, this might not be your best bet.  Another method would be to add the OS property to the DDR for the imported object – the System Resource class comes from the DDR and not hardware or software inventory.  But the best approach is to split out the new computers from the refresh (existing) computers for OS deployments.  There are some nice options on Deployments that make it so they are only available to new computers.  The key thing is how deployments are targeted (Required vs. Available) and what is targeted.  Required is always the one with the most risk and should be handled with the most care.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "parent_id": 0,
+      "author": "configmgrmvp",
+      "author_url": "http://configmgrmvp.wordpress.com",
+      "date": "2014-05-19T13:34:28-07:00",
+      "type": "comment",
+      "content": "<p>Excellent and timely post!</p>",
+      "replies": []
+    },
+    {
+      "id": 53,
+      "parent_id": 0,
+      "author": "Justin",
+      "author_url": "",
+      "date": "2014-05-28T14:17:24-07:00",
+      "type": "comment",
+      "content": "<p>Dumb question but since your applying a maintenance window to All Workstations for Task Sequences wouldn&#8217;t this stop ALL task sequences&#8230;&#8230;for instance, if you want to reimage an existing machine due to a virus?</p>",
+      "replies": [
+        {
+          "id": 54,
+          "parent_id": 53,
+          "author": "materrill",
+          "author_url": "https://materrill.wordpress.com",
+          "date": "2014-05-29T14:52:28-07:00",
+          "type": "comment",
+          "content": "<p>It depends on your strategy.  If the system was still able to get Available Deployments, then the user or tech could run the job at will.  But for Required Deployments, the system would need to be in a collection with a proper maintenance window or it would need to be built via bare metal.  In the follow parts of this series, I plan on outlining a strategy that can be used as an example.</p>",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": 540,
+      "parent_id": 0,
+      "author": "10 #1 best practices for OS Deployment with ConfigMgr 2012 R2 | Greg's Systems Management Blog",
+      "author_url": "http://gregramsey.net/2014/10/31/10-1-best-practices-for-os-deployment-with-configmgr-2012-r2/",
+      "date": "2014-10-31T03:00:43-07:00",
+      "type": "pingback",
+      "content": "<p>[&#8230;] Use Maintenance Windows to reduce accidental required TS deployment – Mike Terrill [&#8230;]</p>",
+      "replies": []
+    }
+  ]
+}
