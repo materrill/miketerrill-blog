@@ -1,0 +1,64 @@
+media:
+  input: static/wp-content/uploads
+  output: /wp-content/uploads
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: categories
+        label: Categories
+        type: string
+        list: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: description
+        label: Description
+        type: text
+      - name: comments
+        label: Comments
+        type: boolean
+        default: true
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: about
+    label: About page
+    type: file
+    path: content/about.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: rich-text
+
+settings:
+  content:
+    merge: true

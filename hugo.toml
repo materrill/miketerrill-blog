@@ -10,6 +10,9 @@ theme = "PaperMod"
   category = "categories"
   tag = "tags"
 
+[permalinks.page]
+  posts = "/:year/:month/:day/:slug/"
+
 [permalinks.term]
   categories = "/category/:slug/"
   tags = "/tag/:slug/"
