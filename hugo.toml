@@ -34,7 +34,7 @@ theme = "PaperMod"
 [params]
   env = "production"
   title = "Mike's Tech Blog"
-  description = "Configuration Manager and OSD with a side of PowerShell"
+  description = "Notes on OS deployment, endpoint engineering, and whatever I'm building in the lab."
   author = "Mike Terrill"
   ShowReadingTime = true
   ShowShareButtons = false
@@ -50,8 +50,8 @@ theme = "PaperMod"
   mainSections = ["posts"]
 
   [params.homeInfoParams]
-    Title = "Mike's Tech Blog"
-    Content = "Configuration Manager and OSD with a side of PowerShell"
+    Title = "Mike Terrill"
+    Content = "Notes on OS deployment, endpoint engineering, and whatever I'm building in the lab."
 
   [[params.socialIcons]]
     name = "github"

@@ -1,3 +1,25 @@
+/* Homepage banner: drop PaperMod's tall first-entry min-height so the
+   author intro, tagline, social icons, and first post sit closer together. */
+.first-entry.home-info {
+  min-height: auto;
+  justify-content: flex-start;
+  margin: 1.35rem 0 1.85rem;
+  padding: 0.2rem 0 0.15rem;
+}
+
+.first-entry.home-info .entry-content p {
+  margin-block-start: 0.7rem;
+  margin-block-end: 0.85rem;
+}
+
+@media screen and (max-width: 768px) {
+  .first-entry.home-info {
+    min-height: auto;
+    margin: 0.9rem 0 1.35rem;
+    padding: 0.1rem 0 0.1rem;
+  }
+}
+
 /* Archived WordPress Comments & Giscus */
 .comments-section {
   margin-top: 2.5rem;
