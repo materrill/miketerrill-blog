@@ -50,7 +50,7 @@ theme = "PaperMod"
   mainSections = ["posts"]
 
   [params.homeInfoParams]
-    Title = "Mike Terrill"
+    Title = ""
     Content = "Notes on OS deployment, endpoint engineering, and whatever I'm building in the lab."
 
   [[params.socialIcons]]

@@ -1,22 +1,29 @@
 /* Homepage banner: drop PaperMod's tall first-entry min-height so the
-   author intro, tagline, social icons, and first post sit closer together. */
+   tagline, social icons, and first post sit closer together. */
 .first-entry.home-info {
   min-height: auto;
   justify-content: flex-start;
-  margin: 1.35rem 0 1.85rem;
-  padding: 0.2rem 0 0.15rem;
+  margin: 0.15rem 0 1.6rem;
+  padding: 0;
+}
+
+/* PaperMod still emits an empty h1 when homeInfo Title is blank. */
+.first-entry.home-info .entry-header:not(:has(h1:not(:empty))) {
+  display: none;
+  margin: 0;
+  padding: 0;
 }
 
 .first-entry.home-info .entry-content p {
-  margin-block-start: 0.7rem;
-  margin-block-end: 0.85rem;
+  margin-block-start: 0;
+  margin-block-end: 0.75rem;
 }
 
 @media screen and (max-width: 768px) {
   .first-entry.home-info {
     min-height: auto;
-    margin: 0.9rem 0 1.35rem;
-    padding: 0.1rem 0 0.1rem;
+    margin: 0.05rem 0 1.2rem;
+    padding: 0;
   }
 }
 
