@@ -1,3 +1,32 @@
+/* Homepage banner: drop PaperMod's tall first-entry min-height so the
+   tagline, social icons, and first post sit closer together. */
+.first-entry.home-info {
+  min-height: auto;
+  justify-content: flex-start;
+  margin: 0.15rem 0 1.6rem;
+  padding: 0;
+}
+
+/* PaperMod still emits an empty h1 when homeInfo Title is blank. */
+.first-entry.home-info .entry-header:not(:has(h1:not(:empty))) {
+  display: none;
+  margin: 0;
+  padding: 0;
+}
+
+.first-entry.home-info .entry-content p {
+  margin-block-start: 0;
+  margin-block-end: 0.75rem;
+}
+
+@media screen and (max-width: 768px) {
+  .first-entry.home-info {
+    min-height: auto;
+    margin: 0.05rem 0 1.2rem;
+    padding: 0;
+  }
+}
+
 /* Archived WordPress Comments & Giscus */
 .comments-section {
   margin-top: 2.5rem;
